@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.alnoufbuildingmaterials.twa",
+      "sha256_cert_fingerprints": [
+        "20:F5:38:A7:9A:FD:5F:4A:10:10:C8:3F:ED:BB:A8:9E:45:B3:06:4D:4E:EC:40:2E:AC:2B:2F:FA:0E:A7:21:F0"
+      ]
+    }
+  }
+]
