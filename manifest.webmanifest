@@ -1,0 +1,19 @@
+{
+  "name": "Al Nouf Building Materials",
+  "short_name": "Al Nouf Ledger",
+  "description": "Ledger, Inventory Stock, Khata & Cashbook Web App for Al Nouf Building Materials, Al Sajaa Industrial Area, Sharjah, UAE.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060911",
+  "theme_color": "#060911",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
