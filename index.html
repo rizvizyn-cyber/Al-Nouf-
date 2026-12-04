@@ -12,8 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
+            color-scheme: dark;
             --bg-canvas: #07090e;
-            --glass-card: rgba(18, 22, 33, 0.8);
+            --glass-card: rgba(18, 22, 33, 0.82);
             --glass-card-strong: rgba(24, 29, 44, 0.94);
             --glass-input: rgba(9, 11, 17, 0.94);
             --border-subtle: rgba(255, 255, 255, 0.085);
@@ -57,6 +58,10 @@
             min-height: 100vh;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+        }
+
+        input[type="date"], input[type="month"] {
+            color-scheme: dark;
         }
 
         .tabular { font-variant-numeric: tabular-nums; }
@@ -125,7 +130,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            padding-bottom: 100px;
+            padding-bottom: 102px;
         }
 
         .top-header {
@@ -439,8 +444,9 @@
             box-shadow: 0 8px 20px rgba(16, 185, 129, 0.24);
         }
 
-        /* ==================== GLASS CARDS & STOCK TYPE LEDGER CARDS ==================== */
+        /* ==================== GLASS CARDS, STOCK TYPE & PARTY LEDGER CARDS ==================== */
         .glass-card {
+            position: relative;
             background: var(--glass-card);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
@@ -449,22 +455,32 @@
             border-radius: var(--r-lg);
             padding: 13px 14px;
             margin-bottom: 10px;
+            overflow: visible;
         }
 
-        /* Distinct Category Card for Stock Types Tab */
         .type-ledger-card {
             position: relative;
-            background: linear-gradient(165deg, rgba(26, 32, 48, 0.9), rgba(12, 15, 24, 0.97));
-            border: 1px solid rgba(235, 184, 78, 0.24);
+            background: linear-gradient(165deg, rgba(26, 32, 48, 0.92), rgba(12, 15, 24, 0.97));
+            border: 1px solid rgba(235, 184, 78, 0.26);
             box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
             border-radius: var(--r-lg);
             padding: 13px 14px;
-            margin-bottom: 12px;
+            margin-bottom: 13px;
+        }
+
+        .party-ledger-card {
+            position: relative;
+            background: linear-gradient(165deg, rgba(20, 28, 44, 0.92), rgba(11, 15, 24, 0.97));
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            border-radius: var(--r-lg);
+            padding: 13px 14px;
+            margin-bottom: 13px;
         }
 
         .type-header {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
             gap: 10px;
             margin-bottom: 10px;
@@ -472,29 +488,32 @@
 
         .type-title {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 16px;
+            font-size: 16.5px;
             font-weight: 700;
             color: #FFFFFF;
+            line-height: 1.25;
+            word-break: break-word;
         }
 
         .type-stats-row {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 7px;
-            background: rgba(8, 10, 16, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            gap: 6px;
+            background: rgba(8, 10, 16, 0.76);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 12px;
-            padding: 9px 7px;
+            padding: 9px 6px;
         }
 
         .t-stat { text-align: center; }
 
         .t-stat-lbl {
-            font-size: 10px;
+            font-size: 9.8px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.03em;
             color: var(--text-sub);
+            white-space: nowrap;
         }
 
         .t-stat-val {
@@ -509,7 +528,6 @@
             color: var(--text-dim);
         }
 
-        /* Recipients Breakdown Box inside Stock Type Card */
         .recipients-panel {
             margin-top: 10px;
             padding-top: 9px;
@@ -528,38 +546,65 @@
             justify-content: space-between;
         }
 
-        .recip-row {
+        .recip-item-box {
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            margin-bottom: 6px;
+        }
+
+        .recip-item-box:last-child { margin-bottom: 0; }
+
+        .recip-item-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 6px 9px;
-            border-radius: 9px;
-            background: rgba(255, 255, 255, 0.035);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            margin-bottom: 5px;
-            font-size: 12px;
         }
 
-        .recip-row:last-child { margin-bottom: 0; }
-
-        .recip-name {
-            font-weight: 600;
-            color: var(--text-main);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .recip-full-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.3;
+            word-break: break-word;
             flex: 1;
         }
 
-        .recip-qty {
-            font-weight: 700;
+        .recip-total-tag {
+            font-size: 12px;
+            font-weight: 800;
             color: var(--amber-bright);
+            background: rgba(235, 184, 78, 0.14);
+            border: 1px solid rgba(235, 184, 78, 0.34);
+            padding: 2px 8px;
+            border-radius: 7px;
             white-space: nowrap;
-            font-size: 11.5px;
+            flex-shrink: 0;
         }
 
-        /* ==================== DISPATCH ENTRY CARD (GIVE STOCK TAB) ==================== */
+        .recip-item-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+            font-size: 11px;
+            color: var(--text-sub);
+        }
+
+        .card-export-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            margin-top: 10px;
+            padding-top: 9px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        /* ==================== DISPATCH ENTRY CARD ==================== */
         .dispatch-card {
             background: linear-gradient(160deg, rgba(19, 24, 36, 0.85), rgba(11, 14, 22, 0.94));
             border: 1px solid var(--border-subtle);
@@ -584,6 +629,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
+            word-break: break-word;
         }
 
         .dispatch-material {
@@ -597,6 +643,7 @@
             font-size: 14.5px;
             font-weight: 700;
             color: var(--text-main);
+            word-break: break-word;
         }
 
         .entry-sub {
@@ -608,9 +655,10 @@
         .pill-badge {
             display: inline-flex;
             align-items: center;
+            gap: 4px;
             padding: 3px 9px;
             border-radius: 7px;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 800;
             white-space: nowrap;
         }
@@ -621,14 +669,98 @@
 
         .entry-bar {
             display: grid;
-            grid-template-columns: 1fr 1fr auto;
-            gap: 7px;
+            grid-template-columns: 1fr 1fr auto auto;
+            gap: 6px;
             margin-top: 10px;
             padding-top: 9px;
             border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        /* ==================== CUSTOM GLASS DROPDOWN MENUS ==================== */
+        .entry-bar-5 {
+            grid-template-columns: 1.1fr 1fr 0.8fr auto auto;
+        }
+
+        /* ==================== BANK SLIP UPLOAD & PREVIEW ==================== */
+        .pay-mode-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-bottom: 11px;
+        }
+
+        .mode-chip {
+            height: 34px;
+            border-radius: 9px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-sub);
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s var(--spring);
+        }
+
+        .mode-chip.active {
+            background: var(--mint-soft);
+            border-color: rgba(16, 185, 129, 0.5);
+            color: var(--mint-bright);
+        }
+
+        .slip-drop-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            min-height: 48px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1.5px dashed rgba(56, 189, 248, 0.48);
+            background: rgba(56, 189, 248, 0.08);
+            color: var(--cyan-bright);
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.16s var(--spring);
+        }
+
+        .slip-drop-box:active { transform: scale(0.98); }
+
+        .slip-preview-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.38);
+            margin-top: 8px;
+        }
+
+        .slip-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            flex-shrink: 0;
+            background: #090b11;
+        }
+
+        .slip-full-img {
+            width: 100%;
+            max-height: 56vh;
+            object-fit: contain;
+            border-radius: 13px;
+            border: 1px solid var(--border-bright);
+            background: #06080c;
+            display: block;
+            margin: 10px 0 12px;
+        }
+
+        /* ==================== CLEAN IN-FLOW & BOUNDED GLASS DROPDOWNS ==================== */
         .dd-wrap {
             position: relative;
             width: 100%;
@@ -640,29 +772,33 @@
             align-items: center;
         }
 
-        .dd-input-group .fc {
-            padding-right: 38px;
-        }
+        .dd-input-group .fc { padding-right: 44px; }
+        .dd-input-group--date .fc { padding-right: 46px; }
 
         .dd-toggle-btn {
             position: absolute;
             right: 5px;
             top: 50%;
             transform: translateY(-50%);
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 30px;
             border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(235, 184, 78, 0.32);
+            background: rgba(235, 184, 78, 0.14);
             color: var(--amber-bright);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            z-index: 2;
             transition: background 0.18s ease, transform 0.2s var(--spring);
         }
 
-        .dd-toggle-btn:hover { background: rgba(235, 184, 78, 0.16); }
+        .dd-toggle-btn:active { transform: translateY(-50%) scale(0.92); }
+        .dd-wrap.open .dd-toggle-btn {
+            background: rgba(235, 184, 78, 0.26);
+            border-color: var(--amber);
+        }
         .dd-wrap.open .dd-toggle-btn svg { transform: rotate(180deg); }
         .dd-toggle-btn svg { transition: transform 0.22s var(--spring); }
 
@@ -675,14 +811,20 @@
             padding: 0 11px;
             color: var(--text-main);
             font-family: inherit;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 6px;
             cursor: pointer;
             transition: border-color 0.2s ease;
+        }
+
+        .dd-select-trigger span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .dd-wrap.open .dd-select-trigger,
@@ -691,51 +833,88 @@
             box-shadow: 0 0 0 3px rgba(235, 184, 78, 0.16);
         }
 
+        /* In-flow dropdown so it NEVER overlaps fields or clips off-screen */
         .dd-menu {
+            display: none;
+            position: relative;
+            width: 100%;
+            margin-top: 6px;
+            max-height: 190px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            background: rgba(13, 17, 27, 0.99);
+            border: 1px solid var(--border-amber);
+            border-radius: 13px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            padding: 6px;
+            animation: ddExpand 0.2s var(--spring);
+        }
+
+        /* Wide dropdown when placed inside a narrow 2-column cell (like Date column) */
+        .dd-menu--wide-left {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            left: auto;
+            width: 245px;
+            max-width: calc(100vw - 44px);
+            margin-top: 0;
+            z-index: 125;
+        }
+
+        .dd-menu--wide-right {
             position: absolute;
             top: calc(100% + 6px);
             left: 0;
-            right: 0;
-            z-index: 90;
-            max-height: 215px;
-            overflow-y: auto;
-            background: rgba(16, 20, 31, 0.98);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1px solid var(--border-amber);
-            border-radius: 14px;
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-            padding: 6px;
-            opacity: 0;
-            transform: translateY(-6px) scale(0.98);
-            pointer-events: none;
-            transition: opacity 0.2s var(--spring), transform 0.22s var(--spring);
+            right: auto;
+            width: 245px;
+            max-width: calc(100vw - 44px);
+            margin-top: 0;
+            z-index: 125;
         }
 
         .dd-wrap.open .dd-menu {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            pointer-events: auto;
+            display: block;
+        }
+
+        @keyframes ddExpand {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .dd-menu-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             font-size: 10px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-dim);
-            padding: 4px 9px 6px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            margin-bottom: 4px;
+            letter-spacing: 0.07em;
+            color: var(--amber-bright);
+            padding: 3px 6px 6px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 5px;
+        }
+
+        .dd-close-mini {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-sub);
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-size: 10px;
+            font-weight: 800;
+            cursor: pointer;
         }
 
         .dd-item {
             width: 100%;
             text-align: left;
-            background: transparent;
+            background: rgba(255, 255, 255, 0.025);
             border: 1px solid transparent;
             border-radius: 9px;
             padding: 8px 10px;
+            margin-bottom: 3px;
             color: var(--text-main);
             font-family: inherit;
             font-size: 12.5px;
@@ -748,9 +927,17 @@
             transition: background 0.15s ease, border-color 0.15s ease;
         }
 
+        .dd-item:last-child { margin-bottom: 0; }
+
+        .dd-item-name {
+            flex: 1;
+            word-break: break-word;
+            line-height: 1.3;
+        }
+
         .dd-item:hover, .dd-item.active {
-            background: rgba(235, 184, 78, 0.14);
-            border-color: rgba(235, 184, 78, 0.32);
+            background: rgba(235, 184, 78, 0.16);
+            border-color: rgba(235, 184, 78, 0.36);
             color: var(--amber-bright);
         }
 
@@ -759,17 +946,18 @@
             font-weight: 700;
             color: var(--cyan-bright);
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .dd-new-item {
             color: var(--mint-bright);
-            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+            border: 1px dashed rgba(16, 185, 129, 0.38);
+            background: rgba(16, 185, 129, 0.08);
             margin-top: 4px;
-            padding-top: 8px;
         }
 
         .dd-empty-note {
-            padding: 10px;
+            padding: 10px 8px;
             font-size: 11.5px;
             color: var(--text-sub);
             text-align: center;
@@ -787,20 +975,22 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             cursor: pointer;
             transition: transform 0.16s var(--spring), background 0.18s ease;
+            white-space: nowrap;
         }
 
         .btn:active { transform: scale(0.95); }
         .btn-sm { height: 32px; padding: 0 10px; font-size: 11.5px; border-radius: 9px; }
-        .btn-xs { height: 29px; padding: 0 9px; font-size: 11px; border-radius: 8px; }
+        .btn-xs { height: 29px; padding: 0 8px; font-size: 10.6px; border-radius: 8px; }
         .btn-block { width: 100%; }
 
         .btn-amber { background: linear-gradient(135deg, #FCE09B, #EBB84E); color: #0a0c10; }
         .btn-mint { background: linear-gradient(135deg, #34D399, #10B981); color: #041f16; }
         .btn-wa { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.4); color: var(--mint-bright); }
         .btn-pdf { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.4); color: var(--cyan-bright); }
+        .btn-slip { background: rgba(235, 184, 78, 0.16); border-color: rgba(235, 184, 78, 0.42); color: var(--amber-bright); }
         .btn-rose { background: rgba(251, 113, 133, 0.18); border-color: rgba(251, 113, 133, 0.4); color: var(--rose); }
         .btn-ghost { background: rgba(255, 255, 255, 0.06); border-color: var(--border-subtle); color: var(--text-main); }
 
@@ -856,10 +1046,10 @@
             background: var(--glass-input);
             border: 1px solid var(--border-subtle);
             border-radius: 11px;
-            padding: 0 12px;
+            padding: 0 11px;
             color: var(--text-main);
             font-family: inherit;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 600;
         }
 
@@ -875,7 +1065,7 @@
             gap: 9px;
         }
 
-        /* ==================== 5-TAB FLOATING BOTTOM DOCK ==================== */
+        /* ==================== 6-TAB FLOATING BOTTOM DOCK ==================== */
         .dock-wrap {
             position: fixed;
             bottom: 0;
@@ -884,19 +1074,19 @@
             z-index: 45;
             max-width: 480px;
             margin: 0 auto;
-            padding: 0 8px calc(9px + env(safe-area-inset-bottom));
+            padding: 0 6px calc(9px + env(safe-area-inset-bottom));
         }
 
         .dock-bar {
             position: relative;
-            background: rgba(13, 16, 24, 0.94);
+            background: rgba(13, 16, 24, 0.95);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
             border: 1px solid var(--border-bright);
             box-shadow: 0 16px 38px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.14);
             border-radius: 20px;
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(6, 1fr);
             padding: 6px 2px;
             overflow: hidden;
         }
@@ -905,7 +1095,7 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 20%;
+            width: 16.6667%;
             height: 100%;
             pointer-events: none;
             transition: transform 0.32s var(--spring);
@@ -916,7 +1106,7 @@
 
         .dock-glow::before {
             content: "";
-            width: 24px;
+            width: 20px;
             height: 3px;
             border-radius: 0 0 4px 4px;
             background: var(--amber-bright);
@@ -937,8 +1127,9 @@
             border: none;
             color: var(--text-dim);
             font-family: inherit;
-            font-size: 9.8px;
+            font-size: 9px;
             font-weight: 700;
+            letter-spacing: -0.02em;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -950,7 +1141,7 @@
         }
 
         .dock-btn.active { color: var(--amber-bright); }
-        .dock-btn svg { width: 17px; height: 17px; stroke-width: 2.1; }
+        .dock-btn svg { width: 16px; height: 16px; stroke-width: 2.1; }
 
         /* ==================== MODALS ==================== */
         .modal-bg {
@@ -1122,17 +1313,16 @@
             <div id="ov-recent-money"></div>
         </section>
 
-        <!-- TAB 2: GIVE STOCK (CHRONOLOGICAL DISPATCH LOG BY RECIPIENT & DATE) -->
+        <!-- TAB 2: GIVE STOCK (CHRONOLOGICAL DISPATCH LOG) -->
         <section id="panel-stock" class="tab-panel">
             <div class="tab-banner" style="border-left: 3px solid var(--cyan);">
                 <div>
                     <div class="tab-banner-title">Give Stock — Dispatch Log</div>
-                    <div class="tab-banner-sub">Individual deliveries by recipient &amp; date</div>
+                    <div class="tab-banner-sub">Individual deliveries by party &amp; date</div>
                 </div>
                 <button type="button" class="btn btn-amber btn-sm" data-action="open-give-modal">+ Give Stock</button>
             </div>
 
-            <!-- 3 SUMMARY BOXES: DAILY, MONTHLY, ALL TIME -->
             <div class="grid-3">
                 <div class="metric-box compact metric-amber">
                     <div class="m-lbl">Daily Stock</div>
@@ -1161,12 +1351,12 @@
             <div id="st-entries-list"></div>
         </section>
 
-        <!-- TAB 3: STOCK TYPES (CATEGORY TOTALS + WHO RECEIVED EACH TYPE) -->
+        <!-- TAB 3: STOCK TYPES (AUTO DAILY/MONTHLY TOTALS + FULL PARTY NAMES + TYPE PDF/WA) -->
         <section id="panel-types" class="tab-panel">
             <div class="tab-banner" style="border-left: 3px solid var(--amber);">
                 <div>
                     <div class="tab-banner-title">Stock Types — Category Ledger</div>
-                    <div class="tab-banner-sub">Daily, Monthly &amp; Total given + Recipients per type</div>
+                    <div class="tab-banner-sub">Auto Daily &amp; Monthly totals • Clear Party Pcs • Type PDF</div>
                 </div>
                 <button type="button" class="btn btn-amber btn-sm" data-action="open-give-modal">+ Dispatch</button>
             </div>
@@ -1174,13 +1364,65 @@
             <div class="metric-box metric-amber" style="margin-bottom:13px;">
                 <div class="m-lbl">Saved Stock Categories</div>
                 <div class="m-val tabular t-amber" id="tp-total-types">0 Types</div>
-                <div class="m-sub">Shows Today, This Month, All-Time &amp; Recipients for each material</div>
+                <div class="m-sub">Daily &amp; Monthly stock updates automatically on every dispatch</div>
             </div>
 
             <div id="tp-cards-list"></div>
         </section>
 
-        <!-- TAB 4: MONEY RECEIVED -->
+        <!-- TAB 4: PARTIES (PER-PARTY MONTHLY & TYPE-WISE STOCK RECORD + PDF/WA) -->
+        <section id="panel-parties" class="tab-panel">
+            <div class="tab-banner" style="border-left: 3px solid var(--cyan);">
+                <div>
+                    <div class="tab-banner-title">Parties — Customer Stock Ledger</div>
+                    <div class="tab-banner-sub">Monthly &amp; type-wise stock taken by each party</div>
+                </div>
+                <button type="button" class="btn btn-amber btn-sm" data-action="open-give-modal">+ Dispatch</button>
+            </div>
+
+            <div class="glass-card" style="margin-bottom:13px;">
+                <div class="row-2">
+                    <div>
+                        <label class="fl">Select Month (Tap ▼)</label>
+                        <div class="dd-wrap" id="dd-party-month">
+                            <div class="dd-input-group dd-input-group--date">
+                                <input type="month" id="pt-month-input" class="fc" style="height:38px;font-size:12px;">
+                                <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-party-month" aria-label="Select Month">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                            </div>
+                            <div class="dd-menu dd-menu--wide-right" id="menu-party-month"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="fl">Search Party Name</label>
+                        <input type="text" id="pt-search-input" class="fc" style="height:38px;font-size:12.5px;" placeholder="Search party...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="metric-box compact metric-cyan">
+                    <div class="m-lbl">Total Parties</div>
+                    <div class="m-val tabular t-cyan" id="pt-count">0</div>
+                    <div class="m-sub">Active accounts</div>
+                </div>
+                <div class="metric-box compact metric-amber">
+                    <div class="m-lbl">Month Stock</div>
+                    <div class="m-val tabular t-amber" id="pt-month-pcs">0 Pcs</div>
+                    <div class="m-sub" id="pt-month-lbl">Selected month</div>
+                </div>
+                <div class="metric-box compact metric-mint">
+                    <div class="m-lbl">All-Time Stock</div>
+                    <div class="m-val tabular t-mint" id="pt-all-pcs">0 Pcs</div>
+                    <div class="m-sub">All parties total</div>
+                </div>
+            </div>
+
+            <div id="pt-cards-list"></div>
+        </section>
+
+        <!-- TAB 5: MONEY RECEIVED -->
         <section id="panel-received" class="tab-panel">
             <div class="sec-head">
                 <span class="sec-title">Payments Received</span>
@@ -1211,7 +1453,7 @@
             <div id="rc-full-list"></div>
         </section>
 
-        <!-- TAB 5: RECORDS & REPORTS -->
+        <!-- TAB 6: RECORDS & REPORTS -->
         <section id="panel-records" class="tab-panel">
             <div class="sec-head">
                 <span class="sec-title">Search &amp; Export Records</span>
@@ -1231,17 +1473,20 @@
                 <div class="row-2" style="margin-top:9px;">
                     <div>
                         <label class="fl">Record Type</label>
-                        <!-- CUSTOM GLASS DROPDOWN FOR RECORD CATEGORY -->
                         <div class="dd-wrap" id="dd-rec-cat">
                             <button type="button" class="dd-select-trigger" data-dd-toggle="dd-rec-cat">
                                 <span id="rec-cat-label">All (Stock + Money)</span>
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
                             </button>
-                            <div class="dd-menu">
-                                <div class="dd-menu-header">Filter Category</div>
-                                <button type="button" class="dd-item active" data-action="pick-rec-cat" data-val="ALL" data-label="All (Stock + Money)">All (Stock + Money)</button>
-                                <button type="button" class="dd-item" data-action="pick-rec-cat" data-val="STOCK" data-label="Stock Given Only">Stock Given Only</button>
-                                <button type="button" class="dd-item" data-action="pick-rec-cat" data-val="MONEY" data-label="Money Received Only">Money Received Only</button>
+                            <div class="dd-menu dd-menu--wide-right">
+                                <div class="dd-menu-header">
+                                    <span>Filter Category</span>
+                                    <button type="button" class="dd-close-mini" data-dd-close="dd-rec-cat">✕</button>
+                                </div>
+                                <button type="button" class="dd-item active" data-action="pick-rec-cat" data-val="ALL" data-label="All (Stock + Money)"><span class="dd-item-name">All (Stock + Money)</span></button>
+                                <button type="button" class="dd-item" data-action="pick-rec-cat" data-val="STOCK" data-label="Stock Given Only"><span class="dd-item-name">Stock Given Only</span></button>
+                                <button type="button" class="dd-item" data-action="pick-rec-cat" data-val="MONEY" data-label="Money Received Only"><span class="dd-item-name">Money Received Only</span></button>
+                                <button type="button" class="dd-item" data-action="pick-rec-cat" data-val="SLIP_ONLY" data-label="With Bank Slip Only"><span class="dd-item-name">With Bank Slip Only</span></button>
                             </div>
                         </div>
                     </div>
@@ -1277,7 +1522,7 @@
         </section>
     </main>
 
-    <!-- 5-TAB FLOATING BOTTOM DOCK -->
+    <!-- 6-TAB FLOATING BOTTOM DOCK -->
     <div class="dock-wrap">
         <nav class="dock-bar">
             <div class="dock-glow" id="dock-glow"></div>
@@ -1293,11 +1538,15 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                 <span>Stock Types</span>
             </button>
-            <button type="button" class="dock-btn" data-tab="received" data-idx="3">
+            <button type="button" class="dock-btn" data-tab="parties" data-idx="3">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                <span>Parties</span>
+            </button>
+            <button type="button" class="dock-btn" data-tab="received" data-idx="4">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                 <span>Received</span>
             </button>
-            <button type="button" class="dock-btn" data-tab="records" data-idx="4">
+            <button type="button" class="dock-btn" data-tab="records" data-idx="5">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 <span>Records</span>
             </button>
@@ -1305,44 +1554,42 @@
     </div>
 </div>
 
-<!-- MODAL: GIVE STOCK (WITH CUSTOM GLASS DROPDOWNS) -->
+<!-- MODAL: GIVE STOCK (NEW & EDIT) -->
 <div class="modal-bg" id="modal-give">
     <div class="modal-sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-head">
-            <h3 class="sheet-title">Give Stock</h3>
+            <h3 class="sheet-title" id="modal-give-title">Give Stock</h3>
             <button type="button" class="btn btn-ghost btn-sm" data-close="modal-give">Close</button>
         </div>
         <form id="form-give" autocomplete="off">
-            <!-- CUSTOM DROPDOWN 1: STOCK TYPE -->
+            <input type="hidden" id="gv-edit-id" value="">
             <div class="fg">
-                <label class="fl">Stock Type / Material Name (Select or Type New)</label>
+                <label class="fl">Stock Type / Material (Type New or Tap ▼ to Pick)</label>
                 <div class="dd-wrap" id="dd-stock-type">
                     <div class="dd-input-group">
-                        <input type="text" id="gv-material" class="fc" placeholder="Select saved type or type new..." autocomplete="off" required>
+                        <input type="text" id="gv-material" class="fc" placeholder="Type new or tap ▼ arrow..." autocomplete="off" required>
                         <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-stock-type" aria-label="Show Stock Types">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
                     </div>
                     <div class="dd-menu" id="menu-stock-type"></div>
                 </div>
             </div>
 
-            <!-- CUSTOM DROPDOWN 2: ISSUED TO (CUSTOMER / SITE) -->
             <div class="fg">
-                <label class="fl">Issued To (Customer / Person / Site)</label>
+                <label class="fl">Issued To / Party Name (Type New or Tap ▼ to Pick)</label>
                 <div class="dd-wrap" id="dd-issued-to">
                     <div class="dd-input-group">
-                        <input type="text" id="gv-to" class="fc" placeholder="Select saved customer or type name..." autocomplete="off" required>
-                        <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-issued-to" aria-label="Show Saved Customers">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                        <input type="text" id="gv-to" class="fc" placeholder="Type party name or tap ▼ arrow..." autocomplete="off" required>
+                        <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-issued-to" aria-label="Show Saved Parties">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
                     </div>
                     <div class="dd-menu" id="menu-issued-to"></div>
                 </div>
             </div>
 
-            <!-- BUNDLES & PIECES MULTIPLIER -->
             <div class="calc-panel">
                 <div class="calc-grid">
                     <div>
@@ -1366,8 +1613,16 @@
                     <input type="number" min="1" step="1" id="gv-total-pcs" class="fc tabular" placeholder="0" required>
                 </div>
                 <div class="fg">
-                    <label class="fl">Date</label>
-                    <input type="date" id="gv-date" class="fc" required>
+                    <label class="fl">Date (Tap ▼ or Pick)</label>
+                    <div class="dd-wrap" id="dd-gv-date">
+                        <div class="dd-input-group dd-input-group--date">
+                            <input type="date" id="gv-date" class="fc" required>
+                            <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-gv-date" aria-label="Quick Date Dropdown">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                        </div>
+                        <div class="dd-menu dd-menu--wide-left" id="menu-gv-date"></div>
+                    </div>
                 </div>
             </div>
 
@@ -1376,7 +1631,7 @@
                 <input type="text" id="gv-note" class="fc" placeholder="e.g. Site A delivery">
             </div>
 
-            <button type="submit" class="btn btn-amber btn-block" style="margin-bottom:8px;">Save Stock Given</button>
+            <button type="submit" class="btn btn-amber btn-block" id="btn-gv-submit" style="margin-bottom:8px;">Save Stock Given</button>
             <div class="row-2">
                 <button type="button" class="btn btn-wa btn-sm" data-action="give-save-wa">Save &amp; WhatsApp</button>
                 <button type="button" class="btn btn-pdf btn-sm" data-action="give-save-pdf">Save &amp; PDF</button>
@@ -1385,47 +1640,90 @@
     </div>
 </div>
 
-<!-- MODAL: RECEIVE MONEY (WITH CUSTOM PARTY DROPDOWN) -->
+<!-- MODAL: RECEIVE MONEY (NEW & EDIT + BANK SLIP UPLOAD) -->
 <div class="modal-bg" id="modal-money">
     <div class="modal-sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-head">
-            <h3 class="sheet-title">Receive Money</h3>
+            <h3 class="sheet-title" id="modal-money-title">Receive Money</h3>
             <button type="button" class="btn btn-ghost btn-sm" data-close="modal-money">Close</button>
         </div>
         <form id="form-money" autocomplete="off">
+            <input type="hidden" id="rc-edit-id" value="">
             <div class="fg">
-                <label class="fl">Received From (Customer / Party)</label>
+                <label class="fl">Received From / Party (Type Name or Tap ▼ to Pick)</label>
                 <div class="dd-wrap" id="dd-received-from">
                     <div class="dd-input-group">
-                        <input type="text" id="rc-from" class="fc" placeholder="Select saved customer or type name..." autocomplete="off" required>
+                        <input type="text" id="rc-from" class="fc" placeholder="Type party name or tap ▼ arrow..." autocomplete="off" required>
                         <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-received-from" aria-label="Show Saved Parties">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
                         </button>
                     </div>
                     <div class="dd-menu" id="menu-received-from"></div>
                 </div>
             </div>
+
             <div class="row-2">
                 <div class="fg">
                     <label class="fl">Amount Received (AED)</label>
                     <input type="number" min="0.01" step="0.01" id="rc-amount" class="fc tabular" placeholder="0.00" required>
                 </div>
                 <div class="fg">
-                    <label class="fl">Date</label>
-                    <input type="date" id="rc-date" class="fc" required>
+                    <label class="fl">Date (Tap ▼ or Pick)</label>
+                    <div class="dd-wrap" id="dd-rc-date">
+                        <div class="dd-input-group dd-input-group--date">
+                            <input type="date" id="rc-date" class="fc" required>
+                            <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-rc-date" aria-label="Quick Date Dropdown">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                        </div>
+                        <div class="dd-menu dd-menu--wide-left" id="menu-rc-date"></div>
+                    </div>
                 </div>
             </div>
+
+            <div class="fg">
+                <label class="fl">Payment Method</label>
+                <div class="pay-mode-row">
+                    <button type="button" class="mode-chip active" data-action="set-pay-mode" data-mode="Cash">Cash</button>
+                    <button type="button" class="mode-chip" data-action="set-pay-mode" data-mode="Bank Transfer">Bank Transfer</button>
+                    <button type="button" class="mode-chip" data-action="set-pay-mode" data-mode="Cheque">Cheque</button>
+                </div>
+            </div>
+
+            <div class="fg">
+                <label class="fl">Attach Bank Slip / Receipt Photo (Optional)</label>
+                <label class="slip-drop-box" for="rc-slip-input">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span id="slip-drop-text">Tap to Attach Bank Slip (Camera / Gallery)</span>
+                </label>
+                <input type="file" id="rc-slip-input" accept="image/*" style="display:none;">
+                <div id="slip-preview-wrap" style="display:none;"></div>
+            </div>
+
             <div class="fg">
                 <label class="fl">Payment Note / Reference (Optional)</label>
-                <input type="text" id="rc-note" class="fc" placeholder="e.g. Cash / Bank Transfer / Ref #">
+                <input type="text" id="rc-note" class="fc" placeholder="e.g. ADCB Transfer / Ref #1234">
             </div>
-            <button type="submit" class="btn btn-mint btn-block" style="margin-bottom:8px;">Save Money Received</button>
+
+            <button type="submit" class="btn btn-mint btn-block" id="btn-rc-submit" style="margin-bottom:8px;">Save Money Received</button>
             <div class="row-2">
                 <button type="button" class="btn btn-wa btn-sm" data-action="money-save-wa">Save &amp; WhatsApp</button>
                 <button type="button" class="btn btn-pdf btn-sm" data-action="money-save-pdf">Save &amp; PDF</button>
             </div>
         </form>
+    </div>
+</div>
+
+<!-- MODAL: BANK SLIP FULL VIEWER -->
+<div class="modal-bg" id="modal-slip-viewer">
+    <div class="modal-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+            <h3 class="sheet-title">Bank Slip Receipt</h3>
+            <button type="button" class="btn btn-ghost btn-sm" data-close="modal-slip-viewer">Close</button>
+        </div>
+        <div id="slip-viewer-body"></div>
     </div>
 </div>
 
@@ -1500,8 +1798,23 @@
         return new Date(d.getTime() - off * 60000).toISOString().split('T')[0];
     }
 
+    function offsetDateISO(daysDelta) {
+        const d = new Date();
+        d.setDate(d.getDate() + daysDelta);
+        const off = d.getTimezoneOffset();
+        return new Date(d.getTime() - off * 60000).toISOString().split('T')[0];
+    }
+
     function monthISO() {
         return todayISO().slice(0, 7);
+    }
+
+    function prevMonthISO() {
+        const d = new Date();
+        d.setDate(1);
+        d.setMonth(d.getMonth() - 1);
+        const off = d.getTimezoneOffset();
+        return new Date(d.getTime() - off * 60000).toISOString().slice(0, 7);
     }
 
     function normalizeKey(str) {
@@ -1583,11 +1896,17 @@
     let state = loadInitialState();
     let ovPeriod = 'TODAY';
     let stViewMode = 'TODAY';
+    let partySelectedMonth = monthISO();
     let recMode = 'TODAY';
     let recCatFilter = 'ALL';
     let recSingleDate = todayISO();
     let recFromDate = todayISO().slice(0, 8) + '01';
     let recToDate = todayISO();
+
+    let currentPayMode = 'Cash';
+    let pendingSlipDataUrl = '';
+    let pendingDeleteId = '';
+    let pendingDeleteTimer = null;
 
     function hasData(st) {
         if (!st) return false;
@@ -1670,7 +1989,100 @@
         renderAll();
     }
 
-    /* ==================== CUSTOM DROPDOWN MENU BUILDERS ==================== */
+    /* ==================== BANK SLIP COMPRESSION & VIEWER ==================== */
+    function compressSlipImage(file) {
+        return new Promise((resolve, reject) => {
+            if (!file || !file.type || !file.type.startsWith('image/')) {
+                reject(new Error('Please select a valid image file'));
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 960;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w >= h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.7);
+                    resolve(compressed);
+                };
+                img.onerror = () => reject(new Error('Could not read image'));
+                img.src = ev.target.result;
+            };
+            reader.onerror = () => reject(new Error('File read failed'));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    function updateSlipPreviewUI() {
+        const wrap = document.getElementById('slip-preview-wrap');
+        const dropText = document.getElementById('slip-drop-text');
+        if (!wrap || !dropText) return;
+
+        if (!pendingSlipDataUrl) {
+            wrap.style.display = 'none';
+            wrap.innerHTML = '';
+            dropText.textContent = 'Tap to Attach Bank Slip (Camera / Gallery)';
+            return;
+        }
+
+        const approxKB = Math.max(12, Math.round((pendingSlipDataUrl.length * 3) / 4 / 1024));
+        dropText.textContent = 'Change Bank Slip Photo';
+        wrap.style.display = 'block';
+        wrap.innerHTML = `
+            <div class="slip-preview-card">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                    <img src="${pendingSlipDataUrl}" alt="Bank Slip Preview" class="slip-thumb">
+                    <div style="min-width:0;">
+                        <div style="font-size:12px;font-weight:800;color:var(--mint-bright);">Bank Slip Attached</div>
+                        <div style="font-size:10.5px;color:var(--text-sub);">Compressed (${approxKB} KB) • Ready to save</div>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-rose btn-xs" data-action="clear-slip">Remove</button>
+            </div>
+        `;
+    }
+
+    function openSlipViewerModal(entry) {
+        if (!entry || !entry.slipData) {
+            showToast('No bank slip attached to this entry');
+            return;
+        }
+        const body = document.getElementById('slip-viewer-body');
+        body.innerHTML = `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <div>
+                    <div style="font-size:14.5px;font-weight:800;color:#FFFFFF;">${esc(entry.from)}</div>
+                    <div style="font-size:11.5px;color:var(--text-sub);">${esc(entry.date)} • ${esc(entry.payMode || 'Bank Transfer')}${entry.note ? ' • ' + esc(entry.note) : ''}</div>
+                </div>
+                <span class="pill-badge pb-mint tabular">${fmtAED(entry.amount)}</span>
+            </div>
+            <img src="${entry.slipData}" alt="Bank Slip" class="slip-full-img">
+            <div class="row-2">
+                <button type="button" class="btn btn-pdf btn-sm" data-action="download-slip-img" data-id="${esc(entry.id)}">Download Slip Image</button>
+                <button type="button" class="btn btn-wa btn-sm" data-action="rc-wa" data-id="${esc(entry.id)}">Share on WhatsApp</button>
+            </div>
+        `;
+        openModal('modal-slip-viewer');
+    }
+
+    /* ==================== CUSTOM DROPDOWN MENU BUILDERS (TYPES, PARTIES, DATES, MONTHS) ==================== */
     function getSavedPartiesList() {
         const map = new Map();
         state.stockGiven.forEach(g => {
@@ -1692,6 +2104,106 @@
         return Array.from(map.values()).sort((a, b) => b.count - a.count);
     }
 
+    function getAllRecordedDates() {
+        const set = new Set([todayISO(), offsetDateISO(-1)]);
+        state.stockGiven.forEach(g => { if (g.date) set.add(g.date); });
+        state.moneyReceived.forEach(r => { if (r.date) set.add(r.date); });
+        return Array.from(set).sort().reverse();
+    }
+
+    function getAllRecordedMonths() {
+        const set = new Set([monthISO(), prevMonthISO()]);
+        state.stockGiven.forEach(g => { if (g.date && g.date.length >= 7) set.add(g.date.slice(0, 7)); });
+        state.moneyReceived.forEach(r => { if (r.date && r.date.length >= 7) set.add(r.date.slice(0, 7)); });
+        return Array.from(set).sort().reverse();
+    }
+
+    function renderDateDropdownMenu(menuId, targetInputId, ddId) {
+        const menu = document.getElementById(menuId);
+        if (!menu) return;
+        const today = todayISO();
+        const yesterday = offsetDateISO(-1);
+        const twoDaysAgo = offsetDateISO(-2);
+        const allDates = getAllRecordedDates();
+        const currentVal = document.getElementById(targetInputId) ? document.getElementById(targetInputId).value : '';
+
+        const quickList = [
+            { val: today, tag: 'Today' },
+            { val: yesterday, tag: 'Yesterday' },
+            { val: twoDaysAgo, tag: '2 Days Ago' }
+        ];
+
+        const seen = new Set(quickList.map(x => x.val));
+        const historyDates = allDates.filter(d => !seen.has(d)).slice(0, 12);
+
+        let html = `
+            <div class="dd-menu-header">
+                <span>Select Date</span>
+                <button type="button" class="dd-close-mini" data-dd-close="${ddId}">✕</button>
+            </div>
+        `;
+
+        quickList.forEach(item => {
+            html += `
+                <button type="button" class="dd-item ${currentVal === item.val ? 'active' : ''}" data-action="dd-select-date" data-target="${targetInputId}" data-dd="${ddId}" data-val="${item.val}">
+                    <span class="dd-item-name">${item.tag}</span>
+                    <span class="dd-item-meta">${item.val}</span>
+                </button>
+            `;
+        });
+
+        historyDates.forEach(d => {
+            html += `
+                <button type="button" class="dd-item ${currentVal === d ? 'active' : ''}" data-action="dd-select-date" data-target="${targetInputId}" data-dd="${ddId}" data-val="${d}">
+                    <span class="dd-item-name">${d}</span>
+                    <span class="dd-item-meta">Saved Date</span>
+                </button>
+            `;
+        });
+
+        html += `
+            <button type="button" class="dd-item dd-new-item" data-action="dd-open-native-picker" data-target="${targetInputId}" data-dd="${ddId}">
+                <span class="dd-item-name">Open Calendar Picker...</span>
+                <span class="dd-item-meta">Any Date</span>
+            </button>
+        `;
+        menu.innerHTML = html;
+    }
+
+    function renderMonthDropdownMenu(menuId, targetInputId, ddId) {
+        const menu = document.getElementById(menuId);
+        if (!menu) return;
+        const curM = monthISO();
+        const prevM = prevMonthISO();
+        const months = getAllRecordedMonths();
+        const currentVal = document.getElementById(targetInputId) ? document.getElementById(targetInputId).value : curM;
+
+        let html = `
+            <div class="dd-menu-header">
+                <span>Select Month</span>
+                <button type="button" class="dd-close-mini" data-dd-close="${ddId}">✕</button>
+            </div>
+        `;
+
+        months.forEach(m => {
+            const tag = m === curM ? 'This Month' : (m === prevM ? 'Last Month' : 'Saved Month');
+            html += `
+                <button type="button" class="dd-item ${currentVal === m ? 'active' : ''}" data-action="dd-select-month" data-target="${targetInputId}" data-dd="${ddId}" data-val="${m}">
+                    <span class="dd-item-name">${m}</span>
+                    <span class="dd-item-meta">${tag}</span>
+                </button>
+            `;
+        });
+
+        html += `
+            <button type="button" class="dd-item dd-new-item" data-action="dd-open-native-picker" data-target="${targetInputId}" data-dd="${ddId}">
+                <span class="dd-item-name">Choose Other Month...</span>
+                <span class="dd-item-meta">Calendar</span>
+            </button>
+        `;
+        menu.innerHTML = html;
+    }
+
     function renderStockTypeDropdownMenu(filterText) {
         const menu = document.getElementById('menu-stock-type');
         if (!menu) return;
@@ -1699,25 +2211,30 @@
         const matches = state.stockTypes.filter(t => !q || normalizeKey(t.name).includes(q));
         const exactExists = state.stockTypes.some(t => normalizeKey(t.name) === q);
 
-        let html = `<div class="dd-menu-header">Saved Stock Types (${matches.length})</div>`;
+        let html = `
+            <div class="dd-menu-header">
+                <span>Saved Stock Types (${matches.length})</span>
+                <button type="button" class="dd-close-mini" data-dd-close="dd-stock-type">✕ Close</button>
+            </div>
+        `;
         if (matches.length > 0) {
             html += matches.map(t => {
                 const perBadge = t.defaultPerBundle > 0 ? ` • ${t.defaultPerBundle}/Bdl` : '';
                 return `
                     <button type="button" class="dd-item" data-action="dd-select-type" data-name="${esc(t.name)}" data-per="${t.defaultPerBundle || 0}">
-                        <span>${esc(t.name)}</span>
+                        <span class="dd-item-name">${esc(t.name)}</span>
                         <span class="dd-item-meta">${t.totalPieces} Pcs${esc(perBadge)}</span>
                     </button>
                 `;
             }).join('');
         } else if (!q) {
-            html += `<div class="dd-empty-note">No saved stock types yet. Type a material name above.</div>`;
+            html += `<div class="dd-empty-note">No saved stock types yet. Type a new name in the box above.</div>`;
         }
 
         if (q && !exactExists) {
             html += `
                 <button type="button" class="dd-item dd-new-item" data-action="dd-select-type" data-name="${esc(filterText.trim())}" data-per="0">
-                    <span>+ Create New: "${esc(filterText.trim())}"</span>
+                    <span class="dd-item-name">+ Use New: "${esc(filterText.trim())}"</span>
                     <span class="dd-item-meta">New Type</span>
                 </button>
             `;
@@ -1728,20 +2245,26 @@
     function renderPartyDropdownMenu(menuId, filterText, targetInputId) {
         const menu = document.getElementById(menuId);
         if (!menu) return;
+        const ddId = menuId === 'menu-issued-to' ? 'dd-issued-to' : 'dd-received-from';
         const parties = getSavedPartiesList();
         const q = normalizeKey(filterText);
         const matches = parties.filter(p => !q || normalizeKey(p.name).includes(q));
 
-        let html = `<div class="dd-menu-header">Recommended Customers / Sites (${matches.length})</div>`;
+        let html = `
+            <div class="dd-menu-header">
+                <span>Saved Parties (${matches.length})</span>
+                <button type="button" class="dd-close-mini" data-dd-close="${ddId}">✕ Close</button>
+            </div>
+        `;
         if (matches.length > 0) {
             html += matches.map(p => `
-                <button type="button" class="dd-item" data-action="dd-select-party" data-target="${esc(targetInputId)}" data-dd="${esc(menuId === 'menu-issued-to' ? 'dd-issued-to' : 'dd-received-from')}" data-name="${esc(p.name)}">
-                    <span>${esc(p.name)}</span>
+                <button type="button" class="dd-item" data-action="dd-select-party" data-target="${esc(targetInputId)}" data-dd="${ddId}" data-name="${esc(p.name)}">
+                    <span class="dd-item-name">${esc(p.name)}</span>
                     <span class="dd-item-meta">${p.count} ${p.count === 1 ? 'record' : 'records'}</span>
                 </button>
             `).join('');
         } else {
-            html += `<div class="dd-empty-note">${q ? 'New party name will be saved automatically' : 'No saved customers yet. Type a name above.'}</div>`;
+            html += `<div class="dd-empty-note">${q ? 'New party name will be saved automatically' : 'No saved parties yet. Type a party name above.'}</div>`;
         }
         menu.innerHTML = html;
     }
@@ -1842,7 +2365,7 @@
                 </div>
                 <div style="font-size:13px;font-weight:700;margin-top:8px;">Auto-Save Active (Device + Cloud)</div>
                 <div style="font-size:11px;color:var(--text-sub);margin-top:2px;">
-                    ${cloudInfo.lastSync ? 'Last Cloud Sync: ' + esc(cloudInfo.lastSync) : 'All records save automatically on every entry'}
+                    ${cloudInfo.lastSync ? 'Last Cloud Sync: ' + esc(cloudInfo.lastSync) : 'All records & bank slips save automatically'}
                 </div>
                 ${cloudInfo.error ? `<div style="margin-top:6px;font-size:11px;color:var(--rose);">${esc(cloudInfo.error)}</div>` : ''}
             </div>
@@ -1855,7 +2378,9 @@
         state._updatedAt = new Date().toISOString();
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
+        } catch (e) {
+            showToast('Device storage near limit — download JSON backup');
+        }
         renderAll();
         if (cloudApi && typeof cloudApi.push === 'function') {
             cloudApi.push(!!toastIfSynced);
@@ -2045,7 +2570,224 @@
         showToast('PDF Downloaded: ' + filename);
     }
 
-    /* ==================== WHATSAPP & PDF FORMATTING ==================== */
+    /* ==================== STOCK TYPE ANALYTICS & EXPORT ==================== */
+    function getStockTypeBreakdown(typeName) {
+        const key = normalizeKey(typeName);
+        const matching = state.stockGiven.filter(g => normalizeKey(g.material) === key);
+
+        const dailyList = matching.filter(g => isDailyEntry(g.date));
+        const monthList = matching.filter(g => inPeriod(g.date, 'MONTH'));
+
+        const dPcs = dailyList.reduce((s, g) => s + (Number(g.qty) || 0), 0);
+        const dBdl = dailyList.reduce((s, g) => s + (Number(g.bundles) || 0), 0);
+
+        const mPcs = monthList.reduce((s, g) => s + (Number(g.qty) || 0), 0);
+        const mBdl = monthList.reduce((s, g) => s + (Number(g.bundles) || 0), 0);
+
+        const aPcs = matching.reduce((s, g) => s + (Number(g.qty) || 0), 0);
+        const aBdl = matching.reduce((s, g) => s + (Number(g.bundles) || 0), 0);
+
+        const recipMap = new Map();
+        matching.forEach(g => {
+            const rName = (g.issuedTo || 'Party').trim();
+            const rk = normalizeKey(rName);
+            const prev = recipMap.get(rk) || {
+                name: rName,
+                dailyPcs: 0,
+                monthPcs: 0,
+                pcs: 0,
+                bdl: 0,
+                dispatches: 0,
+                lastDate: g.date
+            };
+            const q = Number(g.qty) || 0;
+            prev.pcs += q;
+            prev.bdl += (Number(g.bundles) || 0);
+            prev.dispatches += 1;
+            if (isDailyEntry(g.date)) prev.dailyPcs += q;
+            if (inPeriod(g.date, 'MONTH')) prev.monthPcs += q;
+            if (g.date > prev.lastDate) prev.lastDate = g.date;
+            recipMap.set(rk, prev);
+        });
+
+        const recipients = Array.from(recipMap.values()).sort((a, b) => b.pcs - a.pcs);
+        return { matching, dPcs, dBdl, mPcs, mBdl, aPcs, aBdl, recipients };
+    }
+
+    function shareStockTypeWA(typeName) {
+        const b = getStockTypeBreakdown(typeName);
+        const partyLines = b.recipients.length > 0
+            ? b.recipients.map((r, i) => `${i + 1}. *${r.name}*: *${r.pcs} Pcs* (${r.bdl} Bdl) | Month: ${r.monthPcs} Pcs [${r.lastDate}]`).join('\n')
+            : '• No dispatches recorded yet.';
+
+        const msg =
+`*${COMPANY_NAME.toUpperCase()}*
+_${COMPANY_ADDR}_
+Tel: ${COMPANY_PHONE}
+━━━━━━━━━━━━━━━━━━━━
+*STOCK TYPE REPORT: ${typeName.toUpperCase()}*
+• *Daily (Today):* ${b.dPcs} Pcs (${b.dBdl} Bdl)
+• *Monthly (${monthISO()}):* ${b.mPcs} Pcs (${b.mBdl} Bdl)
+• *All-Time Total:* *${b.aPcs} Pcs* (${b.aBdl} Bdl)
+━━━━━━━━━━━━━━━━━━━━
+*PARTY-WISE BREAKDOWN (${b.recipients.length} PARTIES):*
+${partyLines}
+━━━━━━━━━━━━━━━━━━━━`;
+
+        window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function exportStockTypePDF(typeName) {
+        const b = getStockTypeBreakdown(typeName);
+        const rows = b.matching.map(g => [
+            g.date,
+            g.issuedTo,
+            Number(g.bundles) > 0 ? `${g.bundles} Bdl` : '-',
+            `${g.qty} Pcs`,
+            g.note || '-'
+        ]);
+
+        generateStyledPDF(
+            `Al-Nouf-Type-${typeName.replace(/\s+/g, '-')}-${todayISO()}.pdf`,
+            'STOCK TYPE LEDGER',
+            [
+                `Stock Type: ${typeName}`,
+                `Total Parties: ${b.recipients.length}   |   Dispatches: ${b.matching.length}`,
+                `Report Month: ${monthISO()}`
+            ],
+            [
+                `Daily (Today): ${b.dPcs} Pcs (${b.dBdl} Bdl)`,
+                `Monthly (${monthISO()}): ${b.mPcs} Pcs (${b.mBdl} Bdl)`,
+                `All-Time Total: ${b.aPcs} Pcs (${b.aBdl} Bdl)`
+            ],
+            [
+                { label: 'Date', w: 82 },
+                { label: 'Party / Issued To', w: 185 },
+                { label: 'Bundles', w: 72 },
+                { label: 'Pieces', w: 75 },
+                { label: 'Remarks', w: 106 }
+            ],
+            rows,
+            [
+                `Today: ${b.dPcs} Pcs  |  Monthly: ${b.mPcs} Pcs`,
+                `All-Time Total (${typeName}): ${b.aPcs} Pcs (${b.aBdl} Bdl)`
+            ]
+        );
+    }
+
+    /* ==================== PARTY LEDGER ANALYTICS & EXPORT ==================== */
+    function getPartyLedgerData(partyName, targetMonth) {
+        const key = normalizeKey(partyName);
+        const dispatches = state.stockGiven.filter(g => normalizeKey(g.issuedTo) === key);
+        const payments = state.moneyReceived.filter(r => normalizeKey(r.from) === key);
+
+        const dailyDisp = dispatches.filter(g => isDailyEntry(g.date));
+        const monthDisp = dispatches.filter(g => g.date && g.date.startsWith(targetMonth));
+
+        const dPcs = dailyDisp.reduce((s, g) => s + (Number(g.qty) || 0), 0);
+        const dBdl = dailyDisp.reduce((s, g) => s + (Number(g.bundles) || 0), 0);
+
+        const mPcs = monthDisp.reduce((s, g) => s + (Number(g.qty) || 0), 0);
+        const mBdl = monthDisp.reduce((s, g) => s + (Number(g.bundles) || 0), 0);
+
+        const aPcs = dispatches.reduce((s, g) => s + (Number(g.qty) || 0), 0);
+        const aBdl = dispatches.reduce((s, g) => s + (Number(g.bundles) || 0), 0);
+
+        const mPaid = payments.filter(r => r.date && r.date.startsWith(targetMonth)).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+        const aPaid = payments.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+        const matMap = new Map();
+        dispatches.forEach(g => {
+            const mName = (g.material || 'Material').trim();
+            const mk = normalizeKey(mName);
+            const prev = matMap.get(mk) || {
+                material: mName,
+                monthPcs: 0,
+                monthBdl: 0,
+                totalPcs: 0,
+                totalBdl: 0,
+                lastDate: g.date
+            };
+            const q = Number(g.qty) || 0;
+            const b = Number(g.bundles) || 0;
+            prev.totalPcs += q;
+            prev.totalBdl += b;
+            if (g.date && g.date.startsWith(targetMonth)) {
+                prev.monthPcs += q;
+                prev.monthBdl += b;
+            }
+            if (g.date > prev.lastDate) prev.lastDate = g.date;
+            matMap.set(mk, prev);
+        });
+
+        const materials = Array.from(matMap.values()).sort((a, b) => b.monthPcs - a.monthPcs || b.totalPcs - a.totalPcs);
+        return { dispatches, payments, dPcs, dBdl, mPcs, mBdl, aPcs, aBdl, mPaid, aPaid, materials };
+    }
+
+    function sharePartyWA(partyName, targetMonth) {
+        const p = getPartyLedgerData(partyName, targetMonth);
+        const typeLines = p.materials.length > 0
+            ? p.materials.map((m, i) => `${i + 1}. *${m.material}*: Month *${m.monthPcs} Pcs* (${m.monthBdl} Bdl) | Total: *${m.totalPcs} Pcs*`).join('\n')
+            : '• No stock dispatched yet.';
+
+        const msg =
+`*${COMPANY_NAME.toUpperCase()}*
+_${COMPANY_ADDR}_
+Tel: ${COMPANY_PHONE}
+━━━━━━━━━━━━━━━━━━━━
+*PARTY STOCK STATEMENT*
+• *Party Name:* *${partyName}*
+• *Selected Month (${targetMonth}):* *${p.mPcs} Pcs* (${p.mBdl} Bdl)
+• *Today:* ${p.dPcs} Pcs (${p.dBdl} Bdl)
+• *All-Time Stock:* *${p.aPcs} Pcs* (${p.aBdl} Bdl)
+• *Money Received:* ${fmtAED(p.aPaid)} (Month: ${fmtAED(p.mPaid)})
+━━━━━━━━━━━━━━━━━━━━
+*STOCK TYPES TAKEN BY PARTY:*
+${typeLines}
+━━━━━━━━━━━━━━━━━━━━`;
+
+        window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function exportPartyPDF(partyName, targetMonth) {
+        const p = getPartyLedgerData(partyName, targetMonth);
+        const rows = p.dispatches.map(g => [
+            g.date,
+            g.material,
+            Number(g.bundles) > 0 ? `${g.bundles} Bdl` : '-',
+            `${g.qty} Pcs`,
+            g.date && g.date.startsWith(targetMonth) ? targetMonth : 'Earlier'
+        ]);
+
+        generateStyledPDF(
+            `Al-Nouf-Party-${partyName.replace(/\s+/g, '-')}-${targetMonth}.pdf`,
+            'PARTY LEDGER',
+            [
+                `Party Name: ${partyName}`,
+                `Selected Month: ${targetMonth}   |   Dispatches: ${p.dispatches.length}`,
+                `Money Received: ${fmtAED(p.aPaid)} (Month: ${fmtAED(p.mPaid)})`
+            ],
+            [
+                `Today: ${p.dPcs} Pcs (${p.dBdl} Bdl)`,
+                `Month (${targetMonth}): ${p.mPcs} Pcs (${p.mBdl} Bdl)`,
+                `All-Time Total: ${p.aPcs} Pcs (${p.aBdl} Bdl)`
+            ],
+            [
+                { label: 'Date', w: 82 },
+                { label: 'Stock Type / Material', w: 195 },
+                { label: 'Bundles', w: 75 },
+                { label: 'Pieces', w: 80 },
+                { label: 'Period', w: 88 }
+            ],
+            rows,
+            [
+                `Month (${targetMonth}): ${p.mPcs} Pcs (${p.mBdl} Bdl)`,
+                `All-Time Stock Taken: ${p.aPcs} Pcs (${p.aBdl} Bdl)`
+            ]
+        );
+    }
+
+    /* ==================== SINGLE ENTRY WHATSAPP & PDF ==================== */
     function formatBundleText(g) {
         if (Number(g.bundles) > 0 && Number(g.perBundle) > 0) {
             return `${g.bundles} Bundles x ${g.perBundle} Pcs = ${g.qty} Pcs`;
@@ -2110,6 +2852,8 @@ _Thank you for your business._`;
 
     function shareMoneyWA(r) {
         if (!r) return;
+        const modeLine = r.payMode ? `\n• *Method:* ${r.payMode}` : '';
+        const slipLine = r.slipData ? `\n• *Bank Slip:* Attached & Verified` : '';
         const noteLine = r.note ? `\n• *Reference:* ${r.note}` : '';
         const msg =
 `*${COMPANY_NAME.toUpperCase()}*
@@ -2118,7 +2862,7 @@ Tel: ${COMPANY_PHONE}
 ━━━━━━━━━━━━━━━━━━━━
 *PAYMENT RECEIPT*
 • *Received From:* ${r.from}
-• *Date:* ${r.date}${noteLine}
+• *Date:* ${r.date}${modeLine}${slipLine}${noteLine}
 • *Amount Received:* *${fmtAED(r.amount)}*
 ━━━━━━━━━━━━━━━━━━━━
 _Payment received with thanks._`;
@@ -2128,26 +2872,28 @@ _Payment received with thanks._`;
 
     function exportMoneyPDF(r) {
         if (!r) return;
+        const modeStr = r.payMode || 'Cash';
+        const slipStr = r.slipData ? ' (Bank Slip Attached)' : '';
         generateStyledPDF(
             `Al-Nouf-Receipt-${r.from.replace(/\s+/g, '-')}-${r.date}.pdf`,
             'PAYMENT RECEIPT',
             [
                 `Received From: ${r.from}`,
                 `Receipt Date: ${r.date}`,
-                r.note ? `Reference: ${r.note}` : 'Payment Status: Received'
+                `Method: ${modeStr}${slipStr}`
             ],
             [
                 `Receipt No: #${String(r.id).slice(-6)}`,
-                `Currency: AED`,
+                r.note ? `Ref: ${r.note}` : 'Status: Received',
                 `Amount: ${fmtAED(r.amount)}`
             ],
             [
-                { label: 'Date', w: 95 },
-                { label: 'Received From', w: 185 },
-                { label: 'Reference / Note', w: 140 },
+                { label: 'Date', w: 85 },
+                { label: 'Received From', w: 165 },
+                { label: 'Method / Ref', w: 170 },
                 { label: 'Amount (AED)', w: 100 }
             ],
-            [[r.date, r.from, r.note || 'Payment Received', fmtNum(r.amount)]],
+            [[r.date, r.from, `${modeStr}${r.note ? ' - ' + r.note : ''}${slipStr}`, fmtNum(r.amount)]],
             [
                 `Total Received: ${fmtAED(r.amount)}`
             ]
@@ -2190,16 +2936,20 @@ _Payment received with thanks._`;
             fileTag = `Range-${s}-to-${e}`;
         }
 
-        const given = recCatFilter === 'MONEY' ? [] : state.stockGiven.filter(g => {
+        const includeStock = (recCatFilter === 'ALL' || recCatFilter === 'STOCK');
+        const includeMoney = (recCatFilter === 'ALL' || recCatFilter === 'MONEY' || recCatFilter === 'SLIP_ONLY');
+
+        const given = !includeStock ? [] : state.stockGiven.filter(g => {
             if (!matchDate(g.date)) return false;
             if (!q) return true;
             return normalizeKey(g.material).includes(q) || normalizeKey(g.issuedTo).includes(q) || normalizeKey(g.note).includes(q);
         });
 
-        const received = recCatFilter === 'STOCK' ? [] : state.moneyReceived.filter(r => {
+        const received = !includeMoney ? [] : state.moneyReceived.filter(r => {
             if (!matchDate(r.date)) return false;
+            if (recCatFilter === 'SLIP_ONLY' && !r.slipData) return false;
             if (!q) return true;
-            return normalizeKey(r.from).includes(q) || normalizeKey(r.note).includes(q);
+            return normalizeKey(r.from).includes(q) || normalizeKey(r.note).includes(q) || normalizeKey(r.payMode).includes(q);
         });
 
         return { given, received, periodTitle, fileTag };
@@ -2216,7 +2966,7 @@ _Payment received with thanks._`;
             : '• No stock dispatches in selected period.';
 
         const moneyLines = received.length > 0
-            ? received.map((r, i) => `${i + 1}. *${r.from}*: *${fmtAED(r.amount)}* [${r.date}]`).join('\n')
+            ? received.map((r, i) => `${i + 1}. *${r.from}*: *${fmtAED(r.amount)}* (${r.payMode || 'Cash'}${r.slipData ? ' + Slip' : ''}) [${r.date}]`).join('\n')
             : '• No payments received in selected period.';
 
         const msg =
@@ -2249,7 +2999,7 @@ ${moneyLines}
             rows.push([g.date, 'Stock Given', g.issuedTo, `${g.material} (${formatBundleText(g)})`]);
         });
         received.forEach(r => {
-            rows.push([r.date, 'Money Received', r.from, fmtAED(r.amount)]);
+            rows.push([r.date, `Money (${r.payMode || 'Cash'})`, r.from, `${fmtAED(r.amount)}${r.slipData ? ' [Slip]' : ''}`]);
         });
 
         generateStyledPDF(
@@ -2279,29 +3029,80 @@ ${moneyLines}
         );
     }
 
-    /* ==================== MODAL OPENERS & RECORD SAVERS ==================== */
-    function openGiveModal(preselectMaterial) {
-        document.getElementById('gv-material').value = preselectMaterial || '';
-        document.getElementById('gv-to').value = '';
-        document.getElementById('gv-bundles').value = '';
-        const matched = preselectMaterial ? state.stockTypes.find(t => normalizeKey(t.name) === normalizeKey(preselectMaterial)) : null;
-        document.getElementById('gv-per-bundle').value = (matched && matched.defaultPerBundle > 0) ? matched.defaultPerBundle : '';
-        document.getElementById('gv-total-pcs').value = '';
-        document.getElementById('gv-date').value = todayISO();
-        document.getElementById('gv-note').value = '';
+    /* ==================== MODAL OPENERS (NEW & EDIT) & RECORD SAVERS ==================== */
+    function openGiveModal(preselectMaterial, preselectParty, editEntry) {
+        closeAllDropdowns();
+        const titleEl = document.getElementById('modal-give-title');
+        const submitEl = document.getElementById('btn-gv-submit');
+        const editIdEl = document.getElementById('gv-edit-id');
 
-        renderStockTypeDropdownMenu(preselectMaterial || '');
-        renderPartyDropdownMenu('menu-issued-to', '', 'gv-to');
+        if (editEntry) {
+            editIdEl.value = editEntry.id;
+            titleEl.textContent = 'Edit Stock Entry';
+            submitEl.textContent = 'Update Stock Entry';
+            document.getElementById('gv-material').value = editEntry.material || '';
+            document.getElementById('gv-to').value = editEntry.issuedTo || '';
+            document.getElementById('gv-bundles').value = Number(editEntry.bundles) > 0 ? editEntry.bundles : '';
+            document.getElementById('gv-per-bundle').value = Number(editEntry.perBundle) > 0 ? editEntry.perBundle : '';
+            document.getElementById('gv-total-pcs').value = editEntry.qty || '';
+            document.getElementById('gv-date').value = editEntry.date || todayISO();
+            document.getElementById('gv-note').value = editEntry.note || '';
+        } else {
+            editIdEl.value = '';
+            titleEl.textContent = 'Give Stock';
+            submitEl.textContent = 'Save Stock Given';
+            document.getElementById('gv-material').value = preselectMaterial || '';
+            document.getElementById('gv-to').value = preselectParty || '';
+            document.getElementById('gv-bundles').value = '';
+            const matched = preselectMaterial ? state.stockTypes.find(t => normalizeKey(t.name) === normalizeKey(preselectMaterial)) : null;
+            document.getElementById('gv-per-bundle').value = (matched && matched.defaultPerBundle > 0) ? matched.defaultPerBundle : '';
+            document.getElementById('gv-total-pcs').value = '';
+            document.getElementById('gv-date').value = todayISO();
+            document.getElementById('gv-note').value = '';
+        }
+
+        renderStockTypeDropdownMenu(document.getElementById('gv-material').value);
+        renderPartyDropdownMenu('menu-issued-to', document.getElementById('gv-to').value, 'gv-to');
+        renderDateDropdownMenu('menu-gv-date', 'gv-date', 'dd-gv-date');
         openModal('modal-give');
     }
 
-    function openMoneyModal() {
-        document.getElementById('rc-from').value = '';
-        document.getElementById('rc-amount').value = '';
-        document.getElementById('rc-date').value = todayISO();
-        document.getElementById('rc-note').value = '';
+    function openMoneyModal(editEntry) {
+        closeAllDropdowns();
+        const titleEl = document.getElementById('modal-money-title');
+        const submitEl = document.getElementById('btn-rc-submit');
+        const editIdEl = document.getElementById('rc-edit-id');
+        document.getElementById('rc-slip-input').value = '';
 
-        renderPartyDropdownMenu('menu-received-from', '', 'rc-from');
+        if (editEntry) {
+            editIdEl.value = editEntry.id;
+            titleEl.textContent = 'Edit Money Received';
+            submitEl.textContent = 'Update Money Entry';
+            document.getElementById('rc-from').value = editEntry.from || '';
+            document.getElementById('rc-amount').value = editEntry.amount || '';
+            document.getElementById('rc-date').value = editEntry.date || todayISO();
+            document.getElementById('rc-note').value = editEntry.note || '';
+            currentPayMode = editEntry.payMode || 'Cash';
+            pendingSlipDataUrl = editEntry.slipData || '';
+        } else {
+            editIdEl.value = '';
+            titleEl.textContent = 'Receive Money';
+            submitEl.textContent = 'Save Money Received';
+            document.getElementById('rc-from').value = '';
+            document.getElementById('rc-amount').value = '';
+            document.getElementById('rc-date').value = todayISO();
+            document.getElementById('rc-note').value = '';
+            currentPayMode = 'Cash';
+            pendingSlipDataUrl = '';
+        }
+
+        document.querySelectorAll('[data-action="set-pay-mode"]').forEach(b => {
+            b.classList.toggle('active', b.dataset.mode === currentPayMode);
+        });
+        updateSlipPreviewUI();
+
+        renderPartyDropdownMenu('menu-received-from', document.getElementById('rc-from').value, 'rc-from');
+        renderDateDropdownMenu('menu-rc-date', 'rc-date', 'dd-rc-date');
         openModal('modal-money');
     }
 
@@ -2317,6 +3118,7 @@ ${moneyLines}
 
         if (!form.reportValidity()) return null;
 
+        const editId = document.getElementById('gv-edit-id').value;
         const material = document.getElementById('gv-material').value.trim();
         const issuedTo = document.getElementById('gv-to').value.trim();
         const qty = Math.max(1, parseInt(totalInput.value, 10) || 0);
@@ -2324,7 +3126,7 @@ ${moneyLines}
         const note = document.getElementById('gv-note').value.trim();
 
         const entry = {
-            id: 'gv_' + Date.now(),
+            id: editId || ('gv_' + Date.now()),
             material,
             issuedTo,
             bundles: bdl,
@@ -2334,10 +3136,17 @@ ${moneyLines}
             note
         };
 
-        state.stockGiven.unshift(entry);
+        if (editId) {
+            const idx = state.stockGiven.findIndex(g => g.id === editId);
+            if (idx >= 0) state.stockGiven[idx] = entry;
+            else state.stockGiven.unshift(entry);
+        } else {
+            state.stockGiven.unshift(entry);
+        }
+
         closeModal('modal-give');
         autoSaveAll(false);
-        showToast(`Saved ${qty} Pcs (${material}) to ${issuedTo}`);
+        showToast(`${editId ? 'Updated' : 'Saved'} ${qty} Pcs (${material}) to ${issuedTo}`);
         return entry;
     }
 
@@ -2345,23 +3154,34 @@ ${moneyLines}
         const form = document.getElementById('form-money');
         if (!form.reportValidity()) return null;
 
+        const editId = document.getElementById('rc-edit-id').value;
         const from = document.getElementById('rc-from').value.trim();
         const amount = Number(document.getElementById('rc-amount').value) || 0;
         const date = document.getElementById('rc-date').value || todayISO();
         const note = document.getElementById('rc-note').value.trim();
 
         const entry = {
-            id: 'rc_' + Date.now(),
+            id: editId || ('rc_' + Date.now()),
             from,
             amount,
             date,
-            note
+            payMode: currentPayMode,
+            note,
+            slipData: pendingSlipDataUrl || ''
         };
 
-        state.moneyReceived.unshift(entry);
+        if (editId) {
+            const idx = state.moneyReceived.findIndex(r => r.id === editId);
+            if (idx >= 0) state.moneyReceived[idx] = entry;
+            else state.moneyReceived.unshift(entry);
+        } else {
+            state.moneyReceived.unshift(entry);
+        }
+
+        pendingSlipDataUrl = '';
         closeModal('modal-money');
         autoSaveAll(false);
-        showToast(`Saved ${fmtAED(amount)} from ${from}`);
+        showToast(`${editId ? 'Updated' : 'Saved'} ${fmtAED(amount)} from ${from}`);
         return entry;
     }
 
@@ -2370,12 +3190,13 @@ ${moneyLines}
         const calcTag = (Number(g.bundles) > 0 && Number(g.perBundle) > 0)
             ? `${g.bundles} Bdl × ${g.perBundle} = ${g.qty} Pcs`
             : `${g.qty} Pcs`;
+        const isConfirming = pendingDeleteId === g.id;
         return `
             <div class="dispatch-card">
                 <div class="entry-top">
                     <div style="min-width:0;flex:1;">
                         <div class="dispatch-recipient">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan-bright)" stroke-width="2.4"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan-bright)" stroke-width="2.4" style="flex-shrink:0;"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                             <span>To: ${esc(g.issuedTo)}</span>
                         </div>
                         <div class="dispatch-material">Stock: ${esc(g.material)}</div>
@@ -2386,32 +3207,41 @@ ${moneyLines}
                 <div class="entry-bar">
                     <button type="button" class="btn btn-wa btn-xs" data-action="gv-wa" data-id="${esc(g.id)}">WhatsApp</button>
                     <button type="button" class="btn btn-pdf btn-xs" data-action="gv-pdf" data-id="${esc(g.id)}">PDF</button>
-                    <button type="button" class="btn btn-ghost btn-xs" data-action="gv-del" data-id="${esc(g.id)}">Delete</button>
+                    <button type="button" class="btn btn-ghost btn-xs" data-action="gv-edit" data-id="${esc(g.id)}">Edit</button>
+                    <button type="button" class="btn ${isConfirming ? 'btn-rose' : 'btn-ghost'} btn-xs" data-action="gv-del" data-id="${esc(g.id)}">${isConfirming ? 'Confirm?' : 'Del'}</button>
                 </div>
             </div>
         `;
     }
 
     function renderMoneyEntryHTML(r) {
+        const hasSlip = Boolean(r.slipData);
+        const modeBadge = r.payMode ? `<span class="pill-badge pb-cyan">${esc(r.payMode)}</span>` : '';
+        const slipBadge = hasSlip ? `<span class="pill-badge pb-amber">Bank Slip</span>` : '';
+        const isConfirming = pendingDeleteId === r.id;
+
         return `
             <div class="glass-card">
                 <div class="entry-top">
                     <div style="min-width:0;flex:1;">
                         <div class="entry-title">${esc(r.from)}</div>
                         <div class="entry-sub">${esc(r.date)}${r.note ? ' • ' + esc(r.note) : ''}</div>
+                        ${(modeBadge || slipBadge) ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">${modeBadge}${slipBadge}</div>` : ''}
                     </div>
                     <div class="tabular t-mint display-font" style="font-size:15.5px;font-weight:700;flex-shrink:0;">${fmtAED(r.amount)}</div>
                 </div>
-                <div class="entry-bar">
+                <div class="entry-bar ${hasSlip ? 'entry-bar-5' : ''}">
+                    ${hasSlip ? `<button type="button" class="btn btn-slip btn-xs" data-action="rc-view-slip" data-id="${esc(r.id)}">Slip</button>` : ''}
                     <button type="button" class="btn btn-wa btn-xs" data-action="rc-wa" data-id="${esc(r.id)}">WhatsApp</button>
                     <button type="button" class="btn btn-pdf btn-xs" data-action="rc-pdf" data-id="${esc(r.id)}">PDF</button>
-                    <button type="button" class="btn btn-ghost btn-xs" data-action="rc-del" data-id="${esc(r.id)}">Delete</button>
+                    <button type="button" class="btn btn-ghost btn-xs" data-action="rc-edit" data-id="${esc(r.id)}">Edit</button>
+                    <button type="button" class="btn ${isConfirming ? 'btn-rose' : 'btn-ghost'} btn-xs" data-action="rc-del" data-id="${esc(r.id)}">${isConfirming ? 'Confirm?' : 'Del'}</button>
                 </div>
             </div>
         `;
     }
 
-    /* ==================== RENDER ALL 5 TABS ==================== */
+    /* ==================== RENDER ALL 6 TABS ==================== */
     function renderOverview() {
         document.getElementById('header-date-label').textContent = `Today: ${todayISO()}`;
         renderNewDayBanner();
@@ -2486,87 +3316,163 @@ ${moneyLines}
         const el = document.getElementById('tp-cards-list');
 
         if (state.stockTypes.length === 0) {
-            el.innerHTML = '<div class="empty-box">No stock types recorded yet. Whenever you give stock, its type is saved here automatically with Daily, Monthly, Total &amp; Recipient details.</div>';
+            el.innerHTML = '<div class="empty-box">No stock types recorded yet. Whenever you give stock, its type is saved here automatically with Daily, Monthly, Total &amp; Party details.</div>';
             return;
         }
 
         el.innerHTML = state.stockTypes.map(t => {
-            const key = normalizeKey(t.name);
-            const matching = state.stockGiven.filter(g => normalizeKey(g.material) === key);
+            const b = getStockTypeBreakdown(t.name);
 
-            const dailyList = matching.filter(g => isDailyEntry(g.date));
-            const monthList = matching.filter(g => inPeriod(g.date, 'MONTH'));
-
-            const dPcs = dailyList.reduce((s, g) => s + (Number(g.qty) || 0), 0);
-            const dBdl = dailyList.reduce((s, g) => s + (Number(g.bundles) || 0), 0);
-
-            const mPcs = monthList.reduce((s, g) => s + (Number(g.qty) || 0), 0);
-            const mBdl = monthList.reduce((s, g) => s + (Number(g.bundles) || 0), 0);
-
-            const aPcs = matching.reduce((s, g) => s + (Number(g.qty) || 0), 0);
-            const aBdl = matching.reduce((s, g) => s + (Number(g.bundles) || 0), 0);
-
-            // Group recipients ("Kis ko diya") for this Stock Type
-            const recipMap = new Map();
-            matching.forEach(g => {
-                const rName = (g.issuedTo || 'Customer').trim();
-                const rk = normalizeKey(rName);
-                const prev = recipMap.get(rk) || { name: rName, pcs: 0, bdl: 0, lastDate: g.date };
-                prev.pcs += (Number(g.qty) || 0);
-                prev.bdl += (Number(g.bundles) || 0);
-                if (g.date > prev.lastDate) prev.lastDate = g.date;
-                recipMap.set(rk, prev);
-            });
-
-            const recipArray = Array.from(recipMap.values()).sort((a, b) => b.pcs - a.pcs);
-
-            const recipHTML = recipArray.length === 0
-                ? '<div style="font-size:11px;color:var(--text-dim);">No recipients yet</div>'
-                : recipArray.map(r => `
-                    <div class="recip-row">
-                        <span class="recip-name">${esc(r.name)}</span>
-                        <span class="recip-qty tabular">${r.pcs} Pcs (${r.bdl} Bdl) • ${esc(r.lastDate)}</span>
+            const recipHTML = b.recipients.length === 0
+                ? '<div style="font-size:11.5px;color:var(--text-dim);">No parties received this stock yet</div>'
+                : b.recipients.map(r => `
+                    <div class="recip-item-box">
+                        <div class="recip-item-top">
+                            <span class="recip-full-name">${esc(r.name)}</span>
+                            <span class="recip-total-tag tabular">${r.pcs} Pcs (${r.bdl} Bdl)</span>
+                        </div>
+                        <div class="recip-item-meta">
+                            <span>Today: <strong class="t-amber">${r.dailyPcs} Pcs</strong> • Month: <strong class="t-cyan">${r.monthPcs} Pcs</strong></span>
+                            <span>Last: ${esc(r.lastDate)}</span>
+                        </div>
                     </div>
                 `).join('');
 
             return `
                 <div class="type-ledger-card">
                     <div class="type-header">
-                        <div>
+                        <div style="min-width:0;flex:1;">
                             <div class="type-title">${esc(t.name)}</div>
-                            <div style="font-size:11px;color:var(--text-sub);">${matching.length} total dispatches • ${recipArray.length} recipients</div>
+                            <div style="font-size:11px;color:var(--text-sub);margin-top:2px;">${b.matching.length} total dispatches • ${b.recipients.length} ${b.recipients.length === 1 ? 'party' : 'parties'}</div>
                         </div>
                         <button type="button" class="btn btn-amber btn-xs" data-action="add-more-type" data-name="${esc(t.name)}">+ Give This Type</button>
                     </div>
 
                     <div class="type-stats-row">
                         <div class="t-stat">
-                            <div class="t-stat-lbl">Today (Daily)</div>
-                            <div class="t-stat-val tabular t-amber">${dPcs} Pcs</div>
-                            <div class="t-stat-sub">${dBdl} Bdl</div>
+                            <div class="t-stat-lbl">Daily (Today)</div>
+                            <div class="t-stat-val tabular t-amber">${b.dPcs} Pcs</div>
+                            <div class="t-stat-sub">${b.dBdl} Bdl</div>
                         </div>
                         <div class="t-stat">
                             <div class="t-stat-lbl">Monthly</div>
-                            <div class="t-stat-val tabular t-cyan">${mPcs} Pcs</div>
-                            <div class="t-stat-sub">${mBdl} Bdl</div>
+                            <div class="t-stat-val tabular t-cyan">${b.mPcs} Pcs</div>
+                            <div class="t-stat-sub">${b.mBdl} Bdl</div>
                         </div>
                         <div class="t-stat">
                             <div class="t-stat-lbl">Total Given</div>
-                            <div class="t-stat-val tabular t-mint">${aPcs} Pcs</div>
-                            <div class="t-stat-sub">${aBdl} Bdl</div>
+                            <div class="t-stat-val tabular t-mint">${b.aPcs} Pcs</div>
+                            <div class="t-stat-sub">${b.aBdl} Bdl</div>
                         </div>
                     </div>
 
                     <div class="recipients-panel">
                         <div class="recip-head">
-                            <span>Issued To (Recipients Breakdown)</span>
-                            <span>${recipArray.length} ${recipArray.length === 1 ? 'Party' : 'Parties'}</span>
+                            <span>Issued To (Party-Wise Pcs)</span>
+                            <span>${b.recipients.length} ${b.recipients.length === 1 ? 'Party' : 'Parties'}</span>
                         </div>
                         ${recipHTML}
+                    </div>
+
+                    <div class="card-export-bar">
+                        <button type="button" class="btn btn-wa btn-xs" data-action="type-wa" data-name="${esc(t.name)}">WhatsApp Type Report</button>
+                        <button type="button" class="btn btn-pdf btn-xs" data-action="type-pdf" data-name="${esc(t.name)}">Download Type PDF</button>
                     </div>
                 </div>
             `;
         }).join('');
+    }
+
+    function renderPartiesTab() {
+        const monthInput = document.getElementById('pt-month-input');
+        if (monthInput && !monthInput.value) monthInput.value = partySelectedMonth;
+        const targetMonth = (monthInput && monthInput.value) ? monthInput.value : monthISO();
+        partySelectedMonth = targetMonth;
+
+        const q = normalizeKey(document.getElementById('pt-search-input') ? document.getElementById('pt-search-input').value : '');
+        const allParties = getSavedPartiesList();
+        const filteredParties = allParties.filter(p => !q || normalizeKey(p.name).includes(q));
+
+        let totalMonthPcs = 0;
+        let totalAllPcs = 0;
+
+        const cardsHTML = filteredParties.map(partyObj => {
+            const p = getPartyLedgerData(partyObj.name, targetMonth);
+            totalMonthPcs += p.mPcs;
+            totalAllPcs += p.aPcs;
+
+            const matBreakdownHTML = p.materials.length === 0
+                ? '<div style="font-size:11.5px;color:var(--text-dim);">No stock dispatched to this party yet</div>'
+                : p.materials.map(m => `
+                    <div class="recip-item-box">
+                        <div class="recip-item-top">
+                            <span class="recip-full-name">${esc(m.material)}</span>
+                            <span class="recip-total-tag tabular">Month: ${m.monthPcs} Pcs</span>
+                        </div>
+                        <div class="recip-item-meta">
+                            <span>Total Given: <strong class="t-mint">${m.totalPcs} Pcs (${m.totalBdl} Bdl)</strong></span>
+                            <span>Last: ${esc(m.lastDate)}</span>
+                        </div>
+                    </div>
+                `).join('');
+
+            const paidBadge = p.aPaid > 0
+                ? `<span class="pill-badge pb-mint tabular">Paid: ${fmtAED(p.aPaid)}</span>`
+                : '';
+
+            return `
+                <div class="party-ledger-card">
+                    <div class="type-header">
+                        <div style="min-width:0;flex:1;">
+                            <div class="type-title">${esc(partyObj.name)}</div>
+                            <div style="font-size:11px;color:var(--text-sub);margin-top:2px;">${p.dispatches.length} dispatches • ${p.materials.length} stock types</div>
+                            ${paidBadge ? `<div style="margin-top:5px;">${paidBadge}</div>` : ''}
+                        </div>
+                        <button type="button" class="btn btn-amber btn-xs" data-action="give-to-party" data-party="${esc(partyObj.name)}">+ Give Stock</button>
+                    </div>
+
+                    <div class="type-stats-row">
+                        <div class="t-stat">
+                            <div class="t-stat-lbl">Today</div>
+                            <div class="t-stat-val tabular t-amber">${p.dPcs} Pcs</div>
+                            <div class="t-stat-sub">${p.dBdl} Bdl</div>
+                        </div>
+                        <div class="t-stat">
+                            <div class="t-stat-lbl">Month (${esc(targetMonth)})</div>
+                            <div class="t-stat-val tabular t-cyan">${p.mPcs} Pcs</div>
+                            <div class="t-stat-sub">${p.mBdl} Bdl</div>
+                        </div>
+                        <div class="t-stat">
+                            <div class="t-stat-lbl">All-Time Total</div>
+                            <div class="t-stat-val tabular t-mint">${p.aPcs} Pcs</div>
+                            <div class="t-stat-sub">${p.aBdl} Bdl</div>
+                        </div>
+                    </div>
+
+                    <div class="recipients-panel">
+                        <div class="recip-head">
+                            <span>Stock Types Taken By Party</span>
+                            <span>${p.materials.length} ${p.materials.length === 1 ? 'Type' : 'Types'}</span>
+                        </div>
+                        ${matBreakdownHTML}
+                    </div>
+
+                    <div class="card-export-bar">
+                        <button type="button" class="btn btn-wa btn-xs" data-action="party-wa" data-party="${esc(partyObj.name)}">WhatsApp Party</button>
+                        <button type="button" class="btn btn-pdf btn-xs" data-action="party-pdf" data-party="${esc(partyObj.name)}">Download Party PDF</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        document.getElementById('pt-count').textContent = filteredParties.length;
+        document.getElementById('pt-month-pcs').textContent = totalMonthPcs + ' Pcs';
+        document.getElementById('pt-month-lbl').textContent = targetMonth;
+        document.getElementById('pt-all-pcs').textContent = totalAllPcs + ' Pcs';
+
+        document.getElementById('pt-cards-list').innerHTML = filteredParties.length === 0
+            ? '<div class="empty-box">No party records found yet. Give stock or receive money to create a party ledger automatically.</div>'
+            : cardsHTML;
     }
 
     function renderReceivedTab() {
@@ -2596,20 +3502,44 @@ ${moneyLines}
         } else if (recMode === 'DATE') {
             inputsBox.innerHTML = `
                 <div>
-                    <label class="fl">Select Specific Date</label>
-                    <input type="date" id="rec-single-date-input" class="fc" style="height:38px;" value="${esc(recSingleDate)}">
+                    <label class="fl">Select Date (Tap ▼ or Pick)</label>
+                    <div class="dd-wrap" id="dd-rec-single-date">
+                        <div class="dd-input-group dd-input-group--date">
+                            <input type="date" id="rec-single-date-input" class="fc" style="height:38px;" value="${esc(recSingleDate)}">
+                            <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-rec-single-date" aria-label="Select Date">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                            </button>
+                        </div>
+                        <div class="dd-menu" id="menu-rec-single-date"></div>
+                    </div>
                 </div>
             `;
         } else if (recMode === 'RANGE') {
             inputsBox.innerHTML = `
                 <div class="row-2">
                     <div>
-                        <label class="fl">From Date</label>
-                        <input type="date" id="rec-from-date-input" class="fc" style="height:38px;" value="${esc(recFromDate)}">
+                        <label class="fl">From Date (Tap ▼)</label>
+                        <div class="dd-wrap" id="dd-rec-from-date">
+                            <div class="dd-input-group dd-input-group--date">
+                                <input type="date" id="rec-from-date-input" class="fc" style="height:38px;font-size:12px;" value="${esc(recFromDate)}">
+                                <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-rec-from-date" aria-label="From Date">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                            </div>
+                            <div class="dd-menu dd-menu--wide-right" id="menu-rec-from-date"></div>
+                        </div>
                     </div>
                     <div>
-                        <label class="fl">To Date</label>
-                        <input type="date" id="rec-to-date-input" class="fc" style="height:38px;" value="${esc(recToDate)}">
+                        <label class="fl">To Date (Tap ▼)</label>
+                        <div class="dd-wrap" id="dd-rec-to-date">
+                            <div class="dd-input-group dd-input-group--date">
+                                <input type="date" id="rec-to-date-input" class="fc" style="height:38px;font-size:12px;" value="${esc(recToDate)}">
+                                <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-rec-to-date" aria-label="To Date">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                                </button>
+                            </div>
+                            <div class="dd-menu dd-menu--wide-left" id="menu-rec-to-date"></div>
+                        </div>
                     </div>
                 </div>
             `;
@@ -2640,6 +3570,7 @@ ${moneyLines}
         renderOverview();
         renderGiveStockTab();
         renderStockTypesTab();
+        renderPartiesTab();
         renderReceivedTab();
         renderRecordsTab();
         renderCloudModalBody();
@@ -2647,7 +3578,14 @@ ${moneyLines}
 
     /* ==================== EVENT LISTENERS ==================== */
     document.addEventListener('click', ev => {
-        // Custom dropdown toggle button
+        const ddClose = ev.target.closest('[data-dd-close]');
+        if (ddClose) {
+            ev.stopPropagation();
+            const wrap = document.getElementById(ddClose.dataset.ddClose);
+            if (wrap) wrap.classList.remove('open');
+            return;
+        }
+
         const ddToggle = ev.target.closest('[data-dd-toggle]');
         if (ddToggle) {
             ev.stopPropagation();
@@ -2657,16 +3595,21 @@ ${moneyLines}
                 const isOpen = wrap.classList.contains('open');
                 closeAllDropdowns();
                 if (!isOpen) {
-                    if (targetId === 'dd-stock-type') renderStockTypeDropdownMenu('');
-                    if (targetId === 'dd-issued-to') renderPartyDropdownMenu('menu-issued-to', '', 'gv-to');
-                    if (targetId === 'dd-received-from') renderPartyDropdownMenu('menu-received-from', '', 'rc-from');
+                    if (targetId === 'dd-stock-type') renderStockTypeDropdownMenu(document.getElementById('gv-material').value);
+                    if (targetId === 'dd-issued-to') renderPartyDropdownMenu('menu-issued-to', document.getElementById('gv-to').value, 'gv-to');
+                    if (targetId === 'dd-received-from') renderPartyDropdownMenu('menu-received-from', document.getElementById('rc-from').value, 'rc-from');
+                    if (targetId === 'dd-gv-date') renderDateDropdownMenu('menu-gv-date', 'gv-date', 'dd-gv-date');
+                    if (targetId === 'dd-rc-date') renderDateDropdownMenu('menu-rc-date', 'rc-date', 'dd-rc-date');
+                    if (targetId === 'dd-party-month') renderMonthDropdownMenu('menu-party-month', 'pt-month-input', 'dd-party-month');
+                    if (targetId === 'dd-rec-single-date') renderDateDropdownMenu('menu-rec-single-date', 'rec-single-date-input', 'dd-rec-single-date');
+                    if (targetId === 'dd-rec-from-date') renderDateDropdownMenu('menu-rec-from-date', 'rec-from-date-input', 'dd-rec-from-date');
+                    if (targetId === 'dd-rec-to-date') renderDateDropdownMenu('menu-rec-to-date', 'rec-to-date-input', 'dd-rec-to-date');
                     wrap.classList.add('open');
                 }
             }
             return;
         }
 
-        // Keep clicks inside dropdown menu from immediately closing before action runs
         if (!ev.target.closest('.dd-wrap')) {
             closeAllDropdowns();
         }
@@ -2704,6 +3647,38 @@ ${moneyLines}
             if (targetInput) targetInput.value = actEl.dataset.name || '';
             closeAllDropdowns();
         }
+        else if (action === 'dd-select-date') {
+            const targetId = actEl.dataset.target;
+            const val = actEl.dataset.val;
+            const inp = document.getElementById(targetId);
+            if (inp && val) {
+                inp.value = val;
+                if (targetId === 'rec-single-date-input') { recSingleDate = val; renderRecordsTab(); }
+                if (targetId === 'rec-from-date-input') { recFromDate = val; renderRecordsTab(); }
+                if (targetId === 'rec-to-date-input') { recToDate = val; renderRecordsTab(); }
+            }
+            closeAllDropdowns();
+        }
+        else if (action === 'dd-select-month') {
+            const targetId = actEl.dataset.target;
+            const val = actEl.dataset.val;
+            const inp = document.getElementById(targetId);
+            if (inp && val) {
+                inp.value = val;
+                if (targetId === 'pt-month-input') { partySelectedMonth = val; renderPartiesTab(); }
+            }
+            closeAllDropdowns();
+        }
+        else if (action === 'dd-open-native-picker') {
+            const inp = document.getElementById(actEl.dataset.target);
+            closeAllDropdowns();
+            if (inp) {
+                inp.focus();
+                if (typeof inp.showPicker === 'function') {
+                    try { inp.showPicker(); } catch (e) {}
+                }
+            }
+        }
         else if (action === 'pick-rec-cat') {
             recCatFilter = actEl.dataset.val || 'ALL';
             document.getElementById('rec-cat-label').textContent = actEl.dataset.label || 'All (Stock + Money)';
@@ -2712,6 +3687,34 @@ ${moneyLines}
             });
             closeAllDropdowns();
             renderRecordsTab();
+        }
+        else if (action === 'set-pay-mode') {
+            currentPayMode = actEl.dataset.mode || 'Cash';
+            document.querySelectorAll('[data-action="set-pay-mode"]').forEach(b => {
+                b.classList.toggle('active', b.dataset.mode === currentPayMode);
+            });
+        }
+        else if (action === 'clear-slip') {
+            pendingSlipDataUrl = '';
+            document.getElementById('rc-slip-input').value = '';
+            updateSlipPreviewUI();
+            showToast('Bank slip removed');
+        }
+        else if (action === 'rc-view-slip') {
+            const entry = state.moneyReceived.find(r => r.id === id);
+            openSlipViewerModal(entry);
+        }
+        else if (action === 'download-slip-img') {
+            const entry = state.moneyReceived.find(r => r.id === id);
+            if (entry && entry.slipData) {
+                const a = document.createElement('a');
+                a.href = entry.slipData;
+                a.download = `Al-Nouf-Slip-${entry.from.replace(/\s+/g, '-')}-${entry.date}.jpg`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                showToast('Bank slip image downloaded');
+            }
         }
         else if (action === 'open-cloud-modal') {
             renderCloudModalBody();
@@ -2736,8 +3739,17 @@ ${moneyLines}
         }
         else if (action === 'export-filtered-wa') exportFilteredWhatsApp();
         else if (action === 'export-filtered-pdf') exportFilteredPDF();
-        else if (action === 'open-give-modal') openGiveModal('');
-        else if (action === 'add-more-type') openGiveModal(actEl.dataset.name);
+        else if (action === 'open-give-modal') openGiveModal('', '', null);
+        else if (action === 'add-more-type') openGiveModal(actEl.dataset.name, '', null);
+        else if (action === 'give-to-party') openGiveModal('', actEl.dataset.party, null);
+        else if (action === 'gv-edit') {
+            const entry = state.stockGiven.find(g => g.id === id);
+            if (entry) openGiveModal('', '', entry);
+        }
+        else if (action === 'type-wa') shareStockTypeWA(actEl.dataset.name);
+        else if (action === 'type-pdf') exportStockTypePDF(actEl.dataset.name);
+        else if (action === 'party-wa') sharePartyWA(actEl.dataset.party, partySelectedMonth);
+        else if (action === 'party-pdf') exportPartyPDF(actEl.dataset.party, partySelectedMonth);
         else if (action === 'multiply-stock') runMultiply(true);
         else if (action === 'give-save-wa') {
             const entry = saveStockGivenRecord();
@@ -2750,11 +3762,24 @@ ${moneyLines}
         else if (action === 'gv-wa') shareStockWA(state.stockGiven.find(g => g.id === id));
         else if (action === 'gv-pdf') exportStockPDF(state.stockGiven.find(g => g.id === id));
         else if (action === 'gv-del') {
+            if (pendingDeleteId !== id) {
+                pendingDeleteId = id;
+                clearTimeout(pendingDeleteTimer);
+                pendingDeleteTimer = setTimeout(() => { pendingDeleteId = ''; renderAll(); }, 3200);
+                renderAll();
+                showToast('Tap Confirm? again to delete stock entry');
+                return;
+            }
+            pendingDeleteId = '';
             state.stockGiven = state.stockGiven.filter(g => g.id !== id);
             autoSaveAll(false);
             showToast('Stock entry deleted');
         }
-        else if (action === 'open-money-modal') openMoneyModal();
+        else if (action === 'open-money-modal') openMoneyModal(null);
+        else if (action === 'rc-edit') {
+            const entry = state.moneyReceived.find(r => r.id === id);
+            if (entry) openMoneyModal(entry);
+        }
         else if (action === 'money-save-wa') {
             const entry = saveMoneyReceivedRecord();
             if (entry) shareMoneyWA(entry);
@@ -2766,6 +3791,15 @@ ${moneyLines}
         else if (action === 'rc-wa') shareMoneyWA(state.moneyReceived.find(r => r.id === id));
         else if (action === 'rc-pdf') exportMoneyPDF(state.moneyReceived.find(r => r.id === id));
         else if (action === 'rc-del') {
+            if (pendingDeleteId !== id) {
+                pendingDeleteId = id;
+                clearTimeout(pendingDeleteTimer);
+                pendingDeleteTimer = setTimeout(() => { pendingDeleteId = ''; renderAll(); }, 3200);
+                renderAll();
+                showToast('Tap Confirm? again to delete payment entry');
+                return;
+            }
+            pendingDeleteId = '';
             state.moneyReceived = state.moneyReceived.filter(r => r.id !== id);
             autoSaveAll(false);
             showToast('Payment entry deleted');
@@ -2793,35 +3827,52 @@ ${moneyLines}
         }
     });
 
-    // Live filtering & auto-open for custom dropdown inputs
-    const gvMatInput = document.getElementById('gv-material');
-    gvMatInput.addEventListener('focus', () => {
-        renderStockTypeDropdownMenu(gvMatInput.value);
-        openDropdown('dd-stock-type');
+    // Bank Slip File Selection + Auto-Compression
+    document.getElementById('rc-slip-input').addEventListener('change', async ev => {
+        const file = ev.target.files[0];
+        if (!file) return;
+        const dropText = document.getElementById('slip-drop-text');
+        if (dropText) dropText.textContent = 'Processing Bank Slip...';
+        try {
+            pendingSlipDataUrl = await compressSlipImage(file);
+            if (currentPayMode === 'Cash') {
+                currentPayMode = 'Bank Transfer';
+                document.querySelectorAll('[data-action="set-pay-mode"]').forEach(b => {
+                    b.classList.toggle('active', b.dataset.mode === 'Bank Transfer');
+                });
+            }
+            updateSlipPreviewUI();
+            showToast('Bank slip attached');
+        } catch (err) {
+            pendingSlipDataUrl = '';
+            updateSlipPreviewUI();
+            showToast(err && err.message ? err.message : 'Failed to attach slip');
+        }
     });
+
+    // Filter dropdown list ONLY while typing (no unwanted pop-up on input focus)
+    const gvMatInput = document.getElementById('gv-material');
     gvMatInput.addEventListener('input', () => {
         renderStockTypeDropdownMenu(gvMatInput.value);
-        openDropdown('dd-stock-type');
+        if (document.getElementById('dd-stock-type').classList.contains('open')) {
+            openDropdown('dd-stock-type');
+        }
     });
 
     const gvToInput = document.getElementById('gv-to');
-    gvToInput.addEventListener('focus', () => {
-        renderPartyDropdownMenu('menu-issued-to', gvToInput.value, 'gv-to');
-        openDropdown('dd-issued-to');
-    });
     gvToInput.addEventListener('input', () => {
         renderPartyDropdownMenu('menu-issued-to', gvToInput.value, 'gv-to');
-        openDropdown('dd-issued-to');
+        if (document.getElementById('dd-issued-to').classList.contains('open')) {
+            openDropdown('dd-issued-to');
+        }
     });
 
     const rcFromInput = document.getElementById('rc-from');
-    rcFromInput.addEventListener('focus', () => {
-        renderPartyDropdownMenu('menu-received-from', rcFromInput.value, 'rc-from');
-        openDropdown('dd-received-from');
-    });
     rcFromInput.addEventListener('input', () => {
         renderPartyDropdownMenu('menu-received-from', rcFromInput.value, 'rc-from');
-        openDropdown('dd-received-from');
+        if (document.getElementById('dd-received-from').classList.contains('open')) {
+            openDropdown('dd-received-from');
+        }
     });
 
     document.addEventListener('change', ev => {
@@ -2834,12 +3885,17 @@ ${moneyLines}
         } else if (ev.target.id === 'rec-to-date-input') {
             recToDate = ev.target.value || todayISO();
             renderRecordsTab();
+        } else if (ev.target.id === 'pt-month-input') {
+            partySelectedMonth = ev.target.value || monthISO();
+            renderPartiesTab();
         }
     });
 
     document.addEventListener('input', ev => {
         if (ev.target.id === 'rec-search-input') {
             renderRecordsTab();
+        } else if (ev.target.id === 'pt-search-input') {
+            renderPartiesTab();
         }
     });
 
@@ -2881,9 +3937,9 @@ ${moneyLines}
         ev.target.value = '';
     });
 
-    // Background Firebase Firestore Sync (non-blocking)
-    import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async ({ initializeApp }) => {
-        const { getFirestore, doc, getDoc, setDoc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+    // Background Firebase Firestore Sync (non-blocking & Vite-safe)
+    import(/* @vite-ignore */ "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async ({ initializeApp }) => {
+        const { getFirestore, doc, getDoc, setDoc, onSnapshot } = await import(/* @vite-ignore */ "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         const ref = doc(db, 'alnouf_ledgers', 'main_ledger');
