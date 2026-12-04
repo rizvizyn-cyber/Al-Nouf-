@@ -14,10 +14,9 @@
         :root {
             color-scheme: dark;
             --bg-canvas: #07090e;
-            --glass-card: rgba(18, 22, 33, 0.82);
-            --glass-card-strong: rgba(24, 29, 44, 0.94);
-            --glass-input: rgba(9, 11, 17, 0.94);
-            --border-subtle: rgba(255, 255, 255, 0.085);
+            --glass-card: rgba(18, 22, 33, 0.86);
+            --glass-input: rgba(9, 11, 17, 0.95);
+            --border-subtle: rgba(255, 255, 255, 0.09);
             --border-bright: rgba(255, 255, 255, 0.17);
             --border-amber: rgba(235, 184, 78, 0.52);
             --amber: #EBB84E;
@@ -35,10 +34,8 @@
             --text-sub: #9CA3AF;
             --text-dim: #6B7280;
             --spring: cubic-bezier(0.22, 1, 0.36, 1);
-            --r-xl: 22px;
             --r-lg: 16px;
             --r-md: 12px;
-            --r-sm: 9px;
         }
 
         *, *::before, *::after {
@@ -84,43 +81,13 @@
         .bg-mesh {
             position: absolute;
             inset: 0;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
             background-size: 22px 22px;
             mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 85%);
             -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 85%);
         }
 
-        .glow-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: 0.4;
-        }
-
-        .orb-1 {
-            width: 260px;
-            height: 260px;
-            top: -80px;
-            right: -60px;
-            background: rgba(235, 184, 78, 0.35);
-            animation: floatSlow 14s ease-in-out infinite alternate;
-        }
-
-        .orb-2 {
-            width: 280px;
-            height: 280px;
-            bottom: 40px;
-            left: -90px;
-            background: rgba(16, 185, 129, 0.25);
-            animation: floatSlow 17s ease-in-out infinite alternate-reverse;
-        }
-
-        @keyframes floatSlow {
-            from { transform: translate(0, 0) scale(1); }
-            to { transform: translate(26px, 22px) scale(1.1); }
-        }
-
-        /* ==================== APP SHELL & SINGLE-LINE HEADER ==================== */
+        /* ==================== APP SHELL & HEADER ==================== */
         .app-shell {
             position: relative;
             z-index: 1;
@@ -130,18 +97,18 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            padding-bottom: 102px;
+            padding-bottom: 98px;
         }
 
         .top-header {
             position: sticky;
             top: 0;
             z-index: 40;
-            background: rgba(9, 11, 17, 0.88);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
+            background: rgba(9, 11, 17, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-subtle);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48), inset 0 -1px 0 rgba(235, 184, 78, 0.2);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 -1px 0 rgba(235, 184, 78, 0.2);
             padding: 11px 15px 9px;
         }
 
@@ -153,12 +120,12 @@
         }
 
         .brand-emblem {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
             background: linear-gradient(145deg, #242a3b, #10131d);
             border: 1px solid var(--border-amber);
-            box-shadow: 0 6px 18px rgba(235, 184, 78, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            box-shadow: 0 6px 16px rgba(235, 184, 78, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -167,7 +134,7 @@
 
         .company-name {
             font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-            font-size: clamp(16.5px, 4.6vw, 19.5px);
+            font-size: clamp(16px, 4.5vw, 19.5px);
             font-weight: 700;
             letter-spacing: -0.02em;
             background: linear-gradient(180deg, #FFFFFF 20%, #FCE09B 100%);
@@ -191,9 +158,6 @@
             font-size: 11px;
             font-weight: 600;
             color: var(--text-sub);
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
         }
 
         .sync-pill {
@@ -209,10 +173,8 @@
             align-items: center;
             gap: 5px;
             cursor: pointer;
-            transition: transform 0.16s var(--spring);
         }
 
-        .sync-pill:active { transform: scale(0.94); }
         .sync-pill.syncing { background: var(--amber-soft); border-color: var(--border-amber); color: var(--amber-bright); }
         .sync-pill.local { background: var(--cyan-soft); border-color: rgba(56, 189, 248, 0.35); color: var(--cyan-bright); }
 
@@ -222,25 +184,19 @@
             border-radius: 50%;
             background: currentColor;
             box-shadow: 0 0 8px currentColor;
-            animation: blink 2s infinite;
         }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
-        }
-
-        /* ==================== MAIN PANELS ==================== */
+        /* ==================== PANELS & HEADINGS ==================== */
         .main-wrap { padding: 14px; flex: 1; }
 
         .tab-panel { display: none; }
         .tab-panel.active {
             display: block;
-            animation: panelSlide 0.3s var(--spring) both;
+            animation: panelSlide 0.25s var(--spring) both;
         }
 
         @keyframes panelSlide {
-            from { opacity: 0; transform: translateY(9px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -256,7 +212,7 @@
             font-size: 11px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.07em;
             color: var(--text-sub);
         }
 
@@ -269,7 +225,7 @@
             border-radius: 13px;
             margin-bottom: 12px;
             border: 1px solid var(--border-subtle);
-            background: rgba(15, 19, 29, 0.82);
+            background: rgba(15, 19, 29, 0.88);
         }
 
         .tab-banner-title {
@@ -290,11 +246,11 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 5px;
-            background: rgba(14, 17, 25, 0.88);
+            background: rgba(14, 17, 25, 0.9);
             border: 1px solid var(--border-subtle);
-            border-radius: 14px;
+            border-radius: 13px;
             padding: 4px;
-            margin-bottom: 14px;
+            margin-bottom: 13px;
         }
 
         .segment-bar-4 { grid-template-columns: repeat(4, 1fr); }
@@ -302,21 +258,20 @@
         .seg-btn {
             height: 34px;
             border: 1px solid transparent;
-            border-radius: 10px;
+            border-radius: 9px;
             background: transparent;
             color: var(--text-sub);
             font-family: inherit;
             font-size: 11.5px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s var(--spring);
+            transition: all 0.18s var(--spring);
         }
 
         .seg-btn.active {
             background: linear-gradient(135deg, rgba(235, 184, 78, 0.25), rgba(235, 184, 78, 0.08));
             border-color: var(--border-amber);
             color: var(--amber-bright);
-            box-shadow: 0 4px 12px rgba(235, 184, 78, 0.16);
         }
 
         /* ==================== KPI GRIDS ==================== */
@@ -324,23 +279,21 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
-            margin-bottom: 14px;
+            margin-bottom: 13px;
         }
 
         .grid-3 {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 8px;
-            margin-bottom: 14px;
+            margin-bottom: 13px;
         }
 
         .metric-box {
             position: relative;
-            background: linear-gradient(160deg, rgba(27, 32, 46, 0.85), rgba(13, 16, 24, 0.95));
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+            background: linear-gradient(160deg, rgba(27, 32, 46, 0.88), rgba(13, 16, 24, 0.96));
             border: 1px solid var(--border-subtle);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34), inset 0 1px 0 var(--border-bright);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 var(--border-bright);
             border-radius: var(--r-lg);
             padding: 12px 13px;
             overflow: hidden;
@@ -361,19 +314,19 @@
             border-radius: 0 4px 4px 0;
         }
 
-        .metric-amber::after { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
-        .metric-mint::after { background: var(--mint); box-shadow: 0 0 10px var(--mint); }
-        .metric-cyan::after { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+        .metric-amber::after { background: var(--amber); }
+        .metric-mint::after { background: var(--mint); }
+        .metric-cyan::after { background: var(--cyan); }
 
-        .m-lbl { font-size: 11px; font-weight: 600; color: var(--text-sub); }
+        .m-lbl { font-size: 10.8px; font-weight: 600; color: var(--text-sub); }
         .m-val {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 19px;
+            font-size: 18.5px;
             font-weight: 700;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.02em;
             margin: 3px 0 2px;
         }
-        .metric-box.compact .m-val { font-size: 15.5px; }
+        .metric-box.compact .m-val { font-size: 15px; }
         .m-sub { font-size: 10px; color: var(--text-dim); font-weight: 500; }
 
         .t-amber { color: var(--amber-bright); }
@@ -381,14 +334,13 @@
         .t-cyan { color: var(--cyan-bright); }
         .t-rose { color: var(--rose); }
 
-        /* ==================== NEW DAY ROLLOVER BANNER ==================== */
+        /* ==================== ROLLOVER BANNER ==================== */
         .rollover-card {
-            background: linear-gradient(145deg, rgba(235, 184, 78, 0.14), rgba(18, 22, 33, 0.92));
+            background: linear-gradient(145deg, rgba(235, 184, 78, 0.14), rgba(18, 22, 33, 0.94));
             border: 1px solid var(--border-amber);
             border-radius: var(--r-lg);
             padding: 12px 13px;
-            margin-bottom: 14px;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+            margin-bottom: 13px;
         }
 
         .rollover-head {
@@ -396,26 +348,25 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .rollover-title {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 800;
             color: var(--amber-bright);
         }
 
         .rollover-desc {
-            font-size: 11.5px;
+            font-size: 11.2px;
             color: var(--text-sub);
-            margin-bottom: 10px;
+            margin-bottom: 9px;
             line-height: 1.4;
         }
 
-        /* ==================== PRIMARY ACTION TRIGGERS ==================== */
+        /* ==================== PRIMARY ACTION BUTTONS ==================== */
         .cta-tile {
-            position: relative;
-            height: 52px;
+            height: 50px;
             border-radius: 14px;
             font-family: inherit;
             font-size: 13.5px;
@@ -425,54 +376,46 @@
             justify-content: center;
             gap: 7px;
             cursor: pointer;
-            transition: transform 0.18s var(--spring);
+            transition: transform 0.16s var(--spring);
         }
 
-        .cta-tile:active { transform: scale(0.95); }
+        .cta-tile:active { transform: scale(0.96); }
 
         .cta-amber {
             background: linear-gradient(135deg, #FCE09B 0%, #EBB84E 100%);
             border: 1px solid #FCE09B;
             color: #0b0d12;
-            box-shadow: 0 8px 20px rgba(235, 184, 78, 0.25);
+            box-shadow: 0 8px 18px rgba(235, 184, 78, 0.24);
         }
 
         .cta-mint {
             background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
             border: 1px solid #6EE7B7;
             color: #041f16;
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.24);
+            box-shadow: 0 8px 18px rgba(16, 185, 129, 0.22);
         }
 
-        /* ==================== GLASS CARDS, STOCK TYPE & PARTY LEDGER CARDS ==================== */
+        /* ==================== GLASS CARDS & LEDGER CARDS ==================== */
         .glass-card {
-            position: relative;
             background: var(--glass-card);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--border-subtle);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07);
             border-radius: var(--r-lg);
             padding: 13px 14px;
             margin-bottom: 10px;
-            overflow: visible;
         }
 
         .type-ledger-card {
-            position: relative;
-            background: linear-gradient(165deg, rgba(26, 32, 48, 0.92), rgba(12, 15, 24, 0.97));
-            border: 1px solid rgba(235, 184, 78, 0.26);
-            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            background: linear-gradient(165deg, rgba(26, 32, 48, 0.94), rgba(12, 15, 24, 0.98));
+            border: 1px solid rgba(235, 184, 78, 0.28);
             border-radius: var(--r-lg);
             padding: 13px 14px;
             margin-bottom: 13px;
         }
 
         .party-ledger-card {
-            position: relative;
-            background: linear-gradient(165deg, rgba(20, 28, 44, 0.92), rgba(11, 15, 24, 0.97));
-            border: 1px solid rgba(56, 189, 248, 0.28);
-            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            background: linear-gradient(165deg, rgba(20, 28, 44, 0.94), rgba(11, 15, 24, 0.98));
+            border: 1px solid rgba(56, 189, 248, 0.3);
             border-radius: var(--r-lg);
             padding: 13px 14px;
             margin-bottom: 13px;
@@ -488,7 +431,7 @@
 
         .type-title {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 16.5px;
+            font-size: 16px;
             font-weight: 700;
             color: #FFFFFF;
             line-height: 1.25;
@@ -499,7 +442,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 6px;
-            background: rgba(8, 10, 16, 0.76);
+            background: rgba(8, 10, 16, 0.78);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 12px;
             padding: 9px 6px;
@@ -508,17 +451,16 @@
         .t-stat { text-align: center; }
 
         .t-stat-lbl {
-            font-size: 9.8px;
+            font-size: 9.5px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.03em;
             color: var(--text-sub);
-            white-space: nowrap;
         }
 
         .t-stat-val {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 700;
             margin-top: 2px;
         }
@@ -573,7 +515,7 @@
         }
 
         .recip-total-tag {
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 800;
             color: var(--amber-bright);
             background: rgba(235, 184, 78, 0.14);
@@ -604,14 +546,13 @@
             border-top: 1px solid rgba(255, 255, 255, 0.07);
         }
 
-        /* ==================== DISPATCH ENTRY CARD ==================== */
+        /* ==================== DISPATCH & PAYMENT ENTRY CARDS ==================== */
         .dispatch-card {
-            background: linear-gradient(160deg, rgba(19, 24, 36, 0.85), rgba(11, 14, 22, 0.94));
+            background: linear-gradient(160deg, rgba(19, 24, 36, 0.88), rgba(11, 14, 22, 0.96));
             border: 1px solid var(--border-subtle);
             border-left: 3px solid var(--cyan);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             border-radius: var(--r-lg);
-            padding: 12px 14px;
+            padding: 12px 13px;
             margin-bottom: 10px;
         }
 
@@ -623,7 +564,7 @@
         }
 
         .dispatch-recipient {
-            font-size: 14.5px;
+            font-size: 14px;
             font-weight: 800;
             color: #FFFFFF;
             display: flex;
@@ -656,7 +597,7 @@
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            padding: 3px 9px;
+            padding: 3px 8px;
             border-radius: 7px;
             font-size: 10.5px;
             font-weight: 800;
@@ -676,10 +617,6 @@
             border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .entry-bar-5 {
-            grid-template-columns: 1.1fr 1fr 0.8fr auto auto;
-        }
-
         /* ==================== BANK SLIP UPLOAD & PREVIEW ==================== */
         .pay-mode-row {
             display: grid;
@@ -689,7 +626,7 @@
         }
 
         .mode-chip {
-            height: 34px;
+            height: 36px;
             border-radius: 9px;
             border: 1px solid var(--border-subtle);
             background: rgba(255, 255, 255, 0.04);
@@ -698,7 +635,6 @@
             font-size: 11.5px;
             font-weight: 700;
             cursor: pointer;
-            transition: all 0.18s var(--spring);
         }
 
         .mode-chip.active {
@@ -713,19 +649,16 @@
             justify-content: center;
             gap: 9px;
             width: 100%;
-            min-height: 48px;
+            min-height: 46px;
             padding: 10px 12px;
             border-radius: 12px;
             border: 1.5px dashed rgba(56, 189, 248, 0.48);
             background: rgba(56, 189, 248, 0.08);
             color: var(--cyan-bright);
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             cursor: pointer;
-            transition: background 0.18s ease, transform 0.16s var(--spring);
         }
-
-        .slip-drop-box:active { transform: scale(0.98); }
 
         .slip-preview-card {
             display: flex;
@@ -740,8 +673,8 @@
         }
 
         .slip-thumb {
-            width: 52px;
-            height: 52px;
+            width: 48px;
+            height: 48px;
             border-radius: 8px;
             object-fit: cover;
             border: 1px solid rgba(255, 255, 255, 0.2);
@@ -751,7 +684,7 @@
 
         .slip-full-img {
             width: 100%;
-            max-height: 56vh;
+            max-height: 55vh;
             object-fit: contain;
             border-radius: 13px;
             border: 1px solid var(--border-bright);
@@ -760,7 +693,7 @@
             margin: 10px 0 12px;
         }
 
-        /* ==================== CLEAN IN-FLOW & BOUNDED GLASS DROPDOWNS ==================== */
+        /* ==================== CLEAN IN-FLOW DROPDOWNS (ZERO OVERLAP) ==================== */
         .dd-wrap {
             position: relative;
             width: 100%;
@@ -772,8 +705,9 @@
             align-items: center;
         }
 
-        .dd-input-group .fc { padding-right: 44px; }
-        .dd-input-group--date .fc { padding-right: 46px; }
+        .dd-input-group .fc {
+            padding-right: 44px;
+        }
 
         .dd-toggle-btn {
             position: absolute;
@@ -783,94 +717,94 @@
             width: 34px;
             height: 30px;
             border-radius: 8px;
-            border: 1px solid rgba(235, 184, 78, 0.32);
-            background: rgba(235, 184, 78, 0.14);
+            border: 1px solid rgba(235, 184, 78, 0.35);
+            background: rgba(235, 184, 78, 0.16);
             color: var(--amber-bright);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             z-index: 2;
-            transition: background 0.18s ease, transform 0.2s var(--spring);
         }
 
-        .dd-toggle-btn:active { transform: translateY(-50%) scale(0.92); }
         .dd-wrap.open .dd-toggle-btn {
-            background: rgba(235, 184, 78, 0.26);
+            background: rgba(235, 184, 78, 0.28);
             border-color: var(--amber);
         }
-        .dd-wrap.open .dd-toggle-btn svg { transform: rotate(180deg); }
-        .dd-toggle-btn svg { transition: transform 0.22s var(--spring); }
 
-        .dd-select-trigger {
+        .dd-wrap.open .dd-toggle-btn svg {
+            transform: rotate(180deg);
+        }
+
+        /* Full-button dropdown trigger for Date, Month & Category selectors (never overlaps native icons!) */
+        .dd-picker-btn {
             width: 100%;
-            height: 38px;
+            min-height: 42px;
             background: var(--glass-input);
             border: 1px solid var(--border-subtle);
             border-radius: 11px;
-            padding: 0 11px;
+            padding: 6px 11px;
             color: var(--text-main);
             font-family: inherit;
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            gap: 8px;
             cursor: pointer;
-            transition: border-color 0.2s ease;
+            text-align: left;
         }
 
-        .dd-select-trigger span {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+        .dd-picker-btn.compact {
+            min-height: 38px;
+            font-size: 12px;
         }
 
-        .dd-wrap.open .dd-select-trigger,
+        .dd-picker-btn-text {
+            flex: 1;
+            min-width: 0;
+            line-height: 1.25;
+            word-break: break-word;
+        }
+
+        .dd-picker-chevron {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            background: rgba(235, 184, 78, 0.14);
+            border: 1px solid rgba(235, 184, 78, 0.3);
+            color: var(--amber-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .dd-wrap.open .dd-picker-btn,
         .dd-wrap.open .fc {
             border-color: var(--amber);
             box-shadow: 0 0 0 3px rgba(235, 184, 78, 0.16);
         }
 
-        /* In-flow dropdown so it NEVER overlaps fields or clips off-screen */
+        .dd-wrap.open .dd-picker-chevron svg {
+            transform: rotate(180deg);
+        }
+
+        /* In-flow expanding dropdown panel: NEVER clips or overlaps inputs below */
         .dd-menu {
             display: none;
-            position: relative;
             width: 100%;
             margin-top: 6px;
-            max-height: 190px;
+            max-height: 205px;
             overflow-y: auto;
             overscroll-behavior: contain;
             background: rgba(13, 17, 27, 0.99);
             border: 1px solid var(--border-amber);
             border-radius: 13px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6);
             padding: 6px;
-            animation: ddExpand 0.2s var(--spring);
-        }
-
-        /* Wide dropdown when placed inside a narrow 2-column cell (like Date column) */
-        .dd-menu--wide-left {
-            position: absolute;
-            top: calc(100% + 6px);
-            right: 0;
-            left: auto;
-            width: 245px;
-            max-width: calc(100vw - 44px);
-            margin-top: 0;
-            z-index: 125;
-        }
-
-        .dd-menu--wide-right {
-            position: absolute;
-            top: calc(100% + 6px);
-            left: 0;
-            right: auto;
-            width: 245px;
-            max-width: calc(100vw - 44px);
-            margin-top: 0;
-            z-index: 125;
+            animation: ddExpand 0.18s var(--spring);
         }
 
         .dd-wrap.open .dd-menu {
@@ -889,7 +823,7 @@
             font-size: 10px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.07em;
+            letter-spacing: 0.06em;
             color: var(--amber-bright);
             padding: 3px 6px 6px 8px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -898,7 +832,7 @@
 
         .dd-close-mini {
             background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             color: var(--text-sub);
             border-radius: 6px;
             padding: 2px 7px;
@@ -910,7 +844,7 @@
         .dd-item {
             width: 100%;
             text-align: left;
-            background: rgba(255, 255, 255, 0.025);
+            background: rgba(255, 255, 255, 0.03);
             border: 1px solid transparent;
             border-radius: 9px;
             padding: 8px 10px;
@@ -924,7 +858,6 @@
             justify-content: space-between;
             gap: 8px;
             cursor: pointer;
-            transition: background 0.15s ease, border-color 0.15s ease;
         }
 
         .dd-item:last-child { margin-bottom: 0; }
@@ -935,9 +868,9 @@
             line-height: 1.3;
         }
 
-        .dd-item:hover, .dd-item.active {
-            background: rgba(235, 184, 78, 0.16);
-            border-color: rgba(235, 184, 78, 0.36);
+        .dd-item.active, .dd-item:active {
+            background: rgba(235, 184, 78, 0.18);
+            border-color: rgba(235, 184, 78, 0.4);
             color: var(--amber-bright);
         }
 
@@ -951,7 +884,7 @@
 
         .dd-new-item {
             color: var(--mint-bright);
-            border: 1px dashed rgba(16, 185, 129, 0.38);
+            border: 1px dashed rgba(16, 185, 129, 0.4);
             background: rgba(16, 185, 129, 0.08);
             margin-top: 4px;
         }
@@ -963,7 +896,18 @@
             text-align: center;
         }
 
-        /* ==================== BUTTONS ==================== */
+        /* Hidden native pickers triggered from dropdown */
+        .hidden-native-picker {
+            position: fixed;
+            opacity: 0;
+            pointer-events: none;
+            width: 1px;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+        }
+
+        /* ==================== BUTTONS & FORMS ==================== */
         .btn {
             height: 40px;
             padding: 0 13px;
@@ -977,13 +921,12 @@
             justify-content: center;
             gap: 5px;
             cursor: pointer;
-            transition: transform 0.16s var(--spring), background 0.18s ease;
             white-space: nowrap;
         }
 
-        .btn:active { transform: scale(0.95); }
-        .btn-sm { height: 32px; padding: 0 10px; font-size: 11.5px; border-radius: 9px; }
-        .btn-xs { height: 29px; padding: 0 8px; font-size: 10.6px; border-radius: 8px; }
+        .btn:active { transform: scale(0.96); }
+        .btn-sm { height: 33px; padding: 0 10px; font-size: 11.5px; border-radius: 9px; }
+        .btn-xs { height: 30px; padding: 0 8px; font-size: 10.8px; border-radius: 8px; }
         .btn-block { width: 100%; }
 
         .btn-amber { background: linear-gradient(135deg, #FCE09B, #EBB84E); color: #0a0c10; }
@@ -994,13 +937,12 @@
         .btn-rose { background: rgba(251, 113, 133, 0.18); border-color: rgba(251, 113, 133, 0.4); color: var(--rose); }
         .btn-ghost { background: rgba(255, 255, 255, 0.06); border-color: var(--border-subtle); color: var(--text-main); }
 
-        /* ==================== MULTIPLY PANEL & FORMS ==================== */
         .calc-panel {
-            background: rgba(11, 14, 22, 0.88);
+            background: rgba(11, 14, 22, 0.9);
             border: 1px solid rgba(235, 184, 78, 0.3);
             border-radius: 14px;
             padding: 11px;
-            margin-bottom: 12px;
+            margin-bottom: 11px;
         }
 
         .calc-grid {
@@ -1032,10 +974,7 @@
             font-size: 12.5px;
             font-weight: 800;
             cursor: pointer;
-            transition: transform 0.16s var(--spring);
         }
-
-        .mult-btn:active { transform: scale(0.96); }
 
         .fg { margin-bottom: 11px; }
         .fl { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-sub); margin-bottom: 4px; }
@@ -1049,7 +988,7 @@
             padding: 0 11px;
             color: var(--text-main);
             font-family: inherit;
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 600;
         }
 
@@ -1074,16 +1013,16 @@
             z-index: 45;
             max-width: 480px;
             margin: 0 auto;
-            padding: 0 6px calc(9px + env(safe-area-inset-bottom));
+            padding: 0 6px calc(8px + env(safe-area-inset-bottom));
         }
 
         .dock-bar {
             position: relative;
-            background: rgba(13, 16, 24, 0.95);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
+            background: rgba(13, 16, 24, 0.96);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border: 1px solid var(--border-bright);
-            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.14);
             border-radius: 20px;
             display: grid;
             grid-template-columns: repeat(6, 1fr);
@@ -1098,7 +1037,7 @@
             width: 16.6667%;
             height: 100%;
             pointer-events: none;
-            transition: transform 0.32s var(--spring);
+            transition: transform 0.3s var(--spring);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1110,7 +1049,6 @@
             height: 3px;
             border-radius: 0 0 4px 4px;
             background: var(--amber-bright);
-            box-shadow: 0 2px 12px var(--amber);
         }
 
         .dock-glow::after {
@@ -1127,7 +1065,7 @@
             border: none;
             color: var(--text-dim);
             font-family: inherit;
-            font-size: 9px;
+            font-size: clamp(8.8px, 2.35vw, 10px);
             font-weight: 700;
             letter-spacing: -0.02em;
             display: flex;
@@ -1135,7 +1073,7 @@
             align-items: center;
             justify-content: center;
             gap: 4px;
-            padding: 5px 0;
+            padding: 5px 1px;
             cursor: pointer;
             white-space: nowrap;
         }
@@ -1148,8 +1086,8 @@
             position: fixed;
             inset: 0;
             z-index: 60;
-            background: rgba(4, 5, 8, 0.82);
-            backdrop-filter: blur(10px);
+            background: rgba(4, 5, 8, 0.84);
+            backdrop-filter: blur(8px);
             display: none;
             align-items: flex-end;
             justify-content: center;
@@ -1166,13 +1104,13 @@
             background: linear-gradient(175deg, #191e2b, #0e1119);
             border: 1px solid var(--border-bright);
             border-radius: 22px;
-            padding: 12px 16px 36px;
-            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-            animation: riseUp 0.28s var(--spring);
+            padding: 12px 16px 34px;
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            animation: riseUp 0.25s var(--spring);
         }
 
         @keyframes riseUp {
-            from { transform: translateY(26px); opacity: 0; }
+            from { transform: translateY(22px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
 
@@ -1201,7 +1139,7 @@
 
         .empty-box {
             text-align: center;
-            padding: 22px 14px;
+            padding: 20px 14px;
             background: rgba(18, 22, 33, 0.55);
             border: 1px dashed var(--border-bright);
             border-radius: var(--r-lg);
@@ -1211,7 +1149,7 @@
 
         .toast {
             position: fixed;
-            top: 78px;
+            top: 76px;
             left: 50%;
             transform: translateX(-50%) translateY(-10px);
             z-index: 95;
@@ -1225,7 +1163,7 @@
             font-weight: 700;
             opacity: 0;
             pointer-events: none;
-            transition: all 0.24s var(--spring);
+            transition: all 0.22s var(--spring);
             max-width: 92vw;
             text-align: center;
         }
@@ -1236,19 +1174,17 @@
 <body>
 
 <div class="bg-stage" aria-hidden="true">
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
     <div class="bg-mesh"></div>
 </div>
 
 <div id="toast" class="toast"></div>
 
 <div class="app-shell">
-    <!-- SINGLE-LINE COMPANY HEADER + SEPARATE SYNC STATUS STRIP -->
+    <!-- HEADER -->
     <header class="top-header">
         <div class="brand-row">
             <div class="brand-emblem" aria-hidden="true">
-                <svg width="23" height="23" viewBox="0 0 36 36" fill="none">
+                <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
                     <path d="M18 3.5L3.5 15H8.5L18 7.4L27.5 15H32.5L18 3.5Z" fill="#EBB84E"/>
                     <path d="M18 11L9.5 31H13.8L15.6 26.4H20.4L22.2 31H26.5L18 11ZM16.8 23.1L18 19.6L19.2 23.1H16.8Z" fill="#FFFFFF"/>
                     <rect x="6" y="32.2" width="24" height="2.2" rx="1.1" fill="#EBB84E"/>
@@ -1313,7 +1249,7 @@
             <div id="ov-recent-money"></div>
         </section>
 
-        <!-- TAB 2: GIVE STOCK (CHRONOLOGICAL DISPATCH LOG) -->
+        <!-- TAB 2: GIVE STOCK -->
         <section id="panel-stock" class="tab-panel">
             <div class="tab-banner" style="border-left: 3px solid var(--cyan);">
                 <div>
@@ -1341,22 +1277,39 @@
                 </div>
             </div>
 
-            <div class="sec-head">
-                <span class="sec-title" id="st-list-heading">Daily Stock Given (Today)</span>
-                <div style="display:flex;gap:5px;">
-                    <button type="button" class="btn btn-amber btn-xs" id="btn-st-today" data-action="set-st-view" data-mode="TODAY">Daily</button>
-                    <button type="button" class="btn btn-ghost btn-xs" id="btn-st-all" data-action="set-st-view" data-mode="ALL">All History</button>
+            <div class="glass-card" style="margin-bottom:12px;">
+                <div class="row-2" style="align-items:end;">
+                    <div>
+                        <label class="fl">Filter by Date (▼)</label>
+                        <div class="dd-wrap" id="dd-st-date">
+                            <button type="button" class="dd-picker-btn compact" data-dd-toggle="dd-st-date">
+                                <span class="dd-picker-btn-text" id="st-date-label">Today Only</span>
+                                <span class="dd-picker-chevron">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </button>
+                            <div class="dd-menu" id="menu-st-date"></div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:5px;">
+                        <button type="button" class="btn btn-amber btn-sm" style="flex:1;" id="btn-st-today" data-action="set-st-view" data-mode="TODAY">Daily</button>
+                        <button type="button" class="btn btn-ghost btn-sm" style="flex:1;" id="btn-st-all" data-action="set-st-view" data-mode="ALL">All</button>
+                    </div>
                 </div>
+            </div>
+
+            <div class="sec-head">
+                <span class="sec-title" id="st-list-heading">Daily Stock Given</span>
             </div>
             <div id="st-entries-list"></div>
         </section>
 
-        <!-- TAB 3: STOCK TYPES (AUTO DAILY/MONTHLY TOTALS + FULL PARTY NAMES + TYPE PDF/WA) -->
+        <!-- TAB 3: STOCK TYPES -->
         <section id="panel-types" class="tab-panel">
             <div class="tab-banner" style="border-left: 3px solid var(--amber);">
                 <div>
                     <div class="tab-banner-title">Stock Types — Category Ledger</div>
-                    <div class="tab-banner-sub">Auto Daily &amp; Monthly totals • Clear Party Pcs • Type PDF</div>
+                    <div class="tab-banner-sub">Auto Daily &amp; Monthly totals • Party Pcs • Type PDF</div>
                 </div>
                 <button type="button" class="btn btn-amber btn-sm" data-action="open-give-modal">+ Dispatch</button>
             </div>
@@ -1370,7 +1323,7 @@
             <div id="tp-cards-list"></div>
         </section>
 
-        <!-- TAB 4: PARTIES (PER-PARTY MONTHLY & TYPE-WISE STOCK RECORD + PDF/WA) -->
+        <!-- TAB 4: PARTIES -->
         <section id="panel-parties" class="tab-panel">
             <div class="tab-banner" style="border-left: 3px solid var(--cyan);">
                 <div>
@@ -1381,23 +1334,21 @@
             </div>
 
             <div class="glass-card" style="margin-bottom:13px;">
-                <div class="row-2">
-                    <div>
-                        <label class="fl">Select Month (Tap ▼)</label>
-                        <div class="dd-wrap" id="dd-party-month">
-                            <div class="dd-input-group dd-input-group--date">
-                                <input type="month" id="pt-month-input" class="fc" style="height:38px;font-size:12px;">
-                                <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-party-month" aria-label="Select Month">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
-                                </button>
-                            </div>
-                            <div class="dd-menu dd-menu--wide-right" id="menu-party-month"></div>
-                        </div>
+                <div class="fg">
+                    <label class="fl">Select Month (Tap ▼)</label>
+                    <div class="dd-wrap" id="dd-party-month">
+                        <button type="button" class="dd-picker-btn compact" data-dd-toggle="dd-party-month">
+                            <span class="dd-picker-btn-text" id="pt-month-label">This Month</span>
+                            <span class="dd-picker-chevron">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                            </span>
+                        </button>
+                        <div class="dd-menu" id="menu-party-month"></div>
                     </div>
-                    <div>
-                        <label class="fl">Search Party Name</label>
-                        <input type="text" id="pt-search-input" class="fc" style="height:38px;font-size:12.5px;" placeholder="Search party...">
-                    </div>
+                </div>
+                <div>
+                    <label class="fl">Search Party Name</label>
+                    <input type="text" id="pt-search-input" class="fc" style="height:38px;font-size:12.5px;" placeholder="Search party name...">
                 </div>
             </div>
 
@@ -1447,8 +1398,21 @@
                 </div>
             </div>
 
+            <div class="glass-card" style="margin-bottom:12px;">
+                <label class="fl">Filter Payments by Date (▼)</label>
+                <div class="dd-wrap" id="dd-rc-filter-date">
+                    <button type="button" class="dd-picker-btn compact" data-dd-toggle="dd-rc-filter-date">
+                        <span class="dd-picker-btn-text" id="rc-filter-date-label">All Dates</span>
+                        <span class="dd-picker-chevron">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="dd-menu" id="menu-rc-filter-date"></div>
+                </div>
+            </div>
+
             <div class="sec-head">
-                <span class="sec-title">All Money Received Entries</span>
+                <span class="sec-title" id="rc-list-heading">All Money Received Entries</span>
             </div>
             <div id="rc-full-list"></div>
         </section>
@@ -1464,36 +1428,37 @@
                 <button type="button" class="seg-btn active" data-action="set-rec-mode" data-mode="TODAY">Daily</button>
                 <button type="button" class="seg-btn" data-action="set-rec-mode" data-mode="MONTH">Monthly</button>
                 <button type="button" class="seg-btn" data-action="set-rec-mode" data-mode="DATE">By Date</button>
-                <button type="button" class="seg-btn" data-action="set-rec-mode" data-mode="RANGE">Date Range</button>
+                <button type="button" class="seg-btn" data-action="set-rec-mode" data-mode="RANGE">Range</button>
             </div>
 
             <div class="glass-card" style="margin-bottom:13px;">
                 <div id="rec-filter-inputs"></div>
 
-                <div class="row-2" style="margin-top:9px;">
-                    <div>
-                        <label class="fl">Record Type</label>
-                        <div class="dd-wrap" id="dd-rec-cat">
-                            <button type="button" class="dd-select-trigger" data-dd-toggle="dd-rec-cat">
-                                <span id="rec-cat-label">All (Stock + Money)</span>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
-                            </button>
-                            <div class="dd-menu dd-menu--wide-right">
-                                <div class="dd-menu-header">
-                                    <span>Filter Category</span>
-                                    <button type="button" class="dd-close-mini" data-dd-close="dd-rec-cat">✕</button>
-                                </div>
-                                <button type="button" class="dd-item active" data-action="pick-rec-cat" data-val="ALL" data-label="All (Stock + Money)"><span class="dd-item-name">All (Stock + Money)</span></button>
-                                <button type="button" class="dd-item" data-action="pick-rec-cat" data-val="STOCK" data-label="Stock Given Only"><span class="dd-item-name">Stock Given Only</span></button>
-                                <button type="button" class="dd-item" data-action="pick-rec-cat" data-val="MONEY" data-label="Money Received Only"><span class="dd-item-name">Money Received Only</span></button>
-                                <button type="button" class="dd-item" data-action="pick-rec-cat" data-val="SLIP_ONLY" data-label="With Bank Slip Only"><span class="dd-item-name">With Bank Slip Only</span></button>
+                <div class="fg" style="margin-top:9px;">
+                    <label class="fl">Record Category (Tap ▼)</label>
+                    <div class="dd-wrap" id="dd-rec-cat">
+                        <button type="button" class="dd-picker-btn compact" data-dd-toggle="dd-rec-cat">
+                            <span class="dd-picker-btn-text" id="rec-cat-label">All (Stock + Money)</span>
+                            <span class="dd-picker-chevron">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                            </span>
+                        </button>
+                        <div class="dd-menu">
+                            <div class="dd-menu-header">
+                                <span>Filter Category</span>
+                                <button type="button" class="dd-close-mini" data-dd-close="dd-rec-cat">✕</button>
                             </div>
+                            <button type="button" class="dd-item active" data-action="pick-rec-cat" data-val="ALL" data-label="All (Stock + Money)"><span class="dd-item-name">All (Stock + Money)</span></button>
+                            <button type="button" class="dd-item" data-action="pick-rec-cat" data-val="STOCK" data-label="Stock Given Only"><span class="dd-item-name">Stock Given Only</span></button>
+                            <button type="button" class="dd-item" data-action="pick-rec-cat" data-val="MONEY" data-label="Money Received Only"><span class="dd-item-name">Money Received Only</span></button>
+                            <button type="button" class="dd-item" data-action="pick-rec-cat" data-val="SLIP_ONLY" data-label="With Bank Slip Only"><span class="dd-item-name">With Bank Slip Only</span></button>
                         </div>
                     </div>
-                    <div>
-                        <label class="fl">Search Party / Material</label>
-                        <input type="text" id="rec-search-input" class="fc" style="height:38px;font-size:12.5px;" placeholder="Filter name...">
-                    </div>
+                </div>
+
+                <div>
+                    <label class="fl">Search Party / Material</label>
+                    <input type="text" id="rec-search-input" class="fc" style="height:38px;font-size:12.5px;" placeholder="Type party or material name...">
                 </div>
 
                 <div class="row-2" style="margin-top:11px;">
@@ -1536,7 +1501,7 @@
             </button>
             <button type="button" class="dock-btn" data-tab="types" data-idx="2">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-                <span>Stock Types</span>
+                <span>Types</span>
             </button>
             <button type="button" class="dock-btn" data-tab="parties" data-idx="3">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
@@ -1554,6 +1519,10 @@
     </div>
 </div>
 
+<!-- Hidden Native Date & Month Inputs for Custom Calendar Option -->
+<input type="date" id="native-date-proxy" class="hidden-native-picker">
+<input type="month" id="native-month-proxy" class="hidden-native-picker">
+
 <!-- MODAL: GIVE STOCK (NEW & EDIT) -->
 <div class="modal-bg" id="modal-give">
     <div class="modal-sheet">
@@ -1564,8 +1533,10 @@
         </div>
         <form id="form-give" autocomplete="off">
             <input type="hidden" id="gv-edit-id" value="">
+            <input type="hidden" id="gv-date" value="">
+
             <div class="fg">
-                <label class="fl">Stock Type / Material (Type New or Tap ▼ to Pick)</label>
+                <label class="fl">Stock Type / Material (Type New or Tap ▼)</label>
                 <div class="dd-wrap" id="dd-stock-type">
                     <div class="dd-input-group">
                         <input type="text" id="gv-material" class="fc" placeholder="Type new or tap ▼ arrow..." autocomplete="off" required>
@@ -1578,7 +1549,7 @@
             </div>
 
             <div class="fg">
-                <label class="fl">Issued To / Party Name (Type New or Tap ▼ to Pick)</label>
+                <label class="fl">Issued To / Party Name (Type New or Tap ▼)</label>
                 <div class="dd-wrap" id="dd-issued-to">
                     <div class="dd-input-group">
                         <input type="text" id="gv-to" class="fc" placeholder="Type party name or tap ▼ arrow..." autocomplete="off" required>
@@ -1607,22 +1578,21 @@
                 </button>
             </div>
 
-            <div class="row-2">
-                <div class="fg">
-                    <label class="fl">Total Pieces Given</label>
-                    <input type="number" min="1" step="1" id="gv-total-pcs" class="fc tabular" placeholder="0" required>
-                </div>
-                <div class="fg">
-                    <label class="fl">Date (Tap ▼ or Pick)</label>
-                    <div class="dd-wrap" id="dd-gv-date">
-                        <div class="dd-input-group dd-input-group--date">
-                            <input type="date" id="gv-date" class="fc" required>
-                            <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-gv-date" aria-label="Quick Date Dropdown">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
-                            </button>
-                        </div>
-                        <div class="dd-menu dd-menu--wide-left" id="menu-gv-date"></div>
-                    </div>
+            <div class="fg">
+                <label class="fl">Total Pieces Given</label>
+                <input type="number" min="1" step="1" id="gv-total-pcs" class="fc tabular" placeholder="0" required>
+            </div>
+
+            <div class="fg">
+                <label class="fl">Dispatch Date (Tap ▼ to Select Date)</label>
+                <div class="dd-wrap" id="dd-gv-date">
+                    <button type="button" class="dd-picker-btn" data-dd-toggle="dd-gv-date">
+                        <span class="dd-picker-btn-text" id="gv-date-label">Today</span>
+                        <span class="dd-picker-chevron">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="dd-menu" id="menu-gv-date"></div>
                 </div>
             </div>
 
@@ -1640,7 +1610,7 @@
     </div>
 </div>
 
-<!-- MODAL: RECEIVE MONEY (NEW & EDIT + BANK SLIP UPLOAD) -->
+<!-- MODAL: RECEIVE MONEY (NEW & EDIT + BANK SLIP) -->
 <div class="modal-bg" id="modal-money">
     <div class="modal-sheet">
         <div class="sheet-handle"></div>
@@ -1650,8 +1620,10 @@
         </div>
         <form id="form-money" autocomplete="off">
             <input type="hidden" id="rc-edit-id" value="">
+            <input type="hidden" id="rc-date" value="">
+
             <div class="fg">
-                <label class="fl">Received From / Party (Type Name or Tap ▼ to Pick)</label>
+                <label class="fl">Received From / Party (Type Name or Tap ▼)</label>
                 <div class="dd-wrap" id="dd-received-from">
                     <div class="dd-input-group">
                         <input type="text" id="rc-from" class="fc" placeholder="Type party name or tap ▼ arrow..." autocomplete="off" required>
@@ -1663,22 +1635,21 @@
                 </div>
             </div>
 
-            <div class="row-2">
-                <div class="fg">
-                    <label class="fl">Amount Received (AED)</label>
-                    <input type="number" min="0.01" step="0.01" id="rc-amount" class="fc tabular" placeholder="0.00" required>
-                </div>
-                <div class="fg">
-                    <label class="fl">Date (Tap ▼ or Pick)</label>
-                    <div class="dd-wrap" id="dd-rc-date">
-                        <div class="dd-input-group dd-input-group--date">
-                            <input type="date" id="rc-date" class="fc" required>
-                            <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-rc-date" aria-label="Quick Date Dropdown">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
-                            </button>
-                        </div>
-                        <div class="dd-menu dd-menu--wide-left" id="menu-rc-date"></div>
-                    </div>
+            <div class="fg">
+                <label class="fl">Amount Received (AED)</label>
+                <input type="number" min="0.01" step="0.01" id="rc-amount" class="fc tabular" placeholder="0.00" required>
+            </div>
+
+            <div class="fg">
+                <label class="fl">Payment Date (Tap ▼ to Select Date)</label>
+                <div class="dd-wrap" id="dd-rc-date">
+                    <button type="button" class="dd-picker-btn" data-dd-toggle="dd-rc-date">
+                        <span class="dd-picker-btn-text" id="rc-date-label">Today</span>
+                        <span class="dd-picker-chevron">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="dd-menu" id="menu-rc-date"></div>
                 </div>
             </div>
 
@@ -1817,6 +1788,38 @@
         return new Date(d.getTime() - off * 60000).toISOString().slice(0, 7);
     }
 
+    function formatReadableDate(iso) {
+        if (!iso) return 'Select Date';
+        const today = todayISO();
+        const yest = offsetDateISO(-1);
+        const parts = iso.split('-');
+        let nice = iso;
+        if (parts.length === 3) {
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const mIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+            nice = `${parts[2]} ${months[mIdx]} ${parts[0]}`;
+        }
+        if (iso === today) return `Today • ${nice}`;
+        if (iso === yest) return `Yesterday • ${nice}`;
+        return nice;
+    }
+
+    function formatReadableMonth(ym) {
+        if (!ym) return 'Select Month';
+        const cur = monthISO();
+        const prev = prevMonthISO();
+        const parts = ym.split('-');
+        let nice = ym;
+        if (parts.length === 2) {
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const mIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+            nice = `${months[mIdx]} ${parts[0]}`;
+        }
+        if (ym === cur) return `${nice} (This Month)`;
+        if (ym === prev) return `${nice} (Last Month)`;
+        return nice;
+    }
+
     function normalizeKey(str) {
         return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
     }
@@ -1896,9 +1899,12 @@
     let state = loadInitialState();
     let ovPeriod = 'TODAY';
     let stViewMode = 'TODAY';
+    let stFilterDate = '';
+    let rcFilterDate = '';
     let partySelectedMonth = monthISO();
     let recMode = 'TODAY';
     let recCatFilter = 'ALL';
+    let recSelectedMonth = monthISO();
     let recSingleDate = todayISO();
     let recFromDate = todayISO().slice(0, 8) + '01';
     let recToDate = todayISO();
@@ -1907,6 +1913,7 @@
     let pendingSlipDataUrl = '';
     let pendingDeleteId = '';
     let pendingDeleteTimer = null;
+    let nativePickerCallback = null;
 
     function hasData(st) {
         if (!st) return false;
@@ -1989,6 +1996,28 @@
         renderAll();
     }
 
+    function triggerNativeDate(currentVal, onPicked) {
+        const proxy = document.getElementById('native-date-proxy');
+        if (!proxy) return;
+        proxy.value = currentVal || todayISO();
+        nativePickerCallback = onPicked;
+        if (typeof proxy.showPicker === 'function') {
+            try { proxy.showPicker(); return; } catch (e) {}
+        }
+        proxy.click();
+    }
+
+    function triggerNativeMonth(currentVal, onPicked) {
+        const proxy = document.getElementById('native-month-proxy');
+        if (!proxy) return;
+        proxy.value = currentVal || monthISO();
+        nativePickerCallback = onPicked;
+        if (typeof proxy.showPicker === 'function') {
+            try { proxy.showPicker(); return; } catch (e) {}
+        }
+        proxy.click();
+    }
+
     /* ==================== BANK SLIP COMPRESSION & VIEWER ==================== */
     function compressSlipImage(file) {
         return new Promise((resolve, reject) => {
@@ -2019,8 +2048,7 @@
                     ctx.fillStyle = '#FFFFFF';
                     ctx.fillRect(0, 0, w, h);
                     ctx.drawImage(img, 0, 0, w, h);
-                    const compressed = canvas.toDataURL('image/jpeg', 0.7);
-                    resolve(compressed);
+                    resolve(canvas.toDataURL('image/jpeg', 0.7));
                 };
                 img.onerror = () => reject(new Error('Could not read image'));
                 img.src = ev.target.result;
@@ -2051,7 +2079,7 @@
                     <img src="${pendingSlipDataUrl}" alt="Bank Slip Preview" class="slip-thumb">
                     <div style="min-width:0;">
                         <div style="font-size:12px;font-weight:800;color:var(--mint-bright);">Bank Slip Attached</div>
-                        <div style="font-size:10.5px;color:var(--text-sub);">Compressed (${approxKB} KB) • Ready to save</div>
+                        <div style="font-size:10.5px;color:var(--text-sub);">Compressed (${approxKB} KB) • Ready</div>
                     </div>
                 </div>
                 <button type="button" class="btn btn-rose btn-xs" data-action="clear-slip">Remove</button>
@@ -2069,20 +2097,20 @@
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                 <div>
                     <div style="font-size:14.5px;font-weight:800;color:#FFFFFF;">${esc(entry.from)}</div>
-                    <div style="font-size:11.5px;color:var(--text-sub);">${esc(entry.date)} • ${esc(entry.payMode || 'Bank Transfer')}${entry.note ? ' • ' + esc(entry.note) : ''}</div>
+                    <div style="font-size:11.5px;color:var(--text-sub);">${esc(formatReadableDate(entry.date))} • ${esc(entry.payMode || 'Bank Transfer')}${entry.note ? ' • ' + esc(entry.note) : ''}</div>
                 </div>
                 <span class="pill-badge pb-mint tabular">${fmtAED(entry.amount)}</span>
             </div>
             <img src="${entry.slipData}" alt="Bank Slip" class="slip-full-img">
             <div class="row-2">
-                <button type="button" class="btn btn-pdf btn-sm" data-action="download-slip-img" data-id="${esc(entry.id)}">Download Slip Image</button>
-                <button type="button" class="btn btn-wa btn-sm" data-action="rc-wa" data-id="${esc(entry.id)}">Share on WhatsApp</button>
+                <button type="button" class="btn btn-pdf btn-sm" data-action="download-slip-img" data-id="${esc(entry.id)}">Download Slip</button>
+                <button type="button" class="btn btn-wa btn-sm" data-action="rc-wa" data-id="${esc(entry.id)}">Share WhatsApp</button>
             </div>
         `;
         openModal('modal-slip-viewer');
     }
 
-    /* ==================== CUSTOM DROPDOWN MENU BUILDERS (TYPES, PARTIES, DATES, MONTHS) ==================== */
+    /* ==================== DROPDOWN MENU BUILDERS ==================== */
     function getSavedPartiesList() {
         const map = new Map();
         state.stockGiven.forEach(g => {
@@ -2105,7 +2133,7 @@
     }
 
     function getAllRecordedDates() {
-        const set = new Set([todayISO(), offsetDateISO(-1)]);
+        const set = new Set([todayISO(), offsetDateISO(-1), offsetDateISO(-2)]);
         state.stockGiven.forEach(g => { if (g.date) set.add(g.date); });
         state.moneyReceived.forEach(r => { if (r.date) set.add(r.date); });
         return Array.from(set).sort().reverse();
@@ -2118,14 +2146,29 @@
         return Array.from(set).sort().reverse();
     }
 
-    function renderDateDropdownMenu(menuId, targetInputId, ddId) {
+    function renderDateDropdownMenu(menuId, contextKey, currentVal, ddId, allowAllOption) {
         const menu = document.getElementById(menuId);
         if (!menu) return;
         const today = todayISO();
         const yesterday = offsetDateISO(-1);
         const twoDaysAgo = offsetDateISO(-2);
         const allDates = getAllRecordedDates();
-        const currentVal = document.getElementById(targetInputId) ? document.getElementById(targetInputId).value : '';
+
+        let html = `
+            <div class="dd-menu-header">
+                <span>Select Date</span>
+                <button type="button" class="dd-close-mini" data-dd-close="${ddId}">✕ Close</button>
+            </div>
+        `;
+
+        if (allowAllOption) {
+            html += `
+                <button type="button" class="dd-item ${currentVal === '' ? 'active' : ''}" data-action="dd-pick-date" data-ctx="${contextKey}" data-dd="${ddId}" data-val="">
+                    <span class="dd-item-name">All Dates</span>
+                    <span class="dd-item-meta">Show All</span>
+                </button>
+            `;
+        }
 
         const quickList = [
             { val: today, tag: 'Today' },
@@ -2134,70 +2177,59 @@
         ];
 
         const seen = new Set(quickList.map(x => x.val));
-        const historyDates = allDates.filter(d => !seen.has(d)).slice(0, 12);
-
-        let html = `
-            <div class="dd-menu-header">
-                <span>Select Date</span>
-                <button type="button" class="dd-close-mini" data-dd-close="${ddId}">✕</button>
-            </div>
-        `;
+        const extraDates = allDates.filter(d => !seen.has(d)).slice(0, 14);
 
         quickList.forEach(item => {
             html += `
-                <button type="button" class="dd-item ${currentVal === item.val ? 'active' : ''}" data-action="dd-select-date" data-target="${targetInputId}" data-dd="${ddId}" data-val="${item.val}">
+                <button type="button" class="dd-item ${currentVal === item.val ? 'active' : ''}" data-action="dd-pick-date" data-ctx="${contextKey}" data-dd="${ddId}" data-val="${item.val}">
                     <span class="dd-item-name">${item.tag}</span>
                     <span class="dd-item-meta">${item.val}</span>
                 </button>
             `;
         });
 
-        historyDates.forEach(d => {
+        extraDates.forEach(d => {
             html += `
-                <button type="button" class="dd-item ${currentVal === d ? 'active' : ''}" data-action="dd-select-date" data-target="${targetInputId}" data-dd="${ddId}" data-val="${d}">
-                    <span class="dd-item-name">${d}</span>
-                    <span class="dd-item-meta">Saved Date</span>
+                <button type="button" class="dd-item ${currentVal === d ? 'active' : ''}" data-action="dd-pick-date" data-ctx="${contextKey}" data-dd="${ddId}" data-val="${d}">
+                    <span class="dd-item-name">${formatReadableDate(d)}</span>
+                    <span class="dd-item-meta">${d}</span>
                 </button>
             `;
         });
 
         html += `
-            <button type="button" class="dd-item dd-new-item" data-action="dd-open-native-picker" data-target="${targetInputId}" data-dd="${ddId}">
-                <span class="dd-item-name">Open Calendar Picker...</span>
-                <span class="dd-item-meta">Any Date</span>
+            <button type="button" class="dd-item dd-new-item" data-action="dd-calendar-date" data-ctx="${contextKey}" data-dd="${ddId}" data-cur="${currentVal || today}">
+                <span class="dd-item-name">Choose Custom Date from Calendar...</span>
+                <span class="dd-item-meta">Calendar</span>
             </button>
         `;
         menu.innerHTML = html;
     }
 
-    function renderMonthDropdownMenu(menuId, targetInputId, ddId) {
+    function renderMonthDropdownMenu(menuId, contextKey, currentVal, ddId) {
         const menu = document.getElementById(menuId);
         if (!menu) return;
-        const curM = monthISO();
-        const prevM = prevMonthISO();
         const months = getAllRecordedMonths();
-        const currentVal = document.getElementById(targetInputId) ? document.getElementById(targetInputId).value : curM;
 
         let html = `
             <div class="dd-menu-header">
                 <span>Select Month</span>
-                <button type="button" class="dd-close-mini" data-dd-close="${ddId}">✕</button>
+                <button type="button" class="dd-close-mini" data-dd-close="${ddId}">✕ Close</button>
             </div>
         `;
 
         months.forEach(m => {
-            const tag = m === curM ? 'This Month' : (m === prevM ? 'Last Month' : 'Saved Month');
             html += `
-                <button type="button" class="dd-item ${currentVal === m ? 'active' : ''}" data-action="dd-select-month" data-target="${targetInputId}" data-dd="${ddId}" data-val="${m}">
-                    <span class="dd-item-name">${m}</span>
-                    <span class="dd-item-meta">${tag}</span>
+                <button type="button" class="dd-item ${currentVal === m ? 'active' : ''}" data-action="dd-pick-month" data-ctx="${contextKey}" data-dd="${ddId}" data-val="${m}">
+                    <span class="dd-item-name">${formatReadableMonth(m)}</span>
+                    <span class="dd-item-meta">${m}</span>
                 </button>
             `;
         });
 
         html += `
-            <button type="button" class="dd-item dd-new-item" data-action="dd-open-native-picker" data-target="${targetInputId}" data-dd="${ddId}">
-                <span class="dd-item-name">Choose Other Month...</span>
+            <button type="button" class="dd-item dd-new-item" data-action="dd-calendar-month" data-ctx="${contextKey}" data-dd="${ddId}" data-cur="${currentVal || monthISO()}">
+                <span class="dd-item-name">Choose Custom Month...</span>
                 <span class="dd-item-meta">Calendar</span>
             </button>
         `;
@@ -2228,7 +2260,7 @@
                 `;
             }).join('');
         } else if (!q) {
-            html += `<div class="dd-empty-note">No saved stock types yet. Type a new name in the box above.</div>`;
+            html += `<div class="dd-empty-note">No saved stock types yet. Type a new name above.</div>`;
         }
 
         if (q && !exactExists) {
@@ -2269,7 +2301,46 @@
         menu.innerHTML = html;
     }
 
-    /* ==================== NEW DAY & PERIOD LOGIC ==================== */
+    function applyPickedDate(ctx, val) {
+        if (ctx === 'gv-date') {
+            const d = val || todayISO();
+            document.getElementById('gv-date').value = d;
+            document.getElementById('gv-date-label').textContent = formatReadableDate(d);
+        } else if (ctx === 'rc-date') {
+            const d = val || todayISO();
+            document.getElementById('rc-date').value = d;
+            document.getElementById('rc-date-label').textContent = formatReadableDate(d);
+        } else if (ctx === 'st-filter-date') {
+            stFilterDate = val || '';
+            if (stFilterDate) stViewMode = 'DATE';
+            renderGiveStockTab();
+        } else if (ctx === 'rc-filter-date') {
+            rcFilterDate = val || '';
+            renderReceivedTab();
+        } else if (ctx === 'rec-single-date') {
+            recSingleDate = val || todayISO();
+            renderRecordsTab();
+        } else if (ctx === 'rec-from-date') {
+            recFromDate = val || todayISO();
+            renderRecordsTab();
+        } else if (ctx === 'rec-to-date') {
+            recToDate = val || todayISO();
+            renderRecordsTab();
+        }
+    }
+
+    function applyPickedMonth(ctx, val) {
+        const m = val || monthISO();
+        if (ctx === 'party-month') {
+            partySelectedMonth = m;
+            renderPartiesTab();
+        } else if (ctx === 'rec-month') {
+            recSelectedMonth = m;
+            renderRecordsTab();
+        }
+    }
+
+    /* ==================== PERIOD & NEW DAY LOGIC ==================== */
     function isDailyEntry(dateStr) {
         if (!dateStr) return false;
         const today = todayISO();
@@ -2328,7 +2399,7 @@
                 </div>
                 <div class="row-2">
                     <button type="button" class="btn ${isCarrying ? 'btn-ghost' : 'btn-amber'} btn-xs" data-action="carry-prev-day" data-date="${esc(prevDate)}">
-                        ${isCarrying ? 'Included in Today' : 'Add Previous Day to Today'}
+                        ${isCarrying ? 'Included in Today' : 'Add Previous Day'}
                     </button>
                     <button type="button" class="btn ${!isCarrying ? 'btn-mint' : 'btn-ghost'} btn-xs" data-action="fresh-today">
                         Start Fresh Today
@@ -2408,7 +2479,7 @@
         return product;
     }
 
-    /* ==================== MULTI-PAGE PREMIUM VECTOR PDF GENERATOR ==================== */
+    /* ==================== PREMIUM VECTOR PDF GENERATOR ==================== */
     function generateStyledPDF(filename, docBadge, infoLeft, infoRight, columns, rows, summaryRows) {
         function clean(txt) {
             return String(txt == null ? '' : txt)
@@ -2483,7 +2554,7 @@
                 let rx = 42;
                 row.forEach((val, cIdx) => {
                     const w = columns[cIdx] ? columns[cIdx].w : 100;
-                    const maxChars = Math.max(8, Math.floor(w / 5.3));
+                    const maxChars = Math.max(8, Math.floor(w / 5.2));
                     const txt = String(val == null ? '' : val).slice(0, maxChars);
                     ops.push('BT /F1 9.2 Tf ' + rx + ' ' + (y + 1) + ' Td (' + clean(txt) + ') Tj ET');
                     rx += w;
@@ -2566,7 +2637,7 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        setTimeout(() => URL.revokeObjectURL(url), 2500);
         showToast('PDF Downloaded: ' + filename);
     }
 
@@ -2910,7 +2981,7 @@ _Payment received with thanks._`;
         function matchDate(d) {
             if (!d) return false;
             if (recMode === 'TODAY') return isDailyEntry(d);
-            if (recMode === 'MONTH') return d.startsWith(monthISO());
+            if (recMode === 'MONTH') return d.startsWith(recSelectedMonth);
             if (recMode === 'DATE') return d === recSingleDate;
             if (recMode === 'RANGE') {
                 const start = recFromDate <= recToDate ? recFromDate : recToDate;
@@ -2924,8 +2995,8 @@ _Payment received with thanks._`;
             periodTitle = `Daily Record (${todayISO()})`;
             fileTag = `Daily-${todayISO()}`;
         } else if (recMode === 'MONTH') {
-            periodTitle = `Monthly Record (${monthISO()})`;
-            fileTag = `Monthly-${monthISO()}`;
+            periodTitle = `Monthly Record (${recSelectedMonth})`;
+            fileTag = `Monthly-${recSelectedMonth}`;
         } else if (recMode === 'DATE') {
             periodTitle = `Date Record (${recSingleDate})`;
             fileTag = `Date-${recSingleDate}`;
@@ -3045,7 +3116,7 @@ ${moneyLines}
             document.getElementById('gv-bundles').value = Number(editEntry.bundles) > 0 ? editEntry.bundles : '';
             document.getElementById('gv-per-bundle').value = Number(editEntry.perBundle) > 0 ? editEntry.perBundle : '';
             document.getElementById('gv-total-pcs').value = editEntry.qty || '';
-            document.getElementById('gv-date').value = editEntry.date || todayISO();
+            applyPickedDate('gv-date', editEntry.date || todayISO());
             document.getElementById('gv-note').value = editEntry.note || '';
         } else {
             editIdEl.value = '';
@@ -3057,13 +3128,12 @@ ${moneyLines}
             const matched = preselectMaterial ? state.stockTypes.find(t => normalizeKey(t.name) === normalizeKey(preselectMaterial)) : null;
             document.getElementById('gv-per-bundle').value = (matched && matched.defaultPerBundle > 0) ? matched.defaultPerBundle : '';
             document.getElementById('gv-total-pcs').value = '';
-            document.getElementById('gv-date').value = todayISO();
+            applyPickedDate('gv-date', todayISO());
             document.getElementById('gv-note').value = '';
         }
 
         renderStockTypeDropdownMenu(document.getElementById('gv-material').value);
         renderPartyDropdownMenu('menu-issued-to', document.getElementById('gv-to').value, 'gv-to');
-        renderDateDropdownMenu('menu-gv-date', 'gv-date', 'dd-gv-date');
         openModal('modal-give');
     }
 
@@ -3080,7 +3150,7 @@ ${moneyLines}
             submitEl.textContent = 'Update Money Entry';
             document.getElementById('rc-from').value = editEntry.from || '';
             document.getElementById('rc-amount').value = editEntry.amount || '';
-            document.getElementById('rc-date').value = editEntry.date || todayISO();
+            applyPickedDate('rc-date', editEntry.date || todayISO());
             document.getElementById('rc-note').value = editEntry.note || '';
             currentPayMode = editEntry.payMode || 'Cash';
             pendingSlipDataUrl = editEntry.slipData || '';
@@ -3090,7 +3160,7 @@ ${moneyLines}
             submitEl.textContent = 'Save Money Received';
             document.getElementById('rc-from').value = '';
             document.getElementById('rc-amount').value = '';
-            document.getElementById('rc-date').value = todayISO();
+            applyPickedDate('rc-date', todayISO());
             document.getElementById('rc-note').value = '';
             currentPayMode = 'Cash';
             pendingSlipDataUrl = '';
@@ -3102,7 +3172,6 @@ ${moneyLines}
         updateSlipPreviewUI();
 
         renderPartyDropdownMenu('menu-received-from', document.getElementById('rc-from').value, 'rc-from');
-        renderDateDropdownMenu('menu-rc-date', 'rc-date', 'dd-rc-date');
         openModal('modal-money');
     }
 
@@ -3185,7 +3254,7 @@ ${moneyLines}
         return entry;
     }
 
-    /* ==================== RENDER CARD TEMPLATES ==================== */
+    /* ==================== CARD TEMPLATES ==================== */
     function renderDispatchCardHTML(g) {
         const calcTag = (Number(g.bundles) > 0 && Number(g.perBundle) > 0)
             ? `${g.bundles} Bdl × ${g.perBundle} = ${g.qty} Pcs`
@@ -3200,7 +3269,7 @@ ${moneyLines}
                             <span>To: ${esc(g.issuedTo)}</span>
                         </div>
                         <div class="dispatch-material">Stock: ${esc(g.material)}</div>
-                        <div class="entry-sub">${esc(g.date)}${g.note ? ' • ' + esc(g.note) : ''}</div>
+                        <div class="entry-sub">${esc(formatReadableDate(g.date))}${g.note ? ' • ' + esc(g.note) : ''}</div>
                     </div>
                     <span class="pill-badge pb-amber tabular">${esc(calcTag)}</span>
                 </div>
@@ -3217,7 +3286,9 @@ ${moneyLines}
     function renderMoneyEntryHTML(r) {
         const hasSlip = Boolean(r.slipData);
         const modeBadge = r.payMode ? `<span class="pill-badge pb-cyan">${esc(r.payMode)}</span>` : '';
-        const slipBadge = hasSlip ? `<span class="pill-badge pb-amber">Bank Slip</span>` : '';
+        const slipBtnBadge = hasSlip
+            ? `<button type="button" class="btn btn-slip btn-xs" style="height:24px;padding:0 8px;font-size:10.5px;" data-action="rc-view-slip" data-id="${esc(r.id)}">View Bank Slip</button>`
+            : '';
         const isConfirming = pendingDeleteId === r.id;
 
         return `
@@ -3225,13 +3296,12 @@ ${moneyLines}
                 <div class="entry-top">
                     <div style="min-width:0;flex:1;">
                         <div class="entry-title">${esc(r.from)}</div>
-                        <div class="entry-sub">${esc(r.date)}${r.note ? ' • ' + esc(r.note) : ''}</div>
-                        ${(modeBadge || slipBadge) ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">${modeBadge}${slipBadge}</div>` : ''}
+                        <div class="entry-sub">${esc(formatReadableDate(r.date))}${r.note ? ' • ' + esc(r.note) : ''}</div>
+                        ${(modeBadge || slipBtnBadge) ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;">${modeBadge}${slipBtnBadge}</div>` : ''}
                     </div>
                     <div class="tabular t-mint display-font" style="font-size:15.5px;font-weight:700;flex-shrink:0;">${fmtAED(r.amount)}</div>
                 </div>
-                <div class="entry-bar ${hasSlip ? 'entry-bar-5' : ''}">
-                    ${hasSlip ? `<button type="button" class="btn btn-slip btn-xs" data-action="rc-view-slip" data-id="${esc(r.id)}">Slip</button>` : ''}
+                <div class="entry-bar">
                     <button type="button" class="btn btn-wa btn-xs" data-action="rc-wa" data-id="${esc(r.id)}">WhatsApp</button>
                     <button type="button" class="btn btn-pdf btn-xs" data-action="rc-pdf" data-id="${esc(r.id)}">PDF</button>
                     <button type="button" class="btn btn-ghost btn-xs" data-action="rc-edit" data-id="${esc(r.id)}">Edit</button>
@@ -3243,7 +3313,7 @@ ${moneyLines}
 
     /* ==================== RENDER ALL 6 TABS ==================== */
     function renderOverview() {
-        document.getElementById('header-date-label').textContent = `Today: ${todayISO()}`;
+        document.getElementById('header-date-label').textContent = formatReadableDate(todayISO());
         renderNewDayBanner();
 
         document.querySelectorAll('[data-action="set-ov-period"]').forEach(b => {
@@ -3298,16 +3368,30 @@ ${moneyLines}
 
         const btnToday = document.getElementById('btn-st-today');
         const btnAll = document.getElementById('btn-st-all');
-        btnToday.className = 'btn btn-xs ' + (stViewMode === 'TODAY' ? 'btn-amber' : 'btn-ghost');
-        btnAll.className = 'btn btn-xs ' + (stViewMode === 'ALL' ? 'btn-amber' : 'btn-ghost');
+        btnToday.className = 'btn btn-sm ' + (stViewMode === 'TODAY' ? 'btn-amber' : 'btn-ghost');
+        btnAll.className = 'btn btn-sm ' + (stViewMode === 'ALL' ? 'btn-amber' : 'btn-ghost');
 
-        const list = stViewMode === 'TODAY' ? dailyEntries : state.stockGiven;
-        document.getElementById('st-list-heading').textContent = stViewMode === 'TODAY'
-            ? `Daily Stock Given (${dailyEntries.length})`
-            : `All Stock Given History (${state.stockGiven.length})`;
+        const dateLbl = document.getElementById('st-date-label');
+        if (dateLbl) {
+            if (stViewMode === 'DATE' && stFilterDate) dateLbl.textContent = formatReadableDate(stFilterDate);
+            else if (stViewMode === 'TODAY') dateLbl.textContent = 'Today Only';
+            else dateLbl.textContent = 'All Dates';
+        }
+
+        let list = [];
+        if (stViewMode === 'DATE' && stFilterDate) {
+            list = state.stockGiven.filter(g => g.date === stFilterDate);
+            document.getElementById('st-list-heading').textContent = `Stock Given on ${formatReadableDate(stFilterDate)} (${list.length})`;
+        } else if (stViewMode === 'TODAY') {
+            list = dailyEntries;
+            document.getElementById('st-list-heading').textContent = `Daily Stock Given (${dailyEntries.length})`;
+        } else {
+            list = state.stockGiven;
+            document.getElementById('st-list-heading').textContent = `All Stock Given History (${state.stockGiven.length})`;
+        }
 
         document.getElementById('st-entries-list').innerHTML = list.length === 0
-            ? `<div class="empty-box">${stViewMode === 'TODAY' ? 'No stock dispatched today yet.' : 'No stock dispatches recorded yet.'}</div>`
+            ? `<div class="empty-box">No stock dispatches found for this selection.</div>`
             : list.map(renderDispatchCardHTML).join('');
     }
 
@@ -3384,10 +3468,9 @@ ${moneyLines}
     }
 
     function renderPartiesTab() {
-        const monthInput = document.getElementById('pt-month-input');
-        if (monthInput && !monthInput.value) monthInput.value = partySelectedMonth;
-        const targetMonth = (monthInput && monthInput.value) ? monthInput.value : monthISO();
-        partySelectedMonth = targetMonth;
+        const targetMonth = partySelectedMonth || monthISO();
+        const mLbl = document.getElementById('pt-month-label');
+        if (mLbl) mLbl.textContent = formatReadableMonth(targetMonth);
 
         const q = normalizeKey(document.getElementById('pt-search-input') ? document.getElementById('pt-search-input').value : '');
         const allParties = getSavedPartiesList();
@@ -3417,7 +3500,7 @@ ${moneyLines}
                 `).join('');
 
             const paidBadge = p.aPaid > 0
-                ? `<span class="pill-badge pb-mint tabular">Paid: ${fmtAED(p.aPaid)}</span>`
+                ? `<span class="pill-badge pb-mint tabular">Paid: ${fmtAED(p.aPaid)} (Month: ${fmtAED(p.mPaid)})</span>`
                 : '';
 
             return `
@@ -3484,9 +3567,20 @@ ${moneyLines}
         document.getElementById('rc-month-amt').textContent = fmtShortNum(mAmt);
         document.getElementById('rc-all-amt').textContent = fmtShortNum(aAmt);
 
-        document.getElementById('rc-full-list').innerHTML = state.moneyReceived.length === 0
-            ? '<div class="empty-box">No payments received yet. Tap + Receive Money to record a payment.</div>'
-            : state.moneyReceived.map(renderMoneyEntryHTML).join('');
+        const lbl = document.getElementById('rc-filter-date-label');
+        if (lbl) lbl.textContent = rcFilterDate ? formatReadableDate(rcFilterDate) : 'All Dates';
+
+        const list = rcFilterDate
+            ? state.moneyReceived.filter(r => r.date === rcFilterDate)
+            : state.moneyReceived;
+
+        document.getElementById('rc-list-heading').textContent = rcFilterDate
+            ? `Payments on ${formatReadableDate(rcFilterDate)} (${list.length})`
+            : `All Money Received Entries (${list.length})`;
+
+        document.getElementById('rc-full-list').innerHTML = list.length === 0
+            ? '<div class="empty-box">No payments received for this selection. Tap + Receive Money to record.</div>'
+            : list.map(renderMoneyEntryHTML).join('');
     }
 
     function renderRecordsTab() {
@@ -3496,49 +3590,62 @@ ${moneyLines}
 
         const inputsBox = document.getElementById('rec-filter-inputs');
         if (recMode === 'TODAY') {
-            inputsBox.innerHTML = `<div style="font-size:12px;font-weight:700;color:var(--amber-bright);">Showing Daily Record for ${esc(todayISO())}</div>`;
+            inputsBox.innerHTML = `<div style="font-size:12px;font-weight:700;color:var(--amber-bright);">Showing Daily Record for ${esc(formatReadableDate(todayISO()))}</div>`;
         } else if (recMode === 'MONTH') {
-            inputsBox.innerHTML = `<div style="font-size:12px;font-weight:700;color:var(--cyan-bright);">Showing Monthly Record for ${esc(monthISO())}</div>`;
+            inputsBox.innerHTML = `
+                <div>
+                    <label class="fl">Select Month (Tap ▼)</label>
+                    <div class="dd-wrap" id="dd-rec-month">
+                        <button type="button" class="dd-picker-btn compact" data-dd-toggle="dd-rec-month">
+                            <span class="dd-picker-btn-text">${esc(formatReadableMonth(recSelectedMonth))}</span>
+                            <span class="dd-picker-chevron">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                            </span>
+                        </button>
+                        <div class="dd-menu" id="menu-rec-month"></div>
+                    </div>
+                </div>
+            `;
         } else if (recMode === 'DATE') {
             inputsBox.innerHTML = `
                 <div>
-                    <label class="fl">Select Date (Tap ▼ or Pick)</label>
+                    <label class="fl">Select Date (Tap ▼)</label>
                     <div class="dd-wrap" id="dd-rec-single-date">
-                        <div class="dd-input-group dd-input-group--date">
-                            <input type="date" id="rec-single-date-input" class="fc" style="height:38px;" value="${esc(recSingleDate)}">
-                            <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-rec-single-date" aria-label="Select Date">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
-                            </button>
-                        </div>
+                        <button type="button" class="dd-picker-btn compact" data-dd-toggle="dd-rec-single-date">
+                            <span class="dd-picker-btn-text">${esc(formatReadableDate(recSingleDate))}</span>
+                            <span class="dd-picker-chevron">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                            </span>
+                        </button>
                         <div class="dd-menu" id="menu-rec-single-date"></div>
                     </div>
                 </div>
             `;
         } else if (recMode === 'RANGE') {
             inputsBox.innerHTML = `
-                <div class="row-2">
-                    <div>
+                <div>
+                    <div class="fg">
                         <label class="fl">From Date (Tap ▼)</label>
                         <div class="dd-wrap" id="dd-rec-from-date">
-                            <div class="dd-input-group dd-input-group--date">
-                                <input type="date" id="rec-from-date-input" class="fc" style="height:38px;font-size:12px;" value="${esc(recFromDate)}">
-                                <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-rec-from-date" aria-label="From Date">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
-                                </button>
-                            </div>
-                            <div class="dd-menu dd-menu--wide-right" id="menu-rec-from-date"></div>
+                            <button type="button" class="dd-picker-btn compact" data-dd-toggle="dd-rec-from-date">
+                                <span class="dd-picker-btn-text">${esc(formatReadableDate(recFromDate))}</span>
+                                <span class="dd-picker-chevron">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </button>
+                            <div class="dd-menu" id="menu-rec-from-date"></div>
                         </div>
                     </div>
                     <div>
                         <label class="fl">To Date (Tap ▼)</label>
                         <div class="dd-wrap" id="dd-rec-to-date">
-                            <div class="dd-input-group dd-input-group--date">
-                                <input type="date" id="rec-to-date-input" class="fc" style="height:38px;font-size:12px;" value="${esc(recToDate)}">
-                                <button type="button" class="dd-toggle-btn" data-dd-toggle="dd-rec-to-date" aria-label="To Date">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
-                                </button>
-                            </div>
-                            <div class="dd-menu dd-menu--wide-left" id="menu-rec-to-date"></div>
+                            <button type="button" class="dd-picker-btn compact" data-dd-toggle="dd-rec-to-date">
+                                <span class="dd-picker-btn-text">${esc(formatReadableDate(recToDate))}</span>
+                                <span class="dd-picker-chevron">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </button>
+                            <div class="dd-menu" id="menu-rec-to-date"></div>
                         </div>
                     </div>
                 </div>
@@ -3598,12 +3705,15 @@ ${moneyLines}
                     if (targetId === 'dd-stock-type') renderStockTypeDropdownMenu(document.getElementById('gv-material').value);
                     if (targetId === 'dd-issued-to') renderPartyDropdownMenu('menu-issued-to', document.getElementById('gv-to').value, 'gv-to');
                     if (targetId === 'dd-received-from') renderPartyDropdownMenu('menu-received-from', document.getElementById('rc-from').value, 'rc-from');
-                    if (targetId === 'dd-gv-date') renderDateDropdownMenu('menu-gv-date', 'gv-date', 'dd-gv-date');
-                    if (targetId === 'dd-rc-date') renderDateDropdownMenu('menu-rc-date', 'rc-date', 'dd-rc-date');
-                    if (targetId === 'dd-party-month') renderMonthDropdownMenu('menu-party-month', 'pt-month-input', 'dd-party-month');
-                    if (targetId === 'dd-rec-single-date') renderDateDropdownMenu('menu-rec-single-date', 'rec-single-date-input', 'dd-rec-single-date');
-                    if (targetId === 'dd-rec-from-date') renderDateDropdownMenu('menu-rec-from-date', 'rec-from-date-input', 'dd-rec-from-date');
-                    if (targetId === 'dd-rec-to-date') renderDateDropdownMenu('menu-rec-to-date', 'rec-to-date-input', 'dd-rec-to-date');
+                    if (targetId === 'dd-gv-date') renderDateDropdownMenu('menu-gv-date', 'gv-date', document.getElementById('gv-date').value, 'dd-gv-date', false);
+                    if (targetId === 'dd-rc-date') renderDateDropdownMenu('menu-rc-date', 'rc-date', document.getElementById('rc-date').value, 'dd-rc-date', false);
+                    if (targetId === 'dd-st-date') renderDateDropdownMenu('menu-st-date', 'st-filter-date', stFilterDate, 'dd-st-date', true);
+                    if (targetId === 'dd-rc-filter-date') renderDateDropdownMenu('menu-rc-filter-date', 'rc-filter-date', rcFilterDate, 'dd-rc-filter-date', true);
+                    if (targetId === 'dd-party-month') renderMonthDropdownMenu('menu-party-month', 'party-month', partySelectedMonth, 'dd-party-month');
+                    if (targetId === 'dd-rec-month') renderMonthDropdownMenu('menu-rec-month', 'rec-month', recSelectedMonth, 'dd-rec-month');
+                    if (targetId === 'dd-rec-single-date') renderDateDropdownMenu('menu-rec-single-date', 'rec-single-date', recSingleDate, 'dd-rec-single-date', false);
+                    if (targetId === 'dd-rec-from-date') renderDateDropdownMenu('menu-rec-from-date', 'rec-from-date', recFromDate, 'dd-rec-from-date', false);
+                    if (targetId === 'dd-rec-to-date') renderDateDropdownMenu('menu-rec-to-date', 'rec-to-date', recToDate, 'dd-rec-to-date', false);
                     wrap.classList.add('open');
                 }
             }
@@ -3647,37 +3757,33 @@ ${moneyLines}
             if (targetInput) targetInput.value = actEl.dataset.name || '';
             closeAllDropdowns();
         }
-        else if (action === 'dd-select-date') {
-            const targetId = actEl.dataset.target;
+        else if (action === 'dd-pick-date') {
+            const ctx = actEl.dataset.ctx;
             const val = actEl.dataset.val;
-            const inp = document.getElementById(targetId);
-            if (inp && val) {
-                inp.value = val;
-                if (targetId === 'rec-single-date-input') { recSingleDate = val; renderRecordsTab(); }
-                if (targetId === 'rec-from-date-input') { recFromDate = val; renderRecordsTab(); }
-                if (targetId === 'rec-to-date-input') { recToDate = val; renderRecordsTab(); }
-            }
             closeAllDropdowns();
+            applyPickedDate(ctx, val);
         }
-        else if (action === 'dd-select-month') {
-            const targetId = actEl.dataset.target;
+        else if (action === 'dd-calendar-date') {
+            const ctx = actEl.dataset.ctx;
+            const cur = actEl.dataset.cur || todayISO();
+            closeAllDropdowns();
+            triggerNativeDate(cur, picked => {
+                if (picked) applyPickedDate(ctx, picked);
+            });
+        }
+        else if (action === 'dd-pick-month') {
+            const ctx = actEl.dataset.ctx;
             const val = actEl.dataset.val;
-            const inp = document.getElementById(targetId);
-            if (inp && val) {
-                inp.value = val;
-                if (targetId === 'pt-month-input') { partySelectedMonth = val; renderPartiesTab(); }
-            }
             closeAllDropdowns();
+            applyPickedMonth(ctx, val);
         }
-        else if (action === 'dd-open-native-picker') {
-            const inp = document.getElementById(actEl.dataset.target);
+        else if (action === 'dd-calendar-month') {
+            const ctx = actEl.dataset.ctx;
+            const cur = actEl.dataset.cur || monthISO();
             closeAllDropdowns();
-            if (inp) {
-                inp.focus();
-                if (typeof inp.showPicker === 'function') {
-                    try { inp.showPicker(); } catch (e) {}
-                }
-            }
+            triggerNativeMonth(cur, picked => {
+                if (picked) applyPickedMonth(ctx, picked);
+            });
         }
         else if (action === 'pick-rec-cat') {
             recCatFilter = actEl.dataset.val || 'ALL';
@@ -3722,7 +3828,11 @@ ${moneyLines}
         }
         else if (action === 'sync-now') autoSaveAll(true);
         else if (action === 'set-ov-period') { ovPeriod = actEl.dataset.period; renderOverview(); }
-        else if (action === 'set-st-view') { stViewMode = actEl.dataset.mode; renderGiveStockTab(); }
+        else if (action === 'set-st-view') {
+            stViewMode = actEl.dataset.mode;
+            stFilterDate = '';
+            renderGiveStockTab();
+        }
         else if (action === 'set-rec-mode') { recMode = actEl.dataset.mode; renderRecordsTab(); }
         else if (action === 'carry-prev-day') {
             const d = actEl.dataset.date;
@@ -3827,6 +3937,21 @@ ${moneyLines}
         }
     });
 
+    // Hidden native date/month proxy listeners
+    document.getElementById('native-date-proxy').addEventListener('change', ev => {
+        if (typeof nativePickerCallback === 'function') {
+            nativePickerCallback(ev.target.value);
+            nativePickerCallback = null;
+        }
+    });
+
+    document.getElementById('native-month-proxy').addEventListener('change', ev => {
+        if (typeof nativePickerCallback === 'function') {
+            nativePickerCallback(ev.target.value);
+            nativePickerCallback = null;
+        }
+    });
+
     // Bank Slip File Selection + Auto-Compression
     document.getElementById('rc-slip-input').addEventListener('change', async ev => {
         const file = ev.target.files[0];
@@ -3850,7 +3975,7 @@ ${moneyLines}
         }
     });
 
-    // Filter dropdown list ONLY while typing (no unwanted pop-up on input focus)
+    // Live typing filter for Stock Type & Party inputs
     const gvMatInput = document.getElementById('gv-material');
     gvMatInput.addEventListener('input', () => {
         renderStockTypeDropdownMenu(gvMatInput.value);
@@ -3872,22 +3997,6 @@ ${moneyLines}
         renderPartyDropdownMenu('menu-received-from', rcFromInput.value, 'rc-from');
         if (document.getElementById('dd-received-from').classList.contains('open')) {
             openDropdown('dd-received-from');
-        }
-    });
-
-    document.addEventListener('change', ev => {
-        if (ev.target.id === 'rec-single-date-input') {
-            recSingleDate = ev.target.value || todayISO();
-            renderRecordsTab();
-        } else if (ev.target.id === 'rec-from-date-input') {
-            recFromDate = ev.target.value || todayISO();
-            renderRecordsTab();
-        } else if (ev.target.id === 'rec-to-date-input') {
-            recToDate = ev.target.value || todayISO();
-            renderRecordsTab();
-        } else if (ev.target.id === 'pt-month-input') {
-            partySelectedMonth = ev.target.value || monthISO();
-            renderPartiesTab();
         }
     });
 
@@ -3937,7 +4046,7 @@ ${moneyLines}
         ev.target.value = '';
     });
 
-    // Background Firebase Firestore Sync (non-blocking & Vite-safe)
+    // Background Firebase Firestore Sync
     import(/* @vite-ignore */ "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async ({ initializeApp }) => {
         const { getFirestore, doc, getDoc, setDoc, onSnapshot } = await import(/* @vite-ignore */ "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
         const app = initializeApp(firebaseConfig);
