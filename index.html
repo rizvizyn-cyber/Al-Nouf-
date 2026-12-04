@@ -736,7 +736,6 @@
             transform: rotate(180deg);
         }
 
-        /* Full-button dropdown trigger for Date, Month & Category selectors (never overlaps native icons!) */
         .dd-picker-btn {
             width: 100%;
             min-height: 42px;
@@ -791,7 +790,6 @@
             transform: rotate(180deg);
         }
 
-        /* In-flow expanding dropdown panel: NEVER clips or overlaps inputs below */
         .dd-menu {
             display: none;
             width: 100%;
@@ -896,7 +894,6 @@
             text-align: center;
         }
 
-        /* Hidden native pickers triggered from dropdown */
         .hidden-native-picker {
             position: fixed;
             opacity: 0;
@@ -1196,7 +1193,7 @@
             <span class="date-chip" id="header-date-label">Today</span>
             <button type="button" id="cloud-pill" class="sync-pill local" data-action="open-cloud-modal">
                 <span class="live-dot"></span>
-                <span id="cloud-label">Auto-Saved</span>
+                <span id="cloud-label">Unlimited Save</span>
             </button>
         </div>
     </header>
@@ -1610,7 +1607,7 @@
     </div>
 </div>
 
-<!-- MODAL: RECEIVE MONEY (NEW & EDIT + BANK SLIP) -->
+<!-- MODAL: RECEIVE MONEY (NEW & EDIT + UNLIMITED BANK SLIP) -->
 <div class="modal-bg" id="modal-money">
     <div class="modal-sheet">
         <div class="sheet-handle"></div>
@@ -1663,7 +1660,7 @@
             </div>
 
             <div class="fg">
-                <label class="fl">Attach Bank Slip / Receipt Photo (Optional)</label>
+                <label class="fl">Attach Bank Slip / Receipt Photo (Unlimited Cloud Save)</label>
                 <label class="slip-drop-box" for="rc-slip-input">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                     <span id="slip-drop-text">Tap to Attach Bank Slip (Camera / Gallery)</span>
@@ -1703,11 +1700,11 @@
     <div class="modal-sheet">
         <div class="sheet-handle"></div>
         <div class="sheet-head">
-            <h3 class="sheet-title">Cloud Sync &amp; Data Backup</h3>
+            <h3 class="sheet-title">Unlimited Cloud &amp; Backup</h3>
             <button type="button" class="btn btn-ghost btn-sm" data-close="modal-cloud">Close</button>
         </div>
         <div class="glass-card" id="cloud-modal-body" style="margin-bottom:10px;"></div>
-        <button type="button" class="btn btn-ghost btn-block" style="margin-bottom:8px;" data-action="export-backup">Download Full JSON Backup</button>
+        <button type="button" class="btn btn-ghost btn-block" style="margin-bottom:8px;" data-action="export-backup">Download Full JSON Backup (With Slips)</button>
         <label class="btn btn-ghost btn-block" style="margin-bottom:8px;cursor:pointer;">
             Restore JSON Backup
             <input type="file" id="import-backup-input" accept=".json" style="display:none;">
@@ -1725,7 +1722,7 @@
             <button type="button" class="btn btn-ghost btn-sm" data-close="modal-reset">Cancel</button>
         </div>
         <p style="font-size:12.5px;color:var(--text-sub);margin-bottom:15px;">
-            This will permanently delete all saved stock types, stock dispatches, and payment records.
+            This will permanently delete all saved stock types, stock dispatches, payment records, and bank slips from both device and cloud.
         </p>
         <div class="row-2">
             <button type="button" class="btn btn-ghost" data-close="modal-reset">Cancel</button>
@@ -1738,8 +1735,10 @@
 (function () {
     'use strict';
 
-    const STORAGE_KEY = 'alnouf_ledger_suite_v5';
-    const PREV_KEYS = ['alnouf_ledger_pro_v4', 'alnouf_dispatch_collections_v3'];
+    const STORAGE_KEY = 'alnouf_ledger_unlimited_v6';
+    const PREV_KEYS = ['alnouf_ledger_suite_v5', 'alnouf_ledger_pro_v4', 'alnouf_dispatch_collections_v3'];
+    const IDB_NAME = 'AlNoufUnlimitedDB';
+    const IDB_VERSION = 1;
 
     const COMPANY_NAME = 'Al Nouf Building Materials';
     const COMPANY_ADDR = 'Al Sajaa Industrial Area, Sharjah, UAE';
@@ -1758,11 +1757,84 @@
     let cloudApi = null;
     let cloudInfo = {
         mode: 'local',
-        label: 'Auto-Saved',
+        label: 'Unlimited Save',
         lastSync: '',
         error: ''
     };
 
+    // In-memory cache of loaded bank slips (keyed by payment id)
+    const slipMemoryCache = new Map();
+
+    /* ==================== INDEXEDDB UNLIMITED DEVICE STORAGE ==================== */
+    function openLocalIDB() {
+        return new Promise((resolve, reject) => {
+            if (!window.indexedDB) {
+                reject(new Error('IndexedDB unavailable'));
+                return;
+            }
+            const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+            req.onupgradeneeded = ev => {
+                const db = ev.target.result;
+                if (!db.objectStoreNames.contains('kv')) db.createObjectStore('kv');
+                if (!db.objectStoreNames.contains('slips')) db.createObjectStore('slips');
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function idbGet(storeName, key) {
+        try {
+            const db = await openLocalIDB();
+            return await new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readonly');
+                const req = tx.objectStore(storeName).get(key);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        } catch (e) {
+            return undefined;
+        }
+    }
+
+    async function idbSet(storeName, key, val) {
+        try {
+            const db = await openLocalIDB();
+            await new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                tx.objectStore(storeName).put(val, key);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        } catch (e) {}
+    }
+
+    async function idbDelete(storeName, key) {
+        try {
+            const db = await openLocalIDB();
+            await new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                tx.objectStore(storeName).delete(key);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        } catch (e) {}
+    }
+
+    async function idbClearAll() {
+        try {
+            const db = await openLocalIDB();
+            await new Promise((resolve, reject) => {
+                const tx = db.transaction(['kv', 'slips'], 'readwrite');
+                tx.objectStore('kv').clear();
+                tx.objectStore('slips').clear();
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+        } catch (e) {}
+    }
+
+    /* ==================== DATE & FORMAT HELPERS ==================== */
     function todayISO() {
         const d = new Date();
         const off = d.getTimezoneOffset();
@@ -1867,6 +1939,28 @@
         return Array.from(map.values());
     }
 
+    // Extract any inline slipData from legacy records into slipMemoryCache & IndexedDB
+    function extractAndCleanMoneyRecords(rawMoneyList) {
+        if (!Array.isArray(rawMoneyList)) return [];
+        return rawMoneyList.map(r => {
+            const hasSlip = Boolean(r.hasSlip || r.slipData);
+            if (r.slipData && r.id) {
+                slipMemoryCache.set(r.id, r.slipData);
+                idbSet('slips', r.id, r.slipData);
+            }
+            return {
+                id: r.id,
+                from: r.from || '',
+                amount: Number(r.amount) || 0,
+                date: r.date || todayISO(),
+                payMode: r.payMode || 'Cash',
+                note: r.note || '',
+                hasSlip,
+                updatedAt: r.updatedAt || ''
+            };
+        });
+    }
+
     function loadInitialState() {
         try {
             let raw = localStorage.getItem(STORAGE_KEY);
@@ -1879,7 +1973,7 @@
             if (!raw) return blankState();
             const p = JSON.parse(raw);
             const stockGiven = Array.isArray(p.stockGiven) ? p.stockGiven : [];
-            const moneyReceived = Array.isArray(p.moneyReceived) ? p.moneyReceived : [];
+            const moneyReceived = extractAndCleanMoneyRecords(p.moneyReceived);
             const today = todayISO();
             const savedSession = p.sessionDate || today;
             const carriedDates = savedSession === today && Array.isArray(p.carriedDates) ? p.carriedDates : [];
@@ -2018,6 +2112,26 @@
         proxy.click();
     }
 
+    /* ==================== RESOLVE BANK SLIP (MEMORY -> IDB -> CLOUD) ==================== */
+    async function resolveSlipData(entryId) {
+        if (!entryId) return '';
+        if (slipMemoryCache.has(entryId)) return slipMemoryCache.get(entryId);
+        const fromIdb = await idbGet('slips', entryId);
+        if (fromIdb) {
+            slipMemoryCache.set(entryId, fromIdb);
+            return fromIdb;
+        }
+        if (cloudApi && typeof cloudApi.fetchSlip === 'function') {
+            const fromCloud = await cloudApi.fetchSlip(entryId);
+            if (fromCloud) {
+                slipMemoryCache.set(entryId, fromCloud);
+                await idbSet('slips', entryId, fromCloud);
+                return fromCloud;
+            }
+        }
+        return '';
+    }
+
     /* ==================== BANK SLIP COMPRESSION & VIEWER ==================== */
     function compressSlipImage(file) {
         return new Promise((resolve, reject) => {
@@ -2029,7 +2143,7 @@
             reader.onload = ev => {
                 const img = new Image();
                 img.onload = () => {
-                    const maxDim = 960;
+                    const maxDim = 1080;
                     let w = img.width;
                     let h = img.height;
                     if (w > maxDim || h > maxDim) {
@@ -2048,7 +2162,7 @@
                     ctx.fillStyle = '#FFFFFF';
                     ctx.fillRect(0, 0, w, h);
                     ctx.drawImage(img, 0, 0, w, h);
-                    resolve(canvas.toDataURL('image/jpeg', 0.7));
+                    resolve(canvas.toDataURL('image/jpeg', 0.75));
                 };
                 img.onerror = () => reject(new Error('Could not read image'));
                 img.src = ev.target.result;
@@ -2079,7 +2193,7 @@
                     <img src="${pendingSlipDataUrl}" alt="Bank Slip Preview" class="slip-thumb">
                     <div style="min-width:0;">
                         <div style="font-size:12px;font-weight:800;color:var(--mint-bright);">Bank Slip Attached</div>
-                        <div style="font-size:10.5px;color:var(--text-sub);">Compressed (${approxKB} KB) • Ready</div>
+                        <div style="font-size:10.5px;color:var(--text-sub);">Dedicated Cloud Doc (${approxKB} KB)</div>
                     </div>
                 </div>
                 <button type="button" class="btn btn-rose btn-xs" data-action="clear-slip">Remove</button>
@@ -2087,12 +2201,25 @@
         `;
     }
 
-    function openSlipViewerModal(entry) {
-        if (!entry || !entry.slipData) {
+    async function openSlipViewerModal(entry) {
+        if (!entry || !entry.hasSlip) {
             showToast('No bank slip attached to this entry');
             return;
         }
         const body = document.getElementById('slip-viewer-body');
+        body.innerHTML = `
+            <div style="padding:28px 12px;text-align:center;color:var(--amber-bright);font-weight:700;">
+                Loading Bank Slip...
+            </div>
+        `;
+        openModal('modal-slip-viewer');
+
+        const slipSrc = await resolveSlipData(entry.id);
+        if (!slipSrc) {
+            body.innerHTML = `<div class="empty-box">Bank slip image not found on device or cloud.</div>`;
+            return;
+        }
+
         body.innerHTML = `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                 <div>
@@ -2101,13 +2228,12 @@
                 </div>
                 <span class="pill-badge pb-mint tabular">${fmtAED(entry.amount)}</span>
             </div>
-            <img src="${entry.slipData}" alt="Bank Slip" class="slip-full-img">
+            <img src="${slipSrc}" alt="Bank Slip" class="slip-full-img">
             <div class="row-2">
                 <button type="button" class="btn btn-pdf btn-sm" data-action="download-slip-img" data-id="${esc(entry.id)}">Download Slip</button>
                 <button type="button" class="btn btn-wa btn-sm" data-action="rc-wa" data-id="${esc(entry.id)}">Share WhatsApp</button>
             </div>
         `;
-        openModal('modal-slip-viewer');
     }
 
     /* ==================== DROPDOWN MENU BUILDERS ==================== */
@@ -2374,7 +2500,7 @@
         if (state.sessionDate !== today) {
             state.sessionDate = today;
             state.carriedDates = [];
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            persistLocalSnapshot();
         }
 
         const prevDate = getMostRecentPreviousDate();
@@ -2409,7 +2535,41 @@
         `;
     }
 
-    /* ==================== CLOUD & AUTO-SAVE ==================== */
+    /* ==================== LOCAL PERSISTENCE (INDEXEDDB + LIGHTWEIGHT LOCALSTORAGE) ==================== */
+    function persistLocalSnapshot() {
+        state.stockTypes = rebuildStockTypes(state.stockTypes, state.stockGiven);
+        state._updatedAt = new Date().toISOString();
+        const cleanMoney = state.moneyReceived.map(r => ({
+            id: r.id,
+            from: r.from,
+            amount: Number(r.amount) || 0,
+            date: r.date,
+            payMode: r.payMode || 'Cash',
+            note: r.note || '',
+            hasSlip: Boolean(r.hasSlip),
+            updatedAt: r.updatedAt || state._updatedAt
+        }));
+        state.moneyReceived = cleanMoney;
+
+        const payload = {
+            stockTypes: state.stockTypes,
+            stockGiven: state.stockGiven,
+            moneyReceived: cleanMoney,
+            sessionDate: state.sessionDate,
+            carriedDates: state.carriedDates,
+            _updatedAt: state._updatedAt
+        };
+
+        // Save full unlimited snapshot in IndexedDB
+        idbSet('kv', 'main_state', payload);
+
+        // Save fast-boot lightweight index in localStorage (without bulky images so it never hits 5MB)
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {}
+    }
+
+    /* ==================== CLOUD STATUS & MULTI-DOC SYNC ==================== */
     function setCloudPill(mode, label, err) {
         cloudInfo.mode = mode;
         cloudInfo.label = label;
@@ -2428,36 +2588,24 @@
         const box = document.getElementById('cloud-modal-body');
         if (!box) return;
         const badgeCls = cloudInfo.mode === 'live' ? 'pb-mint' : (cloudInfo.mode === 'syncing' ? 'pb-amber' : 'pb-cyan');
+        const slipCount = state.moneyReceived.filter(r => r.hasSlip).length;
         box.innerHTML = `
             <div style="margin-bottom:11px;">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <span class="pill-badge ${badgeCls}">${esc(cloudInfo.label)}</span>
-                    <span class="pill-badge pb-amber">${esc(firebaseConfig.projectId)}</span>
+                    <span class="pill-badge pb-mint">No 1 MB Limit</span>
                 </div>
-                <div style="font-size:13px;font-weight:700;margin-top:8px;">Auto-Save Active (Device + Cloud)</div>
-                <div style="font-size:11px;color:var(--text-sub);margin-top:2px;">
-                    ${cloudInfo.lastSync ? 'Last Cloud Sync: ' + esc(cloudInfo.lastSync) : 'All records & bank slips save automatically'}
+                <div style="font-size:13px;font-weight:700;margin-top:8px;">Multi-Document Cloud + IndexedDB Storage</div>
+                <div style="font-size:11px;color:var(--text-sub);margin-top:3px;line-height:1.45;">
+                    • Stock Entries: <strong>${state.stockGiven.length}</strong> individual docs<br>
+                    • Payment Entries: <strong>${state.moneyReceived.length}</strong> individual docs<br>
+                    • Bank Slip Photos: <strong>${slipCount}</strong> dedicated image docs<br>
+                    ${cloudInfo.lastSync ? '• Last Cloud Sync: ' + esc(cloudInfo.lastSync) : '• Auto-saves every record & slip separately'}
                 </div>
                 ${cloudInfo.error ? `<div style="margin-top:6px;font-size:11px;color:var(--rose);">${esc(cloudInfo.error)}</div>` : ''}
             </div>
-            <button type="button" class="btn btn-amber btn-block btn-sm" data-action="sync-now">Sync to Cloud Now</button>
+            <button type="button" class="btn btn-amber btn-block btn-sm" data-action="sync-now">Sync All Records Now</button>
         `;
-    }
-
-    function autoSaveAll(toastIfSynced) {
-        state.stockTypes = rebuildStockTypes(state.stockTypes, state.stockGiven);
-        state._updatedAt = new Date().toISOString();
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {
-            showToast('Device storage near limit — download JSON backup');
-        }
-        renderAll();
-        if (cloudApi && typeof cloudApi.push === 'function') {
-            cloudApi.push(!!toastIfSynced);
-        } else if (toastIfSynced) {
-            showToast('All records saved');
-        }
     }
 
     /* ==================== MULTIPLY BUNDLES x PIECES ==================== */
@@ -2924,7 +3072,7 @@ _Thank you for your business._`;
     function shareMoneyWA(r) {
         if (!r) return;
         const modeLine = r.payMode ? `\n• *Method:* ${r.payMode}` : '';
-        const slipLine = r.slipData ? `\n• *Bank Slip:* Attached & Verified` : '';
+        const slipLine = r.hasSlip ? `\n• *Bank Slip:* Attached & Verified` : '';
         const noteLine = r.note ? `\n• *Reference:* ${r.note}` : '';
         const msg =
 `*${COMPANY_NAME.toUpperCase()}*
@@ -2944,7 +3092,7 @@ _Payment received with thanks._`;
     function exportMoneyPDF(r) {
         if (!r) return;
         const modeStr = r.payMode || 'Cash';
-        const slipStr = r.slipData ? ' (Bank Slip Attached)' : '';
+        const slipStr = r.hasSlip ? ' (Bank Slip Attached)' : '';
         generateStyledPDF(
             `Al-Nouf-Receipt-${r.from.replace(/\s+/g, '-')}-${r.date}.pdf`,
             'PAYMENT RECEIPT',
@@ -3018,7 +3166,7 @@ _Payment received with thanks._`;
 
         const received = !includeMoney ? [] : state.moneyReceived.filter(r => {
             if (!matchDate(r.date)) return false;
-            if (recCatFilter === 'SLIP_ONLY' && !r.slipData) return false;
+            if (recCatFilter === 'SLIP_ONLY' && !r.hasSlip) return false;
             if (!q) return true;
             return normalizeKey(r.from).includes(q) || normalizeKey(r.note).includes(q) || normalizeKey(r.payMode).includes(q);
         });
@@ -3037,7 +3185,7 @@ _Payment received with thanks._`;
             : '• No stock dispatches in selected period.';
 
         const moneyLines = received.length > 0
-            ? received.map((r, i) => `${i + 1}. *${r.from}*: *${fmtAED(r.amount)}* (${r.payMode || 'Cash'}${r.slipData ? ' + Slip' : ''}) [${r.date}]`).join('\n')
+            ? received.map((r, i) => `${i + 1}. *${r.from}*: *${fmtAED(r.amount)}* (${r.payMode || 'Cash'}${r.hasSlip ? ' + Slip' : ''}) [${r.date}]`).join('\n')
             : '• No payments received in selected period.';
 
         const msg =
@@ -3070,7 +3218,7 @@ ${moneyLines}
             rows.push([g.date, 'Stock Given', g.issuedTo, `${g.material} (${formatBundleText(g)})`]);
         });
         received.forEach(r => {
-            rows.push([r.date, `Money (${r.payMode || 'Cash'})`, r.from, `${fmtAED(r.amount)}${r.slipData ? ' [Slip]' : ''}`]);
+            rows.push([r.date, `Money (${r.payMode || 'Cash'})`, r.from, `${fmtAED(r.amount)}${r.hasSlip ? ' [Slip]' : ''}`]);
         });
 
         generateStyledPDF(
@@ -3137,7 +3285,7 @@ ${moneyLines}
         openModal('modal-give');
     }
 
-    function openMoneyModal(editEntry) {
+    async function openMoneyModal(editEntry) {
         closeAllDropdowns();
         const titleEl = document.getElementById('modal-money-title');
         const submitEl = document.getElementById('btn-rc-submit');
@@ -3153,7 +3301,24 @@ ${moneyLines}
             applyPickedDate('rc-date', editEntry.date || todayISO());
             document.getElementById('rc-note').value = editEntry.note || '';
             currentPayMode = editEntry.payMode || 'Cash';
-            pendingSlipDataUrl = editEntry.slipData || '';
+            pendingSlipDataUrl = '';
+            updateSlipPreviewUI();
+
+            document.querySelectorAll('[data-action="set-pay-mode"]').forEach(b => {
+                b.classList.toggle('active', b.dataset.mode === currentPayMode);
+            });
+            renderPartyDropdownMenu('menu-received-from', document.getElementById('rc-from').value, 'rc-from');
+            openModal('modal-money');
+
+            if (editEntry.hasSlip) {
+                const dropText = document.getElementById('slip-drop-text');
+                if (dropText) dropText.textContent = 'Loading attached slip...';
+                const loadedSlip = await resolveSlipData(editEntry.id);
+                if (document.getElementById('rc-edit-id').value === editEntry.id) {
+                    pendingSlipDataUrl = loadedSlip || '';
+                    updateSlipPreviewUI();
+                }
+            }
         } else {
             editIdEl.value = '';
             titleEl.textContent = 'Receive Money';
@@ -3164,15 +3329,14 @@ ${moneyLines}
             document.getElementById('rc-note').value = '';
             currentPayMode = 'Cash';
             pendingSlipDataUrl = '';
+
+            document.querySelectorAll('[data-action="set-pay-mode"]').forEach(b => {
+                b.classList.toggle('active', b.dataset.mode === currentPayMode);
+            });
+            updateSlipPreviewUI();
+            renderPartyDropdownMenu('menu-received-from', document.getElementById('rc-from').value, 'rc-from');
+            openModal('modal-money');
         }
-
-        document.querySelectorAll('[data-action="set-pay-mode"]').forEach(b => {
-            b.classList.toggle('active', b.dataset.mode === currentPayMode);
-        });
-        updateSlipPreviewUI();
-
-        renderPartyDropdownMenu('menu-received-from', document.getElementById('rc-from').value, 'rc-from');
-        openModal('modal-money');
     }
 
     function saveStockGivenRecord() {
@@ -3193,16 +3357,18 @@ ${moneyLines}
         const qty = Math.max(1, parseInt(totalInput.value, 10) || 0);
         const date = document.getElementById('gv-date').value || todayISO();
         const note = document.getElementById('gv-note').value.trim();
+        const nowIso = new Date().toISOString();
 
         const entry = {
-            id: editId || ('gv_' + Date.now()),
+            id: editId || ('gv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
             material,
             issuedTo,
             bundles: bdl,
             perBundle: per,
             qty,
             date,
-            note
+            note,
+            updatedAt: nowIso
         };
 
         if (editId) {
@@ -3214,7 +3380,13 @@ ${moneyLines}
         }
 
         closeModal('modal-give');
-        autoSaveAll(false);
+        persistLocalSnapshot();
+        renderAll();
+
+        if (cloudApi && typeof cloudApi.saveStockDoc === 'function') {
+            cloudApi.saveStockDoc(entry);
+        }
+
         showToast(`${editId ? 'Updated' : 'Saved'} ${qty} Pcs (${material}) to ${issuedTo}`);
         return entry;
     }
@@ -3228,16 +3400,29 @@ ${moneyLines}
         const amount = Number(document.getElementById('rc-amount').value) || 0;
         const date = document.getElementById('rc-date').value || todayISO();
         const note = document.getElementById('rc-note').value.trim();
+        const slipToSave = pendingSlipDataUrl || '';
+        const hasSlip = Boolean(slipToSave);
+        const nowIso = new Date().toISOString();
+        const recId = editId || ('rc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
 
         const entry = {
-            id: editId || ('rc_' + Date.now()),
+            id: recId,
             from,
             amount,
             date,
             payMode: currentPayMode,
             note,
-            slipData: pendingSlipDataUrl || ''
+            hasSlip,
+            updatedAt: nowIso
         };
+
+        if (hasSlip) {
+            slipMemoryCache.set(recId, slipToSave);
+            idbSet('slips', recId, slipToSave);
+        } else {
+            slipMemoryCache.delete(recId);
+            idbDelete('slips', recId);
+        }
 
         if (editId) {
             const idx = state.moneyReceived.findIndex(r => r.id === editId);
@@ -3249,7 +3434,13 @@ ${moneyLines}
 
         pendingSlipDataUrl = '';
         closeModal('modal-money');
-        autoSaveAll(false);
+        persistLocalSnapshot();
+        renderAll();
+
+        if (cloudApi && typeof cloudApi.saveMoneyDoc === 'function') {
+            cloudApi.saveMoneyDoc(entry, slipToSave);
+        }
+
         showToast(`${editId ? 'Updated' : 'Saved'} ${fmtAED(amount)} from ${from}`);
         return entry;
     }
@@ -3284,7 +3475,7 @@ ${moneyLines}
     }
 
     function renderMoneyEntryHTML(r) {
-        const hasSlip = Boolean(r.slipData);
+        const hasSlip = Boolean(r.hasSlip);
         const modeBadge = r.payMode ? `<span class="pill-badge pb-cyan">${esc(r.payMode)}</span>` : '';
         const slipBtnBadge = hasSlip
             ? `<button type="button" class="btn btn-slip btn-xs" style="height:24px;padding:0 8px;font-size:10.5px;" data-action="rc-view-slip" data-id="${esc(r.id)}">View Bank Slip</button>`
@@ -3684,7 +3875,7 @@ ${moneyLines}
     }
 
     /* ==================== EVENT LISTENERS ==================== */
-    document.addEventListener('click', ev => {
+    document.addEventListener('click', async ev => {
         const ddClose = ev.target.closest('[data-dd-close]');
         if (ddClose) {
             ev.stopPropagation();
@@ -3808,25 +3999,35 @@ ${moneyLines}
         }
         else if (action === 'rc-view-slip') {
             const entry = state.moneyReceived.find(r => r.id === id);
-            openSlipViewerModal(entry);
+            await openSlipViewerModal(entry);
         }
         else if (action === 'download-slip-img') {
             const entry = state.moneyReceived.find(r => r.id === id);
-            if (entry && entry.slipData) {
-                const a = document.createElement('a');
-                a.href = entry.slipData;
-                a.download = `Al-Nouf-Slip-${entry.from.replace(/\s+/g, '-')}-${entry.date}.jpg`;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                showToast('Bank slip image downloaded');
+            if (entry) {
+                const slipSrc = await resolveSlipData(entry.id);
+                if (slipSrc) {
+                    const a = document.createElement('a');
+                    a.href = slipSrc;
+                    a.download = `Al-Nouf-Slip-${entry.from.replace(/\s+/g, '-')}-${entry.date}.jpg`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    showToast('Bank slip image downloaded');
+                }
             }
         }
         else if (action === 'open-cloud-modal') {
             renderCloudModalBody();
             openModal('modal-cloud');
         }
-        else if (action === 'sync-now') autoSaveAll(true);
+        else if (action === 'sync-now') {
+            if (cloudApi && typeof cloudApi.syncAll === 'function') {
+                await cloudApi.syncAll(true);
+            } else {
+                persistLocalSnapshot();
+                showToast('Saved locally in IndexedDB');
+            }
+        }
         else if (action === 'set-ov-period') { ovPeriod = actEl.dataset.period; renderOverview(); }
         else if (action === 'set-st-view') {
             stViewMode = actEl.dataset.mode;
@@ -3838,13 +4039,17 @@ ${moneyLines}
             const d = actEl.dataset.date;
             if (d && !state.carriedDates.includes(d)) {
                 state.carriedDates.push(d);
-                autoSaveAll(false);
+                persistLocalSnapshot();
+                renderAll();
+                if (cloudApi && typeof cloudApi.saveMeta === 'function') cloudApi.saveMeta();
                 showToast(`Added ${d} into Today's Daily view`);
             }
         }
         else if (action === 'fresh-today') {
             state.carriedDates = [];
-            autoSaveAll(false);
+            persistLocalSnapshot();
+            renderAll();
+            if (cloudApi && typeof cloudApi.saveMeta === 'function') cloudApi.saveMeta();
             showToast('Today reset to fresh daily entries only');
         }
         else if (action === 'export-filtered-wa') exportFilteredWhatsApp();
@@ -3882,13 +4087,15 @@ ${moneyLines}
             }
             pendingDeleteId = '';
             state.stockGiven = state.stockGiven.filter(g => g.id !== id);
-            autoSaveAll(false);
+            persistLocalSnapshot();
+            renderAll();
+            if (cloudApi && typeof cloudApi.deleteStockDoc === 'function') cloudApi.deleteStockDoc(id);
             showToast('Stock entry deleted');
         }
-        else if (action === 'open-money-modal') openMoneyModal(null);
+        else if (action === 'open-money-modal') await openMoneyModal(null);
         else if (action === 'rc-edit') {
             const entry = state.moneyReceived.find(r => r.id === id);
-            if (entry) openMoneyModal(entry);
+            if (entry) await openMoneyModal(entry);
         }
         else if (action === 'money-save-wa') {
             const entry = saveMoneyReceivedRecord();
@@ -3911,18 +4118,34 @@ ${moneyLines}
             }
             pendingDeleteId = '';
             state.moneyReceived = state.moneyReceived.filter(r => r.id !== id);
-            autoSaveAll(false);
+            slipMemoryCache.delete(id);
+            await idbDelete('slips', id);
+            persistLocalSnapshot();
+            renderAll();
+            if (cloudApi && typeof cloudApi.deleteMoneyDoc === 'function') cloudApi.deleteMoneyDoc(id);
             showToast('Payment entry deleted');
         }
         else if (action === 'export-backup') {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            showToast('Preparing full backup with slips...');
+            const slipsObj = {};
+            for (const r of state.moneyReceived) {
+                if (r.hasSlip) {
+                    const s = await resolveSlipData(r.id);
+                    if (s) slipsObj[r.id] = s;
+                }
+            }
+            const fullBackup = {
+                ...state,
+                slips: slipsObj
+            };
+            const blob = new Blob([JSON.stringify(fullBackup, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'Al-Nouf-Backup-' + todayISO() + '.json';
+            a.download = 'Al-Nouf-Full-Backup-' + todayISO() + '.json';
             a.click();
             URL.revokeObjectURL(url);
-            showToast('Backup file downloaded');
+            showToast('Full JSON backup downloaded');
         }
         else if (action === 'open-reset') {
             closeModal('modal-cloud');
@@ -3930,8 +4153,14 @@ ${moneyLines}
         }
         else if (action === 'confirm-reset') {
             state = blankState();
+            slipMemoryCache.clear();
+            await idbClearAll();
+            persistLocalSnapshot();
             closeModal('modal-reset');
-            autoSaveAll(false);
+            if (cloudApi && typeof cloudApi.resetCloud === 'function') {
+                await cloudApi.resetCloud();
+            }
+            renderAll();
             switchTab('overview');
             showToast('All records reset');
         }
@@ -3967,7 +4196,7 @@ ${moneyLines}
                 });
             }
             updateSlipPreviewUI();
-            showToast('Bank slip attached');
+            showToast('Bank slip ready');
         } catch (err) {
             pendingSlipDataUrl = '';
             updateSlipPreviewUI();
@@ -4022,11 +4251,21 @@ ${moneyLines}
         const file = ev.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = e => {
+        reader.onload = async e => {
             try {
                 const p = JSON.parse(e.target.result);
                 const stockGiven = Array.isArray(p.stockGiven) ? p.stockGiven : [];
-                const moneyReceived = Array.isArray(p.moneyReceived) ? p.moneyReceived : [];
+                const moneyReceived = extractAndCleanMoneyRecords(p.moneyReceived);
+
+                if (p.slips && typeof p.slips === 'object') {
+                    for (const [slipId, slipVal] of Object.entries(p.slips)) {
+                        if (slipVal) {
+                            slipMemoryCache.set(slipId, slipVal);
+                            await idbSet('slips', slipId, slipVal);
+                        }
+                    }
+                }
+
                 state = {
                     stockTypes: rebuildStockTypes(p.stockTypes, stockGiven),
                     stockGiven,
@@ -4036,7 +4275,11 @@ ${moneyLines}
                     _updatedAt: new Date().toISOString()
                 };
                 closeModal('modal-cloud');
-                autoSaveAll(false);
+                persistLocalSnapshot();
+                renderAll();
+                if (cloudApi && typeof cloudApi.syncAll === 'function') {
+                    await cloudApi.syncAll(false);
+                }
                 showToast('Backup restored successfully');
             } catch (err) {
                 showToast('Invalid JSON backup file');
@@ -4046,99 +4289,342 @@ ${moneyLines}
         ev.target.value = '';
     });
 
-    // Background Firebase Firestore Sync
+    // Hydrate from IndexedDB on boot (in case IndexedDB has more items than localStorage)
+    idbGet('kv', 'main_state').then(idbState => {
+        if (idbState && hasData(idbState)) {
+            const idbCount = (idbState.stockGiven?.length || 0) + (idbState.moneyReceived?.length || 0);
+            const curCount = state.stockGiven.length + state.moneyReceived.length;
+            if (idbCount > curCount) {
+                state.stockGiven = Array.isArray(idbState.stockGiven) ? idbState.stockGiven : [];
+                state.moneyReceived = extractAndCleanMoneyRecords(idbState.moneyReceived);
+                state.stockTypes = rebuildStockTypes(idbState.stockTypes, state.stockGiven);
+                renderAll();
+            }
+        }
+    });
+
+    /* ==================== MULTI-COLLECTION FIREBASE SYNC (UNLIMITED, NO 1MB LIMIT) ==================== */
     import(/* @vite-ignore */ "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js").then(async ({ initializeApp }) => {
-        const { getFirestore, doc, getDoc, setDoc, onSnapshot } = await import(/* @vite-ignore */ "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+        const {
+            getFirestore,
+            doc,
+            collection,
+            getDoc,
+            getDocs,
+            setDoc,
+            deleteDoc,
+            onSnapshot,
+            writeBatch
+        } = await import(/* @vite-ignore */ "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        const ref = doc(db, 'alnouf_ledgers', 'main_ledger');
-        let syncingRemote = false;
 
-        async function push(toastOnSuccess) {
-            if (syncingRemote || !navigator.onLine) return;
+        const stockCol = collection(db, 'alnouf_stock');
+        const moneyCol = collection(db, 'alnouf_money');
+        const slipsCol = collection(db, 'alnouf_slips');
+        const metaRef = doc(db, 'alnouf_meta', 'settings');
+        const legacyRef = doc(db, 'alnouf_ledgers', 'main_ledger');
+
+        function markSynced() {
+            cloudInfo.lastSync = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            setCloudPill('live', 'Cloud Unlimited', '');
+        }
+
+        async function saveStockDoc(entry) {
+            if (!navigator.onLine) return;
             try {
                 setCloudPill('syncing', 'Syncing...');
-                const nowIso = new Date().toISOString();
-                state._updatedAt = nowIso;
-                await setDoc(ref, {
-                    payload: JSON.stringify(state),
-                    updatedAt: nowIso,
-                    companyName: COMPANY_NAME
-                }, { merge: true });
-                cloudInfo.lastSync = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                setCloudPill('live', 'Cloud Live', '');
-                if (toastOnSuccess) showToast('Synced to Cloud');
+                await setDoc(doc(db, 'alnouf_stock', entry.id), entry);
+                markSynced();
             } catch (err) {
-                setCloudPill('local', 'Auto-Saved', err && err.message ? err.message : 'Device cache active');
-                if (toastOnSuccess) showToast('Saved on device');
+                setCloudPill('local', 'Unlimited Save', err && err.message ? err.message : '');
             }
         }
 
-        cloudApi = { push };
+        async function deleteStockDoc(id) {
+            if (!navigator.onLine) return;
+            try {
+                setCloudPill('syncing', 'Syncing...');
+                await deleteDoc(doc(db, 'alnouf_stock', id));
+                markSynced();
+            } catch (err) {
+                setCloudPill('local', 'Unlimited Save', err && err.message ? err.message : '');
+            }
+        }
 
-        try {
-            setCloudPill('syncing', 'Syncing...');
-            const snap = await getDoc(ref);
-            if (snap.exists() && snap.data() && snap.data().payload) {
-                const remote = JSON.parse(snap.data().payload);
-                const remoteTime = snap.data().updatedAt || remote._updatedAt || '';
-                const localTime = state._updatedAt || '';
-                if (!hasData(state) || (remoteTime && remoteTime >= localTime)) {
-                    syncingRemote = true;
-                    const stockGiven = Array.isArray(remote.stockGiven) ? remote.stockGiven : [];
-                    const moneyReceived = Array.isArray(remote.moneyReceived) ? remote.moneyReceived : [];
-                    state = {
-                        stockTypes: rebuildStockTypes(remote.stockTypes, stockGiven),
-                        stockGiven,
-                        moneyReceived,
-                        sessionDate: todayISO(),
-                        carriedDates: state.carriedDates || [],
-                        _updatedAt: remote._updatedAt || remoteTime
-                    };
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                    syncingRemote = false;
-                    renderAll();
+        async function saveMoneyDoc(entry, slipDataUrl) {
+            if (!navigator.onLine) return;
+            try {
+                setCloudPill('syncing', 'Syncing...');
+                await setDoc(doc(db, 'alnouf_money', entry.id), entry);
+                if (slipDataUrl) {
+                    await setDoc(doc(db, 'alnouf_slips', entry.id), {
+                        id: entry.id,
+                        slipData: slipDataUrl,
+                        updatedAt: entry.updatedAt || new Date().toISOString()
+                    });
+                } else {
+                    await deleteDoc(doc(db, 'alnouf_slips', entry.id)).catch(() => {});
                 }
-            } else if (hasData(state)) {
-                await push(false);
+                markSynced();
+            } catch (err) {
+                setCloudPill('local', 'Unlimited Save', err && err.message ? err.message : '');
             }
-            cloudInfo.lastSync = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            setCloudPill('live', 'Cloud Live', '');
-        } catch (err) {
-            setCloudPill('local', 'Auto-Saved', '');
         }
 
-        onSnapshot(ref, snap => {
-            if (!snap.exists() || !snap.data() || !snap.data().payload) return;
-            const raw = snap.data().payload;
-            if (raw === JSON.stringify(state)) {
-                setCloudPill('live', 'Cloud Live', '');
+        async function deleteMoneyDoc(id) {
+            if (!navigator.onLine) return;
+            try {
+                setCloudPill('syncing', 'Syncing...');
+                await deleteDoc(doc(db, 'alnouf_money', id));
+                await deleteDoc(doc(db, 'alnouf_slips', id)).catch(() => {});
+                markSynced();
+            } catch (err) {
+                setCloudPill('local', 'Unlimited Save', err && err.message ? err.message : '');
+            }
+        }
+
+        async function fetchSlip(id) {
+            if (!navigator.onLine) return '';
+            try {
+                const snap = await getDoc(doc(db, 'alnouf_slips', id));
+                if (snap.exists() && snap.data() && snap.data().slipData) {
+                    return snap.data().slipData;
+                }
+            } catch (e) {}
+            return '';
+        }
+
+        async function saveMeta() {
+            if (!navigator.onLine) return;
+            try {
+                await setDoc(metaRef, {
+                    sessionDate: state.sessionDate,
+                    carriedDates: state.carriedDates || [],
+                    companyName: COMPANY_NAME,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+            } catch (e) {}
+        }
+
+        async function syncAll(toastOnSuccess) {
+            if (!navigator.onLine) {
+                if (toastOnSuccess) showToast('Offline — saved in device IndexedDB');
                 return;
             }
             try {
-                const parsed = JSON.parse(raw);
-                syncingRemote = true;
-                const stockGiven = Array.isArray(parsed.stockGiven) ? parsed.stockGiven : [];
-                const moneyReceived = Array.isArray(parsed.moneyReceived) ? parsed.moneyReceived : [];
-                state = {
-                    stockTypes: rebuildStockTypes(parsed.stockTypes, stockGiven),
-                    stockGiven,
-                    moneyReceived,
-                    sessionDate: todayISO(),
-                    carriedDates: state.carriedDates || [],
-                    _updatedAt: parsed._updatedAt || ''
-                };
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                setCloudPill('live', 'Cloud Live', '');
+                setCloudPill('syncing', 'Syncing All...');
+                // Commit in chunks of 400 operations (Firestore batch max is 500)
+                const ops = [];
+                state.stockGiven.forEach(g => {
+                    ops.push({ type: 'set', ref: doc(db, 'alnouf_stock', g.id), data: g });
+                });
+                state.moneyReceived.forEach(r => {
+                    ops.push({ type: 'set', ref: doc(db, 'alnouf_money', r.id), data: r });
+                });
+                for (const r of state.moneyReceived) {
+                    if (r.hasSlip) {
+                        const sData = await resolveSlipData(r.id);
+                        if (sData) {
+                            ops.push({
+                                type: 'set',
+                                ref: doc(db, 'alnouf_slips', r.id),
+                                data: { id: r.id, slipData: sData, updatedAt: r.updatedAt || new Date().toISOString() }
+                            });
+                        }
+                    }
+                }
+                ops.push({
+                    type: 'set',
+                    ref: metaRef,
+                    data: {
+                        sessionDate: state.sessionDate,
+                        carriedDates: state.carriedDates || [],
+                        companyName: COMPANY_NAME,
+                        updatedAt: new Date().toISOString()
+                    }
+                });
+
+                for (let i = 0; i < ops.length; i += 400) {
+                    const batch = writeBatch(db);
+                    ops.slice(i, i + 400).forEach(op => batch.set(op.ref, op.data, { merge: true }));
+                    await batch.commit();
+                }
+
+                markSynced();
+                if (toastOnSuccess) showToast('All records & slips synced to Cloud');
+            } catch (err) {
+                setCloudPill('local', 'Unlimited Save', err && err.message ? err.message : '');
+                if (toastOnSuccess) showToast('Saved locally on device');
+            }
+        }
+
+        async function resetCloud() {
+            if (!navigator.onLine) return;
+            try {
+                setCloudPill('syncing', 'Resetting...');
+                const [sSnap, mSnap, slSnap] = await Promise.all([
+                    getDocs(stockCol),
+                    getDocs(moneyCol),
+                    getDocs(slipsCol)
+                ]);
+                const refs = [];
+                sSnap.forEach(d => refs.push(d.ref));
+                mSnap.forEach(d => refs.push(d.ref));
+                slSnap.forEach(d => refs.push(d.ref));
+                refs.push(metaRef);
+                refs.push(legacyRef);
+
+                for (let i = 0; i < refs.length; i += 400) {
+                    const batch = writeBatch(db);
+                    refs.slice(i, i + 400).forEach(r => batch.delete(r));
+                    await batch.commit();
+                }
+                markSynced();
+            } catch (e) {
+                setCloudPill('local', 'Unlimited Save', '');
+            }
+        }
+
+        cloudApi = {
+            saveStockDoc,
+            deleteStockDoc,
+            saveMoneyDoc,
+            deleteMoneyDoc,
+            fetchSlip,
+            saveMeta,
+            syncAll,
+            resetCloud
+        };
+
+        // Initial migration from legacy single-doc `alnouf_ledgers/main_ledger` if present
+        try {
+            setCloudPill('syncing', 'Syncing...');
+            const [sSnap, mSnap, legSnap] = await Promise.all([
+                getDocs(stockCol),
+                getDocs(moneyCol),
+                getDoc(legacyRef).catch(() => null)
+            ]);
+
+            const cloudStockIds = new Set();
+            sSnap.forEach(d => cloudStockIds.add(d.id));
+            const cloudMoneyIds = new Set();
+            mSnap.forEach(d => cloudMoneyIds.add(d.id));
+
+            let migratedAny = false;
+            if (legSnap && legSnap.exists() && legSnap.data() && legSnap.data().payload) {
+                try {
+                    const legData = JSON.parse(legSnap.data().payload);
+                    if (Array.isArray(legData.stockGiven)) {
+                        legData.stockGiven.forEach(g => {
+                            if (g && g.id && !cloudStockIds.has(g.id) && !state.stockGiven.some(x => x.id === g.id)) {
+                                state.stockGiven.push(g);
+                                migratedAny = true;
+                            }
+                        });
+                    }
+                    if (Array.isArray(legData.moneyReceived)) {
+                        for (const r of legData.moneyReceived) {
+                            if (r && r.id && !cloudMoneyIds.has(r.id) && !state.moneyReceived.some(x => x.id === r.id)) {
+                                const hasSlip = Boolean(r.hasSlip || r.slipData);
+                                if (r.slipData) {
+                                    slipMemoryCache.set(r.id, r.slipData);
+                                    await idbSet('slips', r.id, r.slipData);
+                                }
+                                state.moneyReceived.push({
+                                    id: r.id,
+                                    from: r.from || '',
+                                    amount: Number(r.amount) || 0,
+                                    date: r.date || todayISO(),
+                                    payMode: r.payMode || 'Cash',
+                                    note: r.note || '',
+                                    hasSlip,
+                                    updatedAt: r.updatedAt || new Date().toISOString()
+                                });
+                                migratedAny = true;
+                            }
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            // Also push any local-only records that are not yet in Firestore collections
+            const hasLocalOnly = state.stockGiven.some(g => !cloudStockIds.has(g.id)) ||
+                state.moneyReceived.some(r => !cloudMoneyIds.has(r.id));
+
+            if (migratedAny || hasLocalOnly) {
+                persistLocalSnapshot();
+                await syncAll(false);
+            } else {
+                markSynced();
+            }
+        } catch (err) {
+            setCloudPill('local', 'Unlimited Save', '');
+        }
+
+        // Real-time listeners for individual collections
+        onSnapshot(stockCol, snap => {
+            const remoteItems = [];
+            snap.forEach(d => {
+                const data = d.data();
+                if (data && data.id) remoteItems.push(data);
+            });
+            if (remoteItems.length > 0 || snap.metadata.fromCache === false) {
+                // Merge remote items (remote wins on matching IDs)
+                const map = new Map();
+                state.stockGiven.forEach(g => map.set(g.id, g));
+                remoteItems.forEach(g => map.set(g.id, g));
+                // Remove items deleted on another device if snapshot is live from server
+                if (!snap.metadata.fromCache) {
+                    const remoteIds = new Set(remoteItems.map(x => x.id));
+                    for (const k of Array.from(map.keys())) {
+                        if (!remoteIds.has(k)) map.delete(k);
+                    }
+                }
+                state.stockGiven = Array.from(map.values()).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                persistLocalSnapshot();
+                markSynced();
                 renderAll();
-            } catch (e) {}
-            finally { syncingRemote = false; }
+            }
+        });
+
+        onSnapshot(moneyCol, snap => {
+            const remoteItems = [];
+            snap.forEach(d => {
+                const data = d.data();
+                if (data && data.id) remoteItems.push(data);
+            });
+            if (remoteItems.length > 0 || snap.metadata.fromCache === false) {
+                const map = new Map();
+                state.moneyReceived.forEach(r => map.set(r.id, r));
+                remoteItems.forEach(r => map.set(r.id, {
+                    id: r.id,
+                    from: r.from || '',
+                    amount: Number(r.amount) || 0,
+                    date: r.date || todayISO(),
+                    payMode: r.payMode || 'Cash',
+                    note: r.note || '',
+                    hasSlip: Boolean(r.hasSlip),
+                    updatedAt: r.updatedAt || ''
+                }));
+                if (!snap.metadata.fromCache) {
+                    const remoteIds = new Set(remoteItems.map(x => x.id));
+                    for (const k of Array.from(map.keys())) {
+                        if (!remoteIds.has(k)) map.delete(k);
+                    }
+                }
+                state.moneyReceived = Array.from(map.values()).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+                persistLocalSnapshot();
+                markSynced();
+                renderAll();
+            }
         });
     }).catch(() => {
-        setCloudPill('local', 'Auto-Saved', '');
+        setCloudPill('local', 'Unlimited Save', '');
     });
 
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    persistLocalSnapshot();
     renderAll();
 })();
 </script>
